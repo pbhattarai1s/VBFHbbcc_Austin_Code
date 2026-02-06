@@ -1,0 +1,252 @@
+#include "/afs/cern.ch/user/a/amullins/PHYSICS/styles/AtlasUtils.C"
+#include "/afs/cern.ch/user/a/amullins/PHYSICS/styles/AtlasStyle.C"
+#include "/afs/cern.ch/user/a/amullins/PHYSICS/styles/AtlasLabels.C"
+
+#include <TCanvas.h>
+#include <TFile.h>
+#include <TTree.h>
+#include <TGraph.h>
+#include <TLegend.h>
+#include <TPad.h>
+#include <TH1D.h>
+#include <TH1F.h>
+#include <TImage.h>
+#include <TDirectory.h>
+
+#include <vector>
+#include <string>
+#include <iostream>
+
+void multiROCdrawer() {
+  SetAtlasStyle();
+
+  // -----------------------------
+  // Configure your 8 inputs here
+  // -----------------------------
+  std::vector<TString> samples = {
+    "trainings/trees/baseline_events.root",
+    //"trainings/trees/halfMaxDepth_events.root",
+    //"trainings/trees/x2MaxDepth_events.root",
+    //"trainings/trees/halfNTrees_events.root",
+    //"trainings/trees/x2NTrees_events.root",
+    //"trainings/trees/x2MinNodeSize_events.root",
+    //"trainings/trees/x4MinNodeSize_events.root",
+    //"trainings/trees/x10MinNodeSize_events.root",
+    "trainings/trees/Model9_events.root",
+    //"trainings/trees/GradBoost_events.root",
+    //"trainings/trees/GradBoost_default_events.root",
+    "trainings/trees/GradBoost_dNTrees_events.root",
+    //"trainings/trees/Model11_events.root",
+    //"trainings/trees/ADBeta_0.25_events.root"
+  };
+
+  std::vector<TString> labels = {
+    "Default (AdaBoost)",
+    //"MaxDepth = 2",
+    //"MaxDepth = 8",
+    //"NTrees = 200",
+    //"NTrees = 800",
+    //"MinNodeSize = 2",
+    //"MinNodeSize = 4",
+    //"MinNodeSize = 10",
+    "AdaBoost (Best)",
+    //"GradBoost (AdaBoost Settings)",
+    //"GradBoost Default",
+    "GradBoost (Best)",
+    //"Model11",
+    //"AdaBoostBeta = 0.25"
+
+
+  };
+
+  std::vector<int> colors = {
+    kRed+1, kGreen+2, kBlue+1, kMagenta+1,
+    kOrange+7, kCyan+2, kViolet+1, kBlack
+  };
+
+  const int nBinsROC = 20000;
+  const double xMin = -1.0;
+  const double xMax =  1.0;
+
+  TString cutBkg = "weight*(classID==1)";
+  TString cutSig = "weight*(classID==0)";
+
+  const int nCases = samples.size();
+  if (nCases != 8) {
+    std::cout << "Warning: configured " << nCases << " cases (expected 8)." << std::endl;
+  }
+
+  std::vector<TFile*> files(nCases, nullptr);
+  std::vector<TTree*> trees(nCases, nullptr);
+  std::vector<TH1D*> hSig(nCases, nullptr);
+  std::vector<TH1D*> hBkg(nCases, nullptr);
+  std::vector<TGraph*> graphs(nCases, nullptr);
+
+  // -----------------------------
+  // Build ROC curves
+  // -----------------------------
+  for (int k = 0; k < nCases; ++k) {
+    files[k] = TFile::Open(samples[k], "READ");
+    if (!files[k] || files[k]->IsZombie()) {
+      std::cerr << "ERROR: cannot open file: " << samples[k] << std::endl;
+      continue;
+    }
+
+    trees[k] = (TTree*)files[k]->Get("dataset/TestTree");
+
+    if (!trees[k]) {
+      std::cerr << "ERROR: cannot find dataset/TestTree in " << samples[k] << std::endl;
+      continue;
+    }
+
+    TString hSigName = Form("MVA_CUT_sig_%d", k);
+    TString hBkgName = Form("MVA_CUT_bkg_%d", k);
+
+    trees[k]->Draw(Form("BDT>>%s(%d,%f,%f)", hSigName.Data(), nBinsROC, xMin, xMax), cutSig.Data(), "goff");
+    trees[k]->Draw(Form("BDT>>%s(%d,%f,%f)", hBkgName.Data(), nBinsROC, xMin, xMax), cutBkg.Data(), "goff");
+
+    hSig[k] = (TH1D*)gDirectory->Get(hSigName);
+    hBkg[k] = (TH1D*)gDirectory->Get(hBkgName);
+    if (!hSig[k] || !hBkg[k]) {
+      std::cerr << "ERROR: missing histograms for case " << k << std::endl;
+      continue;
+    }
+
+    const int nX = hSig[k]->GetNbinsX();
+    double sigTot = hSig[k]->Integral(0, nX+1);
+    double bkgTot = hBkg[k]->Integral(0, nX+1);
+
+    if (sigTot <= 0 || bkgTot <= 0) {
+      std::cerr << "WARNING: zero integral for case " << k << std::endl;
+      continue;
+    }
+
+    std::vector<double> vx, vy;
+    vx.reserve(nX);
+    vy.reserve(nX);
+
+    for (int i = 1; i <= nX; ++i) {
+      double sigEff = hSig[k]->Integral(i, nX+1) / sigTot;
+      double bkgEff = hBkg[k]->Integral(i, nX+1) / bkgTot;
+      vx.push_back(sigEff);
+      vy.push_back(bkgEff);
+    }
+
+    graphs[k] = new TGraph((int)vx.size(), vx.data(), vy.data());
+    graphs[k]->SetLineColor(colors[k % colors.size()]);
+    graphs[k]->SetLineWidth(2);
+  }
+
+  // -----------------------------
+  // Canvas + top pad (ROC)
+  // -----------------------------
+  TCanvas* c = new TCanvas("c","ROC comparison",50,50,700,750);
+
+  TPad *pad1 = new TPad("pad1","pad1",0,0.29,1,1.00);
+  pad1->SetBottomMargin(0.02);
+  pad1->SetLogy();
+  pad1->SetGridx();
+  pad1->SetGridy();
+  pad1->Draw();
+  pad1->cd();
+
+  TH1D *ax = new TH1D("ax","ax",100,0.,1.0);
+  ax->SetMinimum(1e-3);
+  ax->SetMaximum(1.0);
+  ax->GetYaxis()->SetTitle("Background efficiency");
+  ax->GetXaxis()->SetTitle("Signal efficiency");
+  ax->GetXaxis()->SetNdivisions(505);
+  ax->GetXaxis()->SetLabelSize(0); 
+  ax->Draw();
+
+  TLegend *leg = new TLegend(0.18, 0.49, 0.48, 0.83);
+  leg->SetFillColor(0);
+  leg->SetShadowColor(0);
+  leg->SetBorderSize(0);
+  leg->SetTextSize(0.04);
+  leg->SetFillStyle(0);
+  leg->SetTextFont(42);
+
+  for (int k = 0; k < nCases; ++k) {
+    if (!graphs[k]) continue;
+    graphs[k]->Draw("L SAME");
+    leg->AddEntry(graphs[k], labels[k], "l");
+  }
+  leg->Draw();
+
+  ATLASLabel(0.20,0.89,"Internal");
+  myText(0.20,0.84,1,"BB");
+
+  // -----------------------------
+  // Bottom pad (ratio to default)
+  // ratio = case / default
+  // -----------------------------
+  c->cd();
+  TPad *pad2 = new TPad("pad2","pad2",0,0.00,1,0.28);
+  pad2->SetTopMargin(0.03);
+  pad2->SetBottomMargin(0.30);
+  pad2->SetGridx();
+  pad2->SetGridy();
+  pad2->Draw();
+  pad2->cd();
+
+  const int nRatioBins = 1000;
+  TH1F *hBase = new TH1F("hBase","",nRatioBins,0,1);
+
+  // baseline curve sampled onto histogram
+  if (!graphs[0]) {
+    std::cerr << "ERROR: baseline graph (index 0) is null; cannot make ratio pad." << std::endl;
+  } else {
+    for (int i = 1; i <= hBase->GetNbinsX(); ++i) {
+      double x = hBase->GetXaxis()->GetBinCenter(i);
+      hBase->SetBinContent(i, graphs[0]->Eval(x));
+    }
+
+    TH1F *frame = (TH1F*)hBase->Clone("ratioFrame");
+    frame->Reset();
+    frame->SetMaximum(3);
+    frame->SetMinimum(0);
+    frame->GetYaxis()->SetLabelSize(0.10);
+    frame->GetXaxis()->SetLabelSize(0.10);
+    frame->GetXaxis()->SetTitleSize(0.10);
+    frame->GetYaxis()->SetTitleSize(0.10);
+    frame->GetYaxis()->SetTitleOffset(0.7);
+    frame->GetYaxis()->SetNdivisions(505);
+    frame->GetXaxis()->SetLabelOffset(0.005);
+    frame->GetXaxis()->SetTitle("Signal efficiency");
+    frame->GetYaxis()->SetTitle("case/default");
+    frame->Draw("hist");
+
+    // Draw ratio for each case
+    for (int k = 0; k < nCases; ++k) {
+      if (!graphs[k]) continue;
+
+      TH1F *hCase = (TH1F*)hBase->Clone(Form("hCase_%d",k));
+      hCase->Reset();
+
+      for (int i = 1; i <= hCase->GetNbinsX(); ++i) {
+        double x = hCase->GetXaxis()->GetBinCenter(i);
+        hCase->SetBinContent(i, graphs[k]->Eval(x));
+      }
+
+      hCase->Divide(hBase); // case/default
+      hCase->SetLineColor(colors[k % colors.size()]);
+      hCase->SetLineWidth(2);
+      hCase->Draw("hist SAME");
+    }
+  }
+
+  // -----------------------------
+  // Save
+  // -----------------------------
+  //c->SaveAs("rocCurve_8.eps");
+  c->SaveAs("trainings/ROC/AdaBoost_GradBoost_best.png");
+
+  // cleanup files
+  for (int k = 0; k < nCases; ++k) {
+    if (files[k]) {
+      files[k]->Close();
+      delete files[k];
+    }
+  }
+}

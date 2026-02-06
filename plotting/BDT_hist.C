@@ -292,7 +292,7 @@ void BDT_inclusive(){
     leg->Draw();
   }
 
-  c2->SaveAs(Form("%s/mBB_twoPanel_BDT.png", OUTDIR));
+  c2->SaveAs(Form("hist/mBB_twoPanel_BDT.png", OUTDIR));
   //c2->SaveAs(Form("%s/mBB_twoPanel.pdf", OUTDIR));
   delete c2;
 

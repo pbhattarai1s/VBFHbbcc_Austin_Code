@@ -8,7 +8,7 @@ import ROOT
 
 # Default settings for command line arguments
 DEFAULT_OUTFNAME         = "events.root"
-DEFAULT_INFNAMESIG          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/MC23ad_vbfhbb/tree_MC23ad_vbfhbb.root"
+DEFAULT_INFNAMESIG          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/MC23ad_vbfhbb_20260205_UB/MC23ad_vbfhbb_20260205_UB.root"
 DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/data2223/tree_data2223.root"
 
 DEFAULT_TREE          = "Nominal"
@@ -142,11 +142,19 @@ def main():
         factory.BookMethod( TMVA.Types.kLikelihood, "Likelihood","H:!V:" );
     
     if "BDT" in mlist:
-        # Default settings
+        # Default Settings from TMVA User Guide
         #BDToptions = "!H:NTrees=1000:MinNodeSize=10:MaxDepth=10:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
+        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
+        
+        # Default Grad Boost Settings from TMVA User Guide
+        #BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:\GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=20:\PruneMethod=CostComplexity:PruneStrength=50:NNodesMax=5" );
+        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDTG",BDToptions)
+        
         # Optimized Grad Boost Settings
         BDToptions = "!H:!V:NTrees=200:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=20:PruneMethod=CostComplexity:PruneStrength=50:NNodesMax=5"
-        factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
+        factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDTG",BDToptions)
+        
+    
     if "MLP" in mlist:
         MLPoptions = "H:!V:NeuronType=tanh:VarTransform=N:NCycles=600:HiddenLayers=N+5:TestRate=5:!UseRegulator";
         factory.BookMethod(dataloader, TMVA.Types.kMLP, "MLP",MLPoptions)

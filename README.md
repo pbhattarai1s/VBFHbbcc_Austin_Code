@@ -19,3 +19,10 @@ Update trained model path in `BDT_hist.C`
 ```bash
 root -l -q BDT_hist.C
 ```
+
+# Storage
+
+ROC curves can be storage in the following space for convenience
+```bash
+plotting/ROC_plots/
+```

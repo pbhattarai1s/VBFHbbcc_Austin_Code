@@ -147,12 +147,16 @@ def main():
         #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
         # Default Grad Boost Settings from TMVA User Guide
-        #BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:\GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=20:\PruneMethod=CostComplexity:PruneStrength=50:NNodesMax=5" );
-        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDTG",BDToptions)
+        BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=20:PruneMethod=CostComplexity:PruneStrength=50:MaxDepth=2"
+        factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
+        
+        # Optimized AdaBoost Settings
+        #BDToptions = "!H:NTrees=400:MinNodeSize=1:MaxDepth=2:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
+        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
         # Optimized Grad Boost Settings
-        BDToptions = "!H:!V:NTrees=200:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=20:PruneMethod=CostComplexity:PruneStrength=50:NNodesMax=5"
-        factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDTG",BDToptions)
+        #BDToptions = "!H:NTrees=400:MinNodeSize=1:MaxDepth=2:BoostType=Grad:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
+        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
     
     if "MLP" in mlist:

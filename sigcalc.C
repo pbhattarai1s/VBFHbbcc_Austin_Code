@@ -1,0 +1,178 @@
+#include <TFile.h>
+#include <TTree.h>
+#include <TH1D.h>
+#include <TMath.h>
+#include <iostream>
+#include <cmath>
+#include <string>
+
+double getWeightedYield(TTree* t, const std::string& expr)
+{
+    t->Draw("1", expr.c_str(), "goff");
+    Long64_t n = t->GetSelectedRows();
+    Double_t* w = t->GetW();  // per-row weights (pointer)
+
+    double sumW = 0.0;
+    for (Long64_t i = 0; i < n; ++i) sumW += w[i];
+    return sumW;
+}
+
+void sigcalc(){
+
+    const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/Unblinded_MC/AdaBoost_default_events.root";
+    const char* tree_path = "dataset/TestTree";
+
+    const char* mBB_branch = "mBB";
+    const char* BDT_branch = "BDT";
+    const char* weight = "eventWeight";
+
+    const double BDT_score  = 0.4;
+    const double yield_corr = 2.0; 
+
+    const int sig_ID = 0; // signal ID in TMVA Tree
+    const int bkg_ID = 1; // background ID in TMVA Tree
+
+    const double LOWBIN  = 100000.0;
+    const double MIDBIN  = 140000.0;
+    const double HIGHBIN = 200000.0;
+    
+    TFile* f = TFile::Open(TMVA_Model);
+    if(!f || f->IsZombie()){
+        std::cerr << "[ERROR] Cannot find file: " << TMVA_Model << "\n";
+        return;
+    }
+    else {
+        std::cout << "[INFO] Successfully found input file, opening: " << TMVA_Model << "\n";
+    }
+
+    TTree* t = dynamic_cast<TTree*>(f->Get(tree_path));
+    if(!t){
+        std::cerr << "[ERROR] Tree not found." << "\n";
+        return;
+    }
+    else{
+        std::cout << "[INFO] Successfully found tree " << tree_path << "\n";
+    }
+
+    std::string signal_inclusive = "(" + std::string(mBB_branch) + ">=" + std::to_string(LOWBIN) +
+                                    " && " + std::string(mBB_branch) + "<=" + std::to_string(MIDBIN) +
+                                    ")";
+
+    std::string bkg_inclusive =    "(" + std::string(mBB_branch) + ">=" + std::to_string(MIDBIN) +
+                                    " && " + std::string(mBB_branch) + "<" + std::to_string(HIGHBIN) +
+                                    ")";
+    
+    std::string signal_BDT_cut =    "(" + std::string(mBB_branch) + ">=" + std::to_string(LOWBIN) +
+                                    " && " + std::string(mBB_branch) + "<=" + std::to_string(MIDBIN) +
+                                    " && " + std::string(BDT_branch) + ">" + std::to_string(BDT_score) +
+                                    ")";
+
+    std::string bkg_BDT_cut =       "(" + std::string(mBB_branch) + ">=" + std::to_string(MIDBIN) +
+                                    " && " + std::string(mBB_branch) + "<" + std::to_string(HIGHBIN) +
+                                    " && " + std::string(BDT_branch) + ">" + std::to_string(BDT_score) +
+                                    ")";
+
+    std::string sigExp_inclusive = std::to_string(yield_corr) + "*" + std::string(weight) + "*(" + signal_inclusive + " && classID==" + std::to_string(sig_ID) + ")";
+    std::string bkgExp_inclusive = std::to_string(yield_corr) + "*" + std::string(weight) + "*(" + bkg_inclusive + " && classID==" + std::to_string(bkg_ID) + ")";
+    std::string sigExp_BDT_cut =   std::to_string(yield_corr) + "*" + std::string(weight) + "*(" + signal_BDT_cut + " && classID==" + std::to_string(sig_ID) + ")";
+    std::string bkgExp_BDT_cut =   std::to_string(yield_corr) + "*" + std::string(weight) + "*(" + bkg_BDT_cut + " && classID==" + std::to_string(bkg_ID) + ")";
+
+    std::cout << "[INFO] Signal with no BDT cut: " << sigExp_inclusive << "\n";
+    std::cout << "[INFO] Background with no BDT cut: " << bkgExp_inclusive << "\n";
+    std::cout << "[INFO] Signal with a BDT cut: " << sigExp_BDT_cut << "\n";
+    std::cout << "[INFO] Background with a BDT cut: " << bkgExp_BDT_cut << "\n";
+
+    Long64_t numSigSel = t->Draw("1", sigExp_inclusive.c_str(), "goff");
+    Long64_t numBkgSel = t->Draw("1", bkgExp_inclusive.c_str(), "goff");
+    Long64_t numSigSel_BDT_cut = t->Draw("1", sigExp_BDT_cut.c_str(), "goff");
+    Long64_t numBkgSel_BDT_cut = t->Draw("1", bkgExp_BDT_cut.c_str(), "goff");
+    
+    double S_inclusive     = getWeightedYield(t, sigExp_inclusive); 
+    double B_inclusive     = getWeightedYield(t, bkgExp_inclusive);
+    double S_BDT           = getWeightedYield(t, sigExp_BDT_cut);
+    double B_BDT           = getWeightedYield(t, bkgExp_BDT_cut);
+
+    double sumw2S_inclusive = 0.0;
+    double sumw2B_inclusive = 0.0;
+    double sumw2S_BDT = 0.0;
+    double sumw2B_BDT = 0.0;
+
+    float mBB = 0.f, BDT = 0.f, w = 1.f;
+    int classID = -99999;
+
+    t->SetBranchStatus("*", 0);
+    t->SetBranchStatus(mBB_branch, 1);
+    t->SetBranchStatus(BDT_branch, 1);
+    t->SetBranchStatus(weight, 1);
+    t->SetBranchStatus("classID", 1);
+
+    t->SetBranchAddress(mBB_branch, &mBB);
+    t->SetBranchAddress(BDT_branch, &BDT);
+    t->SetBranchAddress(weight, &w);
+    t->SetBranchAddress("classID", &classID);
+
+    Long64_t nTot = t->GetEntries();
+    for (Long64_t i = 0; i < nTot; ++i){
+        t->GetEntry(i);
+
+        const double wc = yield_corr * static_cast<double>(w);
+
+        // Inclusive regions 
+        bool inSigInc = (mBB >= LOWBIN && mBB <= MIDBIN);
+        bool inBkgInc = (mBB >= MIDBIN && mBB <= HIGHBIN);
+
+        if (inSigInc && classID == sig_ID) sumw2S_inclusive += wc * wc;
+        if (inBkgInc && classID == bkg_ID) sumw2B_inclusive += wc * wc;
+
+        // BDT-cut regions
+        bool passBDT = (BDT > BDT_score);
+        if (passBDT){
+            if (inSigInc && classID == sig_ID) sumw2S_BDT += wc * wc;
+            if (inBkgInc && classID == bkg_ID) sumw2B_BDT += wc * wc;
+        }
+    }
+
+    t->SetBranchStatus("*", 1);
+
+    double errS_inclusive = std::sqrt(sumw2S_inclusive);
+    double errB_inclusive = std::sqrt(sumw2B_inclusive);
+    double errS_BDT = std::sqrt(sumw2S_BDT);
+    double errB_BDT = std::sqrt(sumw2B_BDT);
+
+    // ------------------------------------------------------------
+    // Significance printer
+    // ------------------------------------------------------------
+    auto print_sig = [](const std::string& label, double S, double B){
+        double Z_sb  = (B > 0.0) ? S / std::sqrt(B) : 0.0;
+
+        std::cout << "\n[" << label << "]\n";
+        std::cout << "  S = " << S << "\n";
+        std::cout << "  B = " << B << "\n";
+        std::cout << "  S/sqrt(B)   = " << Z_sb << "\n";
+        if (B < 0.0){
+            std::cout << "  [WARNING] Background yield is negative. Check weights/sign conventions.\n";
+        }
+    };
+
+    // ------------------------------------------------------------
+    // Output summary
+    // ------------------------------------------------------------
+    std::cout << "\n========== COUNTS ==========\n";
+    std::cout << "Inclusive selected rows (unweighted): S=" << numSigSel
+              << ", B=" << numBkgSel << "\n";
+    std::cout << "BDT-cut selected rows (unweighted):   S=" << numSigSel_BDT_cut
+              << ", B=" << numBkgSel_BDT_cut << "\n";
+
+    std::cout << "Inclusive weighted yields: S=" << S_inclusive << " +/- " << errS_inclusive
+              << ", B=" << B_inclusive << " +/- " << errB_inclusive << "\n";
+    std::cout << "BDT-cut weighted yields:   S=" << S_BDT << " +/- " << errS_BDT
+              << ", B=" << B_BDT << " +/- " << errB_BDT << "\n";
+    std::cout << "============================\n";
+
+    print_sig("Inclusive (S:100-140, B:140-200)", S_inclusive, B_inclusive);
+    print_sig("BDT cut (S:100-140, B:140-200)",   S_BDT, B_BDT);
+
+    f->Close();
+
+
+}

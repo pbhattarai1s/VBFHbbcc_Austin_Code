@@ -20,9 +20,17 @@ Update trained model path in `BDT_hist.C`
 root -l -q BDT_hist.C
 ```
 
-# Storage
+# ROC Plot Storage
 
 ROC curves can be storage in the following space for convenience
 ```bash
 plotting/ROC_plots/
 ```
+
+# Calculating S/sqrt(B) and Plotting vs BDT Cut
+`sigCalc.C` generates an output summary of inclusive and BDT-cut weighted yields as well as calculates S/sqrt(B) for a given input BDT cut. The script will also give you a summary of BDT cut with the largest value of S/sqrt(B) and plot S/sqrt(B) as a function of BDT cut from 0-1.
+```
+root -l -q sigCalc.C
+```
+
+

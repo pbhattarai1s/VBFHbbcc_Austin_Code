@@ -5,6 +5,11 @@
 #include <iostream>
 #include <cmath>
 #include <string>
+#include <TGraph.h>
+#include <TCanvas.h>
+#include <TPaveText.h>
+#include <TString.h>
+#include <TLatex.h>
 
 double getWeightedYield(TTree* t, const std::string& expr)
 {
@@ -26,7 +31,7 @@ void sigcalc(){
     const char* BDT_branch = "BDT";
     const char* weight = "eventWeight";
 
-    const double BDT_score  = 0.4;
+    const double BDT_score  = 1.0;
     const double yield_corr = 2.0; 
 
     const int sig_ID = 0; // signal ID in TMVA Tree
@@ -171,6 +176,107 @@ void sigcalc(){
 
     print_sig("Inclusive (S:100-140, B:140-200)", S_inclusive, B_inclusive);
     print_sig("BDT cut (S:100-140, B:140-200)",   S_BDT, B_BDT);
+
+    // ------------------------------------------------------------
+    // Scan significance vs BDT cut (explicit, no lambdas)
+    // ------------------------------------------------------------
+    const int nSteps = 1000;     // 0.00 -> 1.00 in 0.01 steps
+    const double bdtMin = 0.0;  // if your BDT is [-1,1], change to -1.0
+    const double bdtMax = 1.0;
+    const double step = (bdtMax - bdtMin) / (nSteps - 1);
+
+    TGraph* gSigVsBDT = new TGraph();
+    gSigVsBDT->SetName("gSigVsBDT");
+
+    double bestZ = -1.0;
+    double bestCut = -999.0;
+    double bestS = 0.0;
+    double bestB = 0.0;
+
+    for (int i = 0; i < nSteps; ++i) {
+        double cut = bdtMin + i * step;
+
+        // Rebuild expressions at this cut (same structure as your current code)
+        std::string signal_BDT_scan =
+            "(" + std::string(mBB_branch) + ">=" + std::to_string(LOWBIN) +
+            " && " + std::string(mBB_branch) + "<=" + std::to_string(MIDBIN) +
+            " && " + std::string(BDT_branch) + ">" + std::to_string(cut) +
+            ")";
+
+        std::string bkg_BDT_scan =
+            "(" + std::string(mBB_branch) + ">=" + std::to_string(MIDBIN) +
+            " && " + std::string(mBB_branch) + "<=" + std::to_string(HIGHBIN) +
+            " && " + std::string(BDT_branch) + ">" + std::to_string(cut) +
+            ")";
+
+        std::string sigExp_BDT_scan =
+            std::to_string(yield_corr) + "*" + std::string(weight) + "*(" +
+            signal_BDT_scan + " && classID==" + std::to_string(sig_ID) + ")";
+
+        std::string bkgExp_BDT_scan =
+            std::to_string(yield_corr) + "*" + std::string(weight) + "*(" +
+            bkg_BDT_scan + " && classID==" + std::to_string(bkg_ID) + ")";
+
+        // Weighted yields at this cut
+        double S_scan = getWeightedYield(t, sigExp_BDT_scan);
+        double B_scan = getWeightedYield(t, bkgExp_BDT_scan);
+
+        // Significance
+        double Z_scan = 0.0;
+        if (B_scan > 0.0) Z_scan = S_scan / std::sqrt(B_scan);
+
+        gSigVsBDT->SetPoint(i, cut, Z_scan);
+
+        if (Z_scan > bestZ) {
+            bestZ = Z_scan;
+            bestCut = cut;
+            bestS = S_scan;
+            bestB = B_scan;
+        }
+    }
+
+    std::cout << "\n========== BDT SCAN RESULT ==========\n";
+    std::cout << "Best cut: BDT > " << bestCut << "\n";
+    std::cout << "S at best cut = " << bestS << "\n";
+    std::cout << "B at best cut = " << bestB << "\n";
+    std::cout << "Best S/sqrt(B) = " << bestZ << "\n";
+    std::cout << "=====================================\n";
+
+    TCanvas* c_scan = new TCanvas("c_scan", "S/sqrt(B) vs BDT cut", 900, 700);
+    gSigVsBDT->SetTitle("S/#sqrt{B} vs BDT cut;BDT cut;S/#sqrt{B}");
+    gSigVsBDT->SetLineColor(kBlue);
+    gSigVsBDT->SetLineWidth(2);
+    gSigVsBDT->Draw("AL");  // line only
+
+    // ATLAS Internal on left
+    TLatex latex;
+    latex.SetNDC();
+    latex.SetTextFont(72);          // ATLAS font
+    latex.SetTextSize(0.045);
+    latex.DrawLatex(0.14, 0.85, "ATLAS");
+
+    TLatex latex2;
+    latex2.SetNDC();
+    latex2.SetTextFont(42);         // regular font
+    latex2.SetTextSize(0.045);
+    latex2.DrawLatex(0.27, 0.85, "Internal");
+
+    // Box in NDC coordinates: (x1,y1) to (x2,y2)
+    TPaveText* statsBox = new TPaveText(0.58, 0.72, 0.88, 0.88, "NDC");
+    statsBox->SetFillColor(0);   // transparent/white
+    statsBox->SetFillStyle(1001);
+    statsBox->SetBorderSize(1);
+    statsBox->SetTextAlign(12);  // left aligned
+    statsBox->SetTextSize(0.03);
+
+    statsBox->AddText(Form("Best BDT cut: > %.3f", bestCut));
+    statsBox->AddText(Form("Best S/#sqrt{B}: %.4f", bestZ));
+    statsBox->AddText(Form("S = %.3f, B = %.3f", bestS, bestB));
+
+    statsBox->Draw();
+
+    c_scan->SaveAs("sig_vs_bdt.png");
+    c_scan->SaveAs("sig_vs_bdt.pdf");
 
     f->Close();
 

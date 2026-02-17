@@ -24,7 +24,12 @@ double getWeightedYield(TTree* t, const std::string& expr)
 
 void sigcalc(){
 
-    const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/Unblinded_MC/AdaBoost_default_events.root";
+    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Unblinded_MC/AdaBoost_default_events.root";
+    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted0_AdaBoost_default_events.root";
+    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted50_AdaBoost_default_events.root";
+    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted60_AdaBoost_default_events.root";
+    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted70_AdaBoost_default_events.root";
+    const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted80_AdaBoost_default_events.root";
     const char* tree_path = "dataset/TestTree";
 
     const char* mBB_branch = "mBB";
@@ -275,8 +280,8 @@ void sigcalc(){
 
     statsBox->Draw();
 
-    c_scan->SaveAs("sig_vs_bdt.png");
-    c_scan->SaveAs("sig_vs_bdt.pdf");
+    c_scan->SaveAs("sig_vs_bdt_Boosted80.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted0.pdf");
 
     f->Close();
 

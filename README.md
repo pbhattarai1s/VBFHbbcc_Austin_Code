@@ -22,7 +22,7 @@ root -l -q sigcalc.C
 ```
 
 # Generating mBB Histogram
-Update trained model path and add best BDT cut from `sigcalc.C` in `BDT_hist.C`
+Update trained model path and add best BDT cut from `sigcalc.C` into `BDT_hist.C`
 ```bash
 root -l -q BDT_hist.C
 ````

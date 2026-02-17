@@ -17,7 +17,7 @@ root -l -q multiROCdrawer.C
 
 # Calculating S/sqrt(B) and Plotting vs BDT Cut
 `sigcalc.C` generates an output summary of inclusive and BDT-cut weighted yields as well as calculates S/sqrt(B) for a given input BDT cut. The script will also give you a summary of BDT cut with the largest value of S/sqrt(B) and plot S/sqrt(B) as a function of BDT cut from 0-1.
-```
+```bash
 root -l -q sigcalc.C
 ```
 

@@ -15,22 +15,14 @@ Update test tree paths and labeling in `multiROCdrawer.C`
 root -l -q multiROCdrawer.C
 ````
 
-Update trained model path in `BDT_hist.C`
-```bash
-root -l -q BDT_hist.C
-```
-
-# ROC Plot Storage
-
-ROC curves can be storage in the following space for convenience
-```bash
-plotting/ROC_plots/
-```
-
 # Calculating S/sqrt(B) and Plotting vs BDT Cut
 `sigcalc.C` generates an output summary of inclusive and BDT-cut weighted yields as well as calculates S/sqrt(B) for a given input BDT cut. The script will also give you a summary of BDT cut with the largest value of S/sqrt(B) and plot S/sqrt(B) as a function of BDT cut from 0-1.
 ```
 root -l -q sigcalc.C
 ```
 
-
+# Generating mBB Histogram
+Update trained model path and add best BDT cut from `sigcalc.C` in `BDT_hist.C`
+```bash
+root -l -q BDT_hist.C
+````

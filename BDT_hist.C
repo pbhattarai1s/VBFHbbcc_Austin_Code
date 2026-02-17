@@ -66,9 +66,14 @@ void BDT_hist(){
   enum class NormMode { RAW, UNIT_AREA };
   constexpr NormMode MODE = NormMode::UNIT_AREA;  // RAW or UNIT_AREA
 
-  const char* TMVA_FILE   = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/Unblinded_MC/GradBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Unblinded_MC/AdaBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted0_AdaBoost_default_events.root";
+  const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted50_AdaBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted60_AdaBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted70_AdaBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted80_AdaBoost_default_events.root";
   const char* TREE_PATH   = "dataset/TestTree";   // or dataset/TrainTree
-  const char* OUTDIR      = "tmva_mBB_sigbkg";
+  const char* OUTDIR      = "tmva_mBB_sigbkg_BOOSTED";
 
   const char* MBB_BRANCH  = "mBB";
   const char* BDT_BRANCH  = "BDT";                // BDT, BDTG, etc.
@@ -76,8 +81,19 @@ void BDT_hist(){
 
   const int SIG_ID = 0;                           // verify for your TMVA file
   const int BKG_ID = 1;                           // verify for your TMVA file
-
-  const double BDT_CUT = 0.4;
+  
+  // Resolved best BDT cut
+  //const double BDT_CUT = 0.456;
+  // Boosted0 best BDT cut
+  //const double BDT_CUT = 0.314;  
+  // Boosted50 best BDT cut
+  const double BDT_CUT = 0.372; 
+  // Boosted60 best BDT cut
+  //const double BDT_CUT = 0.252; 
+  // Boosted70 best BDT cut
+  //const double BDT_CUT = 0.275;
+  // Boosted80 best BDT cut
+  //const double BDT_CUT = 0.264;
 
   // mBB binning (in displayed units)
   const int NBINS = 40;
@@ -251,7 +267,7 @@ void BDT_hist(){
     line->Draw("same");
 
     c->SaveAs(Form("%s/%s.png", OUTDIR, outName));
-    c->SaveAs(Form("%s/%s.pdf", OUTDIR, outName));
+    //c->SaveAs(Form("%s/%s.pdf", OUTDIR, outName));
 
     delete line;
     delete hRatio;
@@ -292,8 +308,8 @@ void BDT_hist(){
     leg->Draw();
   }
 
-  c2->SaveAs(Form("%s/GradBoost_mBB.png", OUTDIR));
-  //c2->SaveAs(Form("%s/mBB_twoPanel.pdf", OUTDIR));
+  //c2->SaveAs(Form("%s/Boosted0_mBB.png", OUTDIR));
+  //c2->SaveAs(Form("%s/Boosted0_mBB.pdf", OUTDIR));
   delete c2;
 
   delete hSigInc; delete hBkgInc; delete hSigCut; delete hBkgCut;

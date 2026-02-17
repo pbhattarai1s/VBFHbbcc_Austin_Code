@@ -24,20 +24,32 @@ void multiROCdrawer() {
   // Configure your 8 inputs here
   // -----------------------------
   std::vector<TString> samples = {
-    "trainings/trees/Unblinded_MC/AdaBoost_default_events.root",
-    //"trainings/trees/Unblinded_MC/AdaBoost_Model1_events.root",
-    //"trainings/trees/Unblinded_MC/AdaBoost_Model2_events.root",
-    //"trainings/trees/Unblinded_MC/AdaBoost_Model3_events.root",
-    //"trainings/trees/Unblinded_MC/AdaBoost_Model4_events.root",
-    //"trainings/trees/Unblinded_MC/AdaBoost_Model5_events.root",
-    //"trainings/trees/Unblinded_MC/AdaBoost_Model6_events.root",
-    //"trainings/trees/Unblinded_MC/AdaBoost_Model7_events.root",
-    "trainings/trees/Unblinded_MC/GradBoost_default_events.root",
-    //"trainings/trees/Unblinded_MC/GradBoost_Model1_events.root",
-    //"trainings/trees/Unblinded_MC/GradBoost_Model2_events.root",
-    //"trainings/trees/Unblinded_MC/GradBoost_Model3_events.root",
-    //"trainings/trees/Unblinded_MC/GradBoost_Model4_events.root",
-    //"trainings/trees/Unblinded_MC/GradBoost_Model5_events.root",
+    // RESOLVED TREES
+    //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_default_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model1_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model2_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model3_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model4_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model5_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model6_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model7_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_default_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model1_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model2_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model3_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model4_events.root",
+    //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model5_events.root",
+    // BOOSTED Trees
+    //"trainings/trees/BoostedVBF/Boosted0_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/Boosted50_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/Boosted60_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/Boosted70_AdaBoost_default_events.root",
+    "trainings/trees/BoostedVBF/Boosted80_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/Boosted0_GradBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/Boosted50_GradBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/Boosted60_GradBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/Boosted70_GradBoost_default_events.root",
+    "trainings/trees/BoostedVBF/Boosted80_GradBoost_default_events.root",
   };
 
   std::vector<TString> labels = {
@@ -238,9 +250,9 @@ void multiROCdrawer() {
   // Save
   // -----------------------------
   //c->SaveAs("rocCurve_8.eps");
-  //c->SaveAs("AdaBoost_Models.png");
-  //c->SaveAs("GradBoost_Models.png");
-  c->SaveAs("AdaGrad_comp.png");
+  //c->SaveAs("Boosted0_AdaBoost_Models.png");
+  //c->SaveAs("Boosted0_GradBoost_Models.png");
+  c->SaveAs("Boosted80_AdaGrad_comp.png");
 
   // cleanup files
   for (int k = 0; k < nCases; ++k) {

@@ -22,19 +22,20 @@ DEFAULT_OUTFNAME         = "events.root"
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted60/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted60/tree_data2223.root"
 ################### Boosted70 ###################
-DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted70/tree_vbfhbb2223.root"
-DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted70/tree_data2223.root"
+#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted70/tree_vbfhbb2223.root"
+#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted70/tree_data2223.root"
 ################### Boosted80 ###################
-#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted80/tree_vbfhbb2223.root"
-#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted80/tree_data2223.root"
+DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted80/tree_vbfhbb2223.root"
+DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted80/tree_data2223.root"
 
-DEFAULT_TREE          = "Nominal"
+DEFAULT_TREE             = "Nominal"
 DEFAULT_METHODS          = "BDT"
 
 # For boosted VBF samples removed mBB_angle from variable list and add pTBB>450e3 selection requirement
 VARIABLES             = ["mJJ","pTJJ","pTBB","pT_balance","nJets20pt_rap","dPhiBBJJ","NTrk500PVJ1","NTrk500PVJ2","centralMaxPt","GN2v01bBinB1","GN2v01bBinB2"]
-SELECTION             = "(pTBB>450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3))+(pTBB>450e3 && eventWeight!=1)"
-SPECTATORS             = ["mBB","eventWeight"]
+SIG_SELECTION         = "pTBB>450e3 && eventWeight!=1"
+BKG_SELECTION         = "pTBB>450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+SPECTATORS            = ["mBB","eventWeight"]
 
 # Print usage help ------------------------------------------------------------------
 def usage():
@@ -145,8 +146,8 @@ def main():
     dataloader.SetWeightExpression     ( "(eventWeight)", "Signal"   )
     dataloader.SetWeightExpression     ( "(eventWeight)", "Background"   )
 
-    dataloader.AddCut     ( SELECTION+"&&1", "Signal"   )
-    dataloader.AddCut     ( SELECTION+"&&1", "Background"   )
+    dataloader.AddCut     ( SIG_SELECTION+"&&1", "Signal"   )
+    dataloader.AddCut     ( BKG_SELECTION+"&&1", "Background"   )
 
     if "kNN100" in mlist:
         factory.BookMethod( TMVA.Types.kKNN, "KNN100",
@@ -165,12 +166,12 @@ def main():
         #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
         # Default Grad Boost Settings from TMVA User Guide
-        BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=20:PruneMethod=CostComplexity:PruneStrength=50:MaxDepth=1"
-        factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
+        #BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=20:PruneMethod=CostComplexity:PruneStrength=50:MaxDepth=1"
+        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
         # Optimized AdaBoost Settings
-        #BDToptions = "!H:NTrees=400:MinNodeSize=1:MaxDepth=4:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
-        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
+        BDToptions = "!H:NTrees=400:MinNodeSize=1:MaxDepth=4:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
+        factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
         # Optimized Grad Boost Settings
         #BDToptions = "!H:NTrees=400:MinNodeSize=1:MaxDepth=2:BoostType=Grad:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"

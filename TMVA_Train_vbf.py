@@ -13,8 +13,8 @@ DEFAULT_OUTFNAME         = "events.root"
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/hight_pT_samples/MC23ad_vbfhbb_20260205_UB/MC23ad_vbfhbb_20260205_UB.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/high_pT_samples/data2223/tree_data2223.root"
 ################### Boosted0 ####################
-#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_vbfhbb2223.root"
-#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_data2223.root"
+DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_vbfhbb2223.root"
+DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_data2223.root"
 ################### Boosted50 ###################
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted50/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted50/tree_data2223.root"
@@ -25,17 +25,40 @@ DEFAULT_OUTFNAME         = "events.root"
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted70/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted70/tree_data2223.root"
 ################### Boosted80 ###################
-DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted80/tree_vbfhbb2223.root"
-DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted80/tree_data2223.root"
+#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted80/tree_vbfhbb2223.root"
+#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted80/tree_data2223.root"
 
 DEFAULT_TREE             = "Nominal"
 DEFAULT_METHODS          = "BDT"
 
-# For boosted VBF samples removed mBB_angle from variable list and add pTBB>450e3 selection requirement
-VARIABLES             = ["mJJ","pTJJ","pTBB","pT_balance","nJets20pt_rap","dPhiBBJJ","NTrk500PVJ1","NTrk500PVJ2","centralMaxPt","GN2v01bBinB1","GN2v01bBinB2"]
-SIG_SELECTION         = "pTBB>450e3 && eventWeight!=1"
-BKG_SELECTION         = "pTBB>450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
-SPECTATORS            = ["mBB","eventWeight"]
+# For boosted VBF samples removed mBB_angle from variable list
+VARIABLES                           = ["mJJ","pTJJ","pTBB","pT_balance","nJets20pt_rap","dPhiBBJJ","NTrk500PVJ1","NTrk500PVJ2","centralMaxPt","GN2v01bBinB1","GN2v01bBinB2"]
+SPECTATORS                          = ["mBB","eventWeight"]
+
+####################################################################################
+#################################### SELECTIONS ####################################
+####################################################################################
+
+SIG_SELECTION_ptBB_G450             = "pTBB>450e3 && eventWeight!=1"
+BKG_SELECTION_ptBB_G450             = "pTBB>450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
+SIG_SELECTION_ptJJ_G450             = "pTJJ>450e3 && eventWeight!=1"
+BKG_SELECTION_ptJJ_G450             = "pTJJ>450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
+SIG_SELECTION_ptBB_250_450          = "pTBB>250e3 && pTBB<450e3 && eventWeight!=1"
+BKG_SELECTION_ptBB_250_450          = "pTBB>250e3 && pTBB<450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
+SIG_SELECTION_ptJJ_250_450          = "pTJJ>250e3 && pTJJ<450e3 && eventWeight!=1"
+BKG_SELECTION_ptJJ_250_450          = "pTJJ>250e3 && pTJJ<450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
+DEFAULT_SELECTION = "ptBB_G450"
+
+SELECTION_MAP = {
+    "ptBB_G450":    (SIG_SELECTION_ptBB_G450,    BKG_SELECTION_ptBB_G450),
+    "ptJJ_G450":    (SIG_SELECTION_ptJJ_G450,    BKG_SELECTION_ptJJ_G450),
+    "ptBB_250_450": (SIG_SELECTION_ptBB_250_450, BKG_SELECTION_ptBB_250_450),
+    "ptJJ_250_450": (SIG_SELECTION_ptJJ_250_450, BKG_SELECTION_ptJJ_250_450),
+}
 
 # Print usage help ------------------------------------------------------------------
 def usage():
@@ -45,20 +68,21 @@ def usage():
 def main():
     try:
         # retrive command line options
-        shortopts  = "m:i:t:o:vh?"
-        longopts   = ["methods=", "inputfile=", "inputtrees=", "outputfile=", "verbose", "help", "usage"]
+        shortopts  = "m:i:t:s:o:vh?"
+        longopts   = ["methods=", "inputfile=", "inputtrees=", "outputfile=", "selection=" ,"verbose", "help", "usage"]
         opts, args = getopt.getopt( sys.argv[1:], shortopts, longopts )
 
     except getopt.GetoptError:
         usage()
         sys.exit(1)
 
-    infnamesig     = DEFAULT_INFNAMESIG
-    infnameback     = DEFAULT_INFNAMEBACK
-    treeName = DEFAULT_TREE
+    infnamesig  = DEFAULT_INFNAMESIG
+    infnameback = DEFAULT_INFNAMEBACK
+    treeName    = DEFAULT_TREE
     outfname    = DEFAULT_OUTFNAME
     methods     = DEFAULT_METHODS
     verbose     = False
+    selection   = DEFAULT_SELECTION
     for o, a in opts:
         if o in ("-?", "-h", "--help", "--usage"):
             usage()
@@ -69,6 +93,8 @@ def main():
             infname = a
         elif o in ("-o", "--outputfile"):
             outfname = a
+        elif o in ("-s", "--selection"):
+            selection = a
         elif o in ("-t", "--inputtrees"):
             treeName = a
         elif o in ("-v", "--verbose"):
@@ -125,9 +151,6 @@ def main():
     for spect in SPECTATORS:
         dataloader.AddSpectator( spect, spect)
 
-
-
-
     # open file
     inputSig = TFile.Open( infnamesig )
     inputBack = TFile.Open( infnameback )
@@ -146,6 +169,14 @@ def main():
     dataloader.SetWeightExpression     ( "(eventWeight)", "Signal"   )
     dataloader.SetWeightExpression     ( "(eventWeight)", "Background"   )
 
+    if selection not in SELECTION_MAP:
+        print("[ERROR] Selection given is not defined in list of selections:", selection)
+        print("[INFO] List of available selections:", ", ".join(sorted(SELECTION_MAP.keys())))
+        sys.exit(1)
+    SIG_SELECTION, BKG_SELECTION = SELECTION_MAP[selection]
+    print("[INFO] Using selection:", selection)
+    print("[INFO] SIG_SELECTION = ", SIG_SELECTION)
+    print("[INFO] BKG_SELECTION = ", BKG_SELECTION)
     dataloader.AddCut     ( SIG_SELECTION+"&&1", "Signal"   )
     dataloader.AddCut     ( BKG_SELECTION+"&&1", "Background"   )
 
@@ -165,19 +196,14 @@ def main():
         #BDToptions = "!H:NTrees=1000:MinNodeSize=10:MaxDepth=10:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
         #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
-        # Default Grad Boost Settings from TMVA User Guide
-        #BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=20:PruneMethod=CostComplexity:PruneStrength=50:MaxDepth=1"
-        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
-        
-        # Optimized AdaBoost Settings
-        BDToptions = "!H:NTrees=400:MinNodeSize=1:MaxDepth=4:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
+        # Grad Boost 
+        BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=200:PruneMethod=CostComplexity:PruneStrength=50:MaxDepth=2"
         factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
-        # Optimized Grad Boost Settings
-        #BDToptions = "!H:NTrees=400:MinNodeSize=1:MaxDepth=2:BoostType=Grad:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
+        # AdaBoost Settings
+        #BDToptions = "!H:NTrees=200:DoBoostMonitor=True:MinNodeSize=1:MaxDepth=2:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
         #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
-    
     if "MLP" in mlist:
         MLPoptions = "H:!V:NeuronType=tanh:VarTransform=N:NCycles=600:HiddenLayers=N+5:TestRate=5:!UseRegulator";
         factory.BookMethod(dataloader, TMVA.Types.kMLP, "MLP",MLPoptions)
@@ -209,7 +235,6 @@ def main():
     #gApplication.Run() 
 
 # ----------------------------------------------------------
-
 
 if __name__ == "__main__":
     main()

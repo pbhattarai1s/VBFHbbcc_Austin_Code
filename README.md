@@ -6,8 +6,9 @@ To run a training, input your sig/bkg samples on lines 11-12, add your desired v
 ```bash
 setupATLAS
 lsetup "root 6.36.02-x86_64-el9-gcc14-opt"
-python TMVA_Train_vbf.py
+python TMVA_Train_vbf.py --selection <chosen_selection>
 ```
+The selections that you can choose from: `ptBB_G450`, `ptJJ_G450`, `ptBB_250_450`, `ptJJ_250_450`.
 
 # Creating ROC Curves and Plotting Test Trees
 Update test tree paths and labeling in `multiROCdrawer.C`

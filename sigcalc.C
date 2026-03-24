@@ -24,12 +24,41 @@ double getWeightedYield(TTree* t, const std::string& expr)
 
 void sigcalc(){
 
-    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Unblinded_MC/AdaBoost_default_events.root";
-    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted0_AdaBoost_default_events.root";
-    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted50_AdaBoost_default_events.root";
-    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted60_AdaBoost_default_events.root";
-    //const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted70_AdaBoost_default_events.root";
-    const char* TMVA_Model = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted80_AdaBoost_default_events.root";
+    // Resolved pTBB > 450 GeV
+    const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_GradBoost_default_ptBB_G450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_G450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_GradBoost_default_ptBB_G450.root";
+  
+    
+    // Boosted pTBB > 450 GeV
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted0_AdaBoost_default_events.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted50_AdaBoost_default_events.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted60_AdaBoost_default_events.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted70_AdaBoost_default_events.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted80_AdaBoost_default_events.root";
+
+    // Boosted pTJJ > 450 GeV
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted0_AdaBoost_default_ptJJ_G450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted50_AdaBoost_default_ptJJ_G450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted60_AdaBoost_default_ptJJ_G450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted70_AdaBoost_default_ptJJ_G450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted80_AdaBoost_default_ptJJ_G450.root";
+
+    // Boosted 250 < pTBB < 450 GeV
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted0_AdaBoost_default_ptBB_250_450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted50_AdaBoost_default_ptBB_250_450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted60_AdaBoost_default_ptBB_250_450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted70_AdaBoost_default_ptBB_250_450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted80_AdaBoost_default_ptBB_250_450.root";
+
+    // Boosted 250 < pTJJ > 450 GeV
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted0_AdaBoost_default_ptJJ_250_450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted50_AdaBoost_default_ptJJ_250_450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted60_AdaBoost_default_ptJJ_250_450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted70_AdaBoost_default_ptJJ_250_450.root";
+    //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted80_AdaBoost_default_ptJJ_250_450.root";
+
     const char* tree_path = "dataset/TestTree";
 
     const char* mBB_branch = "mBB";
@@ -46,13 +75,13 @@ void sigcalc(){
     const double MIDBIN  = 140000.0;
     const double HIGHBIN = 200000.0;
     
-    TFile* f = TFile::Open(TMVA_Model);
+    TFile* f = TFile::Open(TMVA_FILE);
     if(!f || f->IsZombie()){
-        std::cerr << "[ERROR] Cannot find file: " << TMVA_Model << "\n";
+        std::cerr << "[ERROR] Cannot find file: " << TMVA_FILE << "\n";
         return;
     }
     else {
-        std::cout << "[INFO] Successfully found input file, opening: " << TMVA_Model << "\n";
+        std::cout << "[INFO] Successfully found input file, opening: " << TMVA_FILE << "\n";
     }
 
     TTree* t = dynamic_cast<TTree*>(f->Get(tree_path));
@@ -186,8 +215,8 @@ void sigcalc(){
     // Scan significance vs BDT cut (explicit, no lambdas)
     // ------------------------------------------------------------
     const int nSteps = 1000;     // 0.00 -> 1.00 in 0.01 steps
-    const double bdtMin = 0.0;  // if your BDT is [-1,1], change to -1.0
-    const double bdtMax = 1.0;
+    const double bdtMin = -1;  // if your BDT is [-1,1], change to -1.0
+    const double bdtMax = 1;
     const double step = (bdtMax - bdtMin) / (nSteps - 1);
 
     TGraph* gSigVsBDT = new TGraph();
@@ -252,6 +281,8 @@ void sigcalc(){
     gSigVsBDT->SetLineColor(kBlue);
     gSigVsBDT->SetLineWidth(2);
     gSigVsBDT->Draw("AL");  // line only
+    gPad->Update();
+    gSigVsBDT->GetXaxis()->SetLimits(-1, 1);
 
     // ATLAS Internal on left
     TLatex latex;
@@ -266,8 +297,17 @@ void sigcalc(){
     latex2.SetTextSize(0.045);
     latex2.DrawLatex(0.27, 0.85, "Internal");
 
+    TLatex latex3;
+    latex3.SetNDC();
+    latex3.SetTextFont(42);      
+    latex3.SetTextSize(0.04);
+    latex3.DrawLatex(0.14, 0.81, "Resolved77 VBF Trigger AB (D) Model");
+    //latex3.DrawLatex(0.14, 0.81, "Resolved77 VBF Trigger GB (D) Model");
+    //latex3.DrawLatex(0.14, 0.81, "Resolved77 1b Triggers AB (D) Model");
+    //latex3.DrawLatex(0.14, 0.81, "Resolved77 1b Triggers GB (D) Model");
+
     // Box in NDC coordinates: (x1,y1) to (x2,y2)
-    TPaveText* statsBox = new TPaveText(0.58, 0.72, 0.88, 0.88, "NDC");
+    TPaveText* statsBox = new TPaveText(0.14, 0.63, 0.42, 0.76, "NDC");
     statsBox->SetFillColor(0);   // transparent/white
     statsBox->SetFillStyle(1001);
     statsBox->SetBorderSize(1);
@@ -280,8 +320,34 @@ void sigcalc(){
 
     statsBox->Draw();
 
-    c_scan->SaveAs("sig_vs_bdt_Boosted80.png");
-    //c_scan->SaveAs("sig_vs_bdt_Boosted0.pdf");
+    c_scan->SaveAs("sig_vs_bdt_Resolved77_AdaBoost_ptBB_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Resolved77_GradBoost_ptBB_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Resolved771b_AdaBoost_ptBB_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Resolved771b_GradBoost_ptBB_G450.png");
+
+    //c_scan->SaveAs("sig_vs_bdt_Boosted0_ptBB_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted50_ptBB_G450_test.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted60_ptBB_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted70_ptBB_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted80_ptBB_G450.png");
+
+    //c_scan->SaveAs("sig_vs_bdt_Boosted0_ptJJ_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted50_ptJJ_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted60_ptJJ_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted70_ptJJ_G450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted80_ptJJ_G450.png");
+
+    //c_scan->SaveAs("sig_vs_bdt_Boosted0_ptBB_250_450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted50_ptBB_250_450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted60_ptBB_250_450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted70_ptBB_250_450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted80_ptBB_250_450.png");
+
+    //c_scan->SaveAs("sig_vs_bdt_Boosted0_ptJJ_250_450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted50_ptJJ_250_450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted60_ptJJ_250_450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted70_ptJJ_250_450.png");
+    //c_scan->SaveAs("sig_vs_bdt_Boosted80_ptJJ_250_450.png");
 
     f->Close();
 

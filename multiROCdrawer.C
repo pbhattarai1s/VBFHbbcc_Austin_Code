@@ -21,7 +21,7 @@ void multiROCdrawer() {
   SetAtlasStyle();
 
   // -----------------------------
-  // Configure your 8 inputs here
+  // List of Samples
   // -----------------------------
   std::vector<TString> samples = {
     // RESOLVED TREES
@@ -39,21 +39,46 @@ void multiROCdrawer() {
     //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model3_events.root",
     //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model4_events.root",
     //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model5_events.root",
-    // BOOSTED Trees
-    //"trainings/trees/BoostedVBF/Boosted0_AdaBoost_default_events.root",
-    //"trainings/trees/BoostedVBF/Boosted50_AdaBoost_default_events.root",
-    //"trainings/trees/BoostedVBF/Boosted60_AdaBoost_default_events.root",
-    //"trainings/trees/BoostedVBF/Boosted70_AdaBoost_default_events.root",
-    "trainings/trees/BoostedVBF/Boosted80_AdaBoost_default_events.root",
-    //"trainings/trees/BoostedVBF/Boosted0_GradBoost_default_events.root",
-    //"trainings/trees/BoostedVBF/Boosted50_GradBoost_default_events.root",
-    //"trainings/trees/BoostedVBF/Boosted60_GradBoost_default_events.root",
-    //"trainings/trees/BoostedVBF/Boosted70_GradBoost_default_events.root",
-    "trainings/trees/BoostedVBF/Boosted80_GradBoost_default_events.root",
+    //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root",
+    //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_GradBoost_default_ptBB_G450.root",
+    "trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_G450.root",
+    "trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_GradBoost_default_ptBB_G450.root",
+
+    ///////////////////////////// BOOSTED Trees ///////////////////////////////////
+    // ptBB_G450
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted0_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted50_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted60_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted70_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted80_AdaBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted0_GradBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted50_GradBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted60_GradBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted70_GradBoost_default_events.root",
+    //"trainings/trees/BoostedVBF/ptBB_G450/Boosted80_GradBoost_default_events.root",
+    // ptJJ_G450
+    //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted0_AdaBoost_default_ptJJ_G450.root",
+    //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted50_AdaBoost_default_ptJJ_G450.root",
+    //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted60_AdaBoost_default_ptJJ_G450.root",
+    //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted70_AdaBoost_default_ptJJ_G450.root",
+    //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted80_AdaBoost_default_ptJJ_G450.root",
+    // ptBB_250_450
+    //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted0_AdaBoost_default_ptBB_250_450.root",
+    //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted50_AdaBoost_default_ptBB_250_450.root",
+    //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted60_AdaBoost_default_ptBB_250_450.root",
+    //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted70_AdaBoost_default_ptBB_250_450.root",
+    //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted80_AdaBoost_default_ptBB_250_450.root",
+    // ptJJ_250_450
+    //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted0_AdaBoost_default_ptJJ_250_450.root",
+    //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted50_AdaBoost_default_ptJJ_250_450.root",
+    //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted60_AdaBoost_default_ptJJ_250_450.root",
+    //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted70_AdaBoost_default_ptJJ_250_450.root",
+    //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted80_AdaBoost_default_ptJJ_250_450.root",
+
   };
 
   std::vector<TString> labels = {
-    "Default (AdaBoost)",
+    //"Default (AdaBoost)",
     //"AdaBoost Model 1",
     //"AdaBoost Model 2",
     //"AdaBoost Model 3",
@@ -61,16 +86,53 @@ void multiROCdrawer() {
     //"AdaBoost Model 5",
     //"AdaBoost Model 6",
     //"AdaBoost Model 7",
-    "Default (GradBoost)",
+    //"Default (GradBoost)",
     //"GradBoost Model 1",
     //"GradBoost Model 2",
     //"GradBoost Model 3",
     //"GradBoost Model 4",
     //"GradBoost Model 5",
+
+    //"Resolved77 AB (D) ptBB > 450 GeV",
+    //"Resolved77 GB (D) ptBB > 450 GeV",
+    "Resolved771b AB (D) ptBB > 450 GeV",
+    "Resolved771b GB (D) ptBB > 450 GeV",
+
+
+    //"Boosted50 AdaBoost (Default)",
+    //"Boosted60 AdaBoost (Default)",
+    //"Boosted70 AdaBoost (Default)",
+    //"Boosted80 AdaBoost (Default)",
+
+    //"Boosted0 AB (D) ptBB > 450 GeV",
+    //"Boosted0 AB (D) ptJJ > 450 GeV",
+    //"Boosted0 AB (D) 250 < ptBB < 450 GeV",
+    //"Boosted0 AB (D) 250 < ptJJ < 450 GeV",
+
+    //"Boosted50 AB (D) ptBB > 450 GeV",
+    //"Boosted50 AB (D) ptJJ > 450 GeV",
+    //"Boosted50 AB (D) 250 < ptBB < 450 GeV",
+    //"Boosted50 AB (D) 250 < ptJJ < 450 GeV",
+
+    //"Boosted60 AB (D) ptBB > 450 GeV",
+    //"Boosted60 AB (D) ptJJ > 450 GeV",
+    //"Boosted60 AB (D) 250 < ptBB < 450 GeV",
+    //"Boosted60 AB (D) 250 < ptJJ < 450 GeV",
+
+    //"Boosted70 AB (D) ptBB > 450 GeV",
+    //"Boosted70 AB (D) ptJJ > 450 GeV",
+    //"Boosted70 AB (D) 250 < ptBB < 450 GeV",
+    //"Boosted70 AB (D) 250 < ptJJ < 450 GeV",
+
+    //"Boosted80 AB (D) ptBB > 450 GeV",
+    //"Boosted80 AB (D) ptJJ > 450 GeV",
+    //"Boosted80 AB (D) 250 < ptBB < 450 GeV",
+    //"Boosted80 AB (D) 250 < ptJJ < 450 GeV",
+
   };
 
   std::vector<int> colors = {
-    kRed+1, kGreen+2, kBlue+1, kMagenta+1,
+    kBlue+1, kMagenta+1, kRed+1, kGreen+2,
     kOrange+7, kCyan+2, kViolet+1, kBlack
   };
 
@@ -169,7 +231,10 @@ void multiROCdrawer() {
   ax->GetXaxis()->SetLabelSize(0); 
   ax->Draw();
 
-  TLegend *leg = new TLegend(0.18, 0.49, 0.48, 0.83);
+  // Legend in the top left
+  //TLegend *leg = new TLegend(0.18, 0.49, 0.48, 0.83);
+  // Legend in the bottom right
+  TLegend *leg = new TLegend(0.30, 0.05, 0.88, 0.28);
   leg->SetFillColor(0);
   leg->SetShadowColor(0);
   leg->SetBorderSize(0);
@@ -224,7 +289,8 @@ void multiROCdrawer() {
     frame->GetYaxis()->SetNdivisions(505);
     frame->GetXaxis()->SetLabelOffset(0.005);
     frame->GetXaxis()->SetTitle("Signal efficiency");
-    frame->GetYaxis()->SetTitle("case/default");
+    frame->GetYaxis()->SetTitle("Grad/Ada");
+    //frame->GetYaxis()->SetTitle("cuts/pTBB>450 GeV");
     frame->Draw("hist");
 
     // Draw ratio for each case
@@ -252,7 +318,46 @@ void multiROCdrawer() {
   //c->SaveAs("rocCurve_8.eps");
   //c->SaveAs("Boosted0_AdaBoost_Models.png");
   //c->SaveAs("Boosted0_GradBoost_Models.png");
-  c->SaveAs("Boosted80_AdaGrad_comp.png");
+  //c->SaveAs("Boosted80_AdaGrad_comp.png");
+
+  //c->SaveAs("Resolved77_AdaBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Resolved77_GradBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Resolved771b_AdaBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Resolved771b_GradBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Resolved77_comb_ROC_ptBB_G450.png");
+  c->SaveAs("Resolved771b_comb_ROC_ptBB_G450.png");
+  //c->SaveAs("Resolved_vbf1b_comb_ROC_ptBB_G450.png");
+
+
+  //c->SaveAs("Boosted0_AdaBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Boosted0_AdaBoost_ROC_ptJJ_G450.png");
+  //c->SaveAs("Boosted0_AdaBoost_ROC_ptBB_250_450.png");
+  //c->SaveAs("Boosted0_AdaBoost_ROC_ptJJ_250_450.png");
+  //c->SaveAs("Boosted0_AdaBoost_ROC_cuts_compared.png");
+
+  //c->SaveAs("Boosted50_AdaBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Boosted50_AdaBoost_ROC_ptJJ_G450.png");
+  //c->SaveAs("Boosted50_AdaBoost_ROC_ptBB_250_450.png");
+  //c->SaveAs("Boosted50_AdaBoost_ROC_ptJJ_250_450.png");
+  //c->SaveAs("Boosted50_AdaBoost_ROC_cuts_compared.png");
+
+  //c->SaveAs("Boosted60_AdaBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Boosted60_AdaBoost_ROC_ptJJ_G450.png");
+  //c->SaveAs("Boosted60_AdaBoost_ROC_ptBB_250_450.png");
+  //c->SaveAs("Boosted60_AdaBoost_ROC_ptJJ_250_450.png");
+  //c->SaveAs("Boosted60_AdaBoost_ROC_cuts_compared.png");
+
+  //c->SaveAs("Boosted70_AdaBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Boosted70_AdaBoost_ROC_ptJJ_G450.png");
+  //c->SaveAs("Boosted70_AdaBoost_ROC_ptBB_250_450.png");
+  //c->SaveAs("Boosted70_AdaBoost_ROC_ptJJ_250_450.png");
+  //c->SaveAs("Boosted70_AdaBoost_ROC_cuts_compared.png");
+
+  //c->SaveAs("Boosted80_AdaBoost_ROC_ptBB_G450.png");
+  //c->SaveAs("Boosted80_AdaBoost_ROC_ptJJ_G450.png");
+  //c->SaveAs("Boosted80_AdaBoost_ROC_ptBB_250_450.png");
+  //c->SaveAs("Boosted80_AdaBoost_ROC_ptJJ_250_450.png");
+  //c->SaveAs("Boosted80_AdaBoost_ROC_cuts_compared.png");
 
   // cleanup files
   for (int k = 0; k < nCases; ++k) {

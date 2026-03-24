@@ -66,14 +66,42 @@ void BDT_hist(){
   enum class NormMode { RAW, UNIT_AREA };
   constexpr NormMode MODE = NormMode::UNIT_AREA;  // RAW or UNIT_AREA
 
-  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Unblinded_MC/AdaBoost_default_events.root";
-  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted0_AdaBoost_default_events.root";
-  const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted50_AdaBoost_default_events.root";
-  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted60_AdaBoost_default_events.root";
-  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted70_AdaBoost_default_events.root";
-  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/Boosted80_AdaBoost_default_events.root";
+  // Resolved pTBB > 450 GeV
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_GradBoost_default_ptBB_G450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_G450.root";
+  const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_GradBoost_default_ptBB_G450.root";
+  
+  // Boosted pTBB > 450 GeV
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted0_AdaBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted50_AdaBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted60_AdaBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted70_AdaBoost_default_events.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted80_AdaBoost_default_events.root";
+
+  // Boosted pTJJ > 450 GeV
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted0_AdaBoost_default_ptJJ_G450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted50_AdaBoost_default_ptJJ_G450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted60_AdaBoost_default_ptJJ_G450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted70_AdaBoost_default_ptJJ_G450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_G450/Boosted80_AdaBoost_default_ptJJ_G450.root";
+
+  // Boosted 250 < pTBB < 450 GeV
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted0_AdaBoost_default_ptBB_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted50_AdaBoost_default_ptBB_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted60_AdaBoost_default_ptBB_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted70_AdaBoost_default_ptBB_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted80_AdaBoost_default_ptBB_250_450.root";
+
+  // Boosted 250 < pTJJ > 450 GeV
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted0_AdaBoost_default_ptJJ_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted50_AdaBoost_default_ptJJ_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted60_AdaBoost_default_ptJJ_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted70_AdaBoost_default_ptJJ_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted80_AdaBoost_default_ptJJ_250_450.root";
+
   const char* TREE_PATH   = "dataset/TestTree";   // or dataset/TrainTree
-  const char* OUTDIR      = "tmva_mBB_sigbkg_BOOSTED";
+  const char* OUTDIR      = "tmva_mBB_sigbkg_Resolved77";
 
   const char* MBB_BRANCH  = "mBB";
   const char* BDT_BRANCH  = "BDT";                // BDT, BDTG, etc.
@@ -82,17 +110,23 @@ void BDT_hist(){
   const int SIG_ID = 0;                           // verify for your TMVA file
   const int BKG_ID = 1;                           // verify for your TMVA file
   
-  // Resolved best BDT cut
-  //const double BDT_CUT = 0.456;
-  // Boosted0 best BDT cut
+  // Resolved77 AB (D) ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.233;
+  // Resolved77 GB (D) ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.742;
+  // Resolved771b AB (D) ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.333;
+  // Resolved771b GB (D) ptBB > 450 GeV best BDT cut
+  const double BDT_CUT = 0.782;
+  // Boosted0 ptBB > 450 GeV best BDT cut
   //const double BDT_CUT = 0.314;  
-  // Boosted50 best BDT cut
-  const double BDT_CUT = 0.372; 
-  // Boosted60 best BDT cut
+  // Boosted50 ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.155; 
+  // Boosted60 ptBB > 450 GeV best BDT cut
   //const double BDT_CUT = 0.252; 
-  // Boosted70 best BDT cut
+  // Boosted70 ptBB > 450 GeV best BDT cut
   //const double BDT_CUT = 0.275;
-  // Boosted80 best BDT cut
+  // Boosted80 ptBB > 450 GeV best BDT cut
   //const double BDT_CUT = 0.264;
 
   // mBB binning (in displayed units)
@@ -235,6 +269,15 @@ void BDT_hist(){
     latex.SetTextFont(42);
     latex.SetTextSize(0.04);
     latex.DrawLatex(0.2,0.8,panelTitle);
+
+    TLatex latex2;
+    latex2.SetNDC();
+    latex2.SetTextFont(42);      
+    latex2.SetTextSize(0.03);
+    //latex2.DrawLatex(0.2, 0.76, "Resolved77 VBF Trigger AB (D) Model");
+    //latex2.DrawLatex(0.2, 0.76, "Resolved77 VBF Trigger GB (D) Model");
+    //latex2.DrawLatex(0.2, 0.76, "Resolved77 1b Triggers AB (D) Model");
+    latex2.DrawLatex(0.2, 0.76, "Resolved77 1b Triggers GB (D) Model");
 
     // ratio = Sig/Bkg
     p2->cd();

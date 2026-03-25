@@ -31,5 +31,7 @@ root -l -q sigcalc.C
 # Generating mBB Histogram
 Update trained model path and add best BDT cut from `sigcalc.C` into `BDT_hist.C`
 ```bash
-root -l -q BDT_hist.C
+root -l -q 'BDT_hist.C(true)'
+root -l -q 'BDT_hist.C(false)'
 ````
+The `false` flag computes the histograms with weight yields while the `true` flag computers the histograms with a normalization of 1 for signal and background entries.

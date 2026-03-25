@@ -16,6 +16,12 @@ Update test tree paths and labeling in `multiROCdrawer.C`
 root -l -q multiROCdrawer.C
 ````
 
+# Creating Classification Distributions fro Test Trees
+Update test tree paths and labeling in `ClassifierD.C`
+```bash
+root -l -q ClassifierD.C
+```
+
 # Calculating S/sqrt(B) and Plotting vs BDT Cut
 `sigcalc.C` generates an output summary of inclusive and BDT-cut weighted yields as well as calculates S/sqrt(B) for a given input BDT cut. The script will also give you a summary of BDT cut with the largest value of S/sqrt(B) and plot S/sqrt(B) as a function of BDT cut from 0-1.
 ```bash

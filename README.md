@@ -19,7 +19,7 @@ root -l -q multiROCdrawer.C
 # Creating Classification Distributions fro Test Trees
 Update test tree paths and labeling in `ClassifierD.C`
 ```bash
-root -l -q ClassifierD.C
+root -l -q ClassiferD.C
 ```
 
 # Calculating S/sqrt(B) and Plotting vs BDT Cut

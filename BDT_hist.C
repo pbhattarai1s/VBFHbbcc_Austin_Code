@@ -59,16 +59,27 @@ static void safeDivide(TH1* ratio, const TH1* num, const TH1* den){
   }
 }
 
-void BDT_hist(bool normalize = false){
+void BDT_hist(bool normalize = true){
 
   gStyle->SetOptStat(0);
 
   // Resolved pTBB > 450 GeV
-  const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root";
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_GradBoost_default_ptBB_G450.root";
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_G450.root";
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_GradBoost_default_ptBB_G450.root";
   
+  // Resolved pTJJ > 450 GeV
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_G450.root";
+  
+  // Resolved 250 < pTBB < 450 GeV (only for VBF trigger)
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_250_450.root";
+  
+  // Resolved 250 < pTJJ < 450 GeV
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_250_450.root";
+  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_250_450.root";
+
   // Boosted pTBB > 450 GeV
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted0_AdaBoost_default_events.root";
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_G450/Boosted50_AdaBoost_default_events.root";
@@ -91,14 +102,14 @@ void BDT_hist(bool normalize = false){
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptBB_250_450/Boosted80_AdaBoost_default_ptBB_250_450.root";
 
   // Boosted 250 < pTJJ > 450 GeV
-  //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted0_AdaBoost_default_ptJJ_250_450.root";
+  const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted0_AdaBoost_default_ptJJ_250_450.root";
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted50_AdaBoost_default_ptJJ_250_450.root";
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted60_AdaBoost_default_ptJJ_250_450.root";
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted70_AdaBoost_default_ptJJ_250_450.root";
   //const char* TMVA_FILE = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/TMVA_workspace/trainings/trees/BoostedVBF/ptJJ_250_450/Boosted80_AdaBoost_default_ptJJ_250_450.root";
 
   const char* TREE_PATH   = "dataset/TestTree";   // or dataset/TrainTree
-  const char* OUTDIR      = "tmva_mBB_sigbkg_Resolved77";
+  const char* OUTDIR      = "tmva_mBB_sigbkg_Boosted";
 
   const char* MBB_BRANCH  = "mBB";
   const char* BDT_BRANCH  = "BDT";                // BDT, BDTG, etc.
@@ -107,37 +118,43 @@ void BDT_hist(bool normalize = false){
   const int SIG_ID = 0;                           // verify for your TMVA file
   const int BKG_ID = 1;                           // verify for your TMVA file
   
-  const double BDT_CUT = 0.233; // Resolved77 AB (D) ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.232; // Resolved77 AB (D) ptBB > 450 GeV best BDT cut
   //const double BDT_CUT = 0.742; // Resolved77 GB (D) ptBB > 450 GeV best BDT cut
   //const double BDT_CUT = 0.333; // Resolved771b AB (D) ptBB > 450 GeV best BDT cut
   //const double BDT_CUT = 0.782; // Resolved771b GB (D) ptBB > 450 GeV best BDT cut
 
+  //const double BDT_CUT = 0.192; // Resolved77 AB (D) ptJJ > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.273; // Resolved771b AB (D) ptJJ > 450 GeV best BDT cut
+
+  //const double BDT_CUT = 0.273; // Resolved77 AB (D) 250 < ptBB < 450 GeV best BDT cut
+
+  //const double BDT_CUT = 0.232; // Resolved77 AB (D) 250 < ptJJ < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.354; // Resolved771b AB (D) 250 < ptJJ < 450 GeV best BDT cut
+
   //const double BDT_CUT = 0.313; // Boosted0  ptBB > 450 GeV best BDT cut
-  //const double BDT_CUT = 0.155; // Boosted50 ptBB > 450 GeV best BDT cut
-  //const double BDT_CUT = 0.252; // Boosted60 ptBB > 450 GeV best BDT cut
-  //const double BDT_CUT = 0.275; // Boosted70 ptBB > 450 GeV best BDT cut
-  //const double BDT_CUT = 0.264; // Boosted80 ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.150;
+  //const double BDT_CUT = 0.374; // Boosted50 ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.253; // Boosted60 ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.212; // Boosted70 ptBB > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.253; // Boosted80 ptBB > 450 GeV best BDT cut
 
-  //const double BDT_CUT = 0.313; // Boosted0  ptJJ > 450 GeV best BDT cut
-  //const double BDT_CUT = 0.155; // Boosted50 ptJJ > 450 GeV best BDT cut
-  //const double BDT_CUT = 0.252; // Boosted60 ptJJ > 450 GeV best BDT cut
-  //const double BDT_CUT = 0.275; // Boosted70 ptJJ > 450 GeV best BDT cut
-  //const double BDT_CUT = 0.264; // Boosted80 ptJJ > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.515; // Boosted0  ptJJ > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.313; // Boosted50 ptJJ > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.172; // Boosted60 ptJJ > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.212; // Boosted70 ptJJ > 450 GeV best BDT cut
+  //const double BDT_CUT = 0.172; // Boosted80 ptJJ > 450 GeV best BDT cut
 
-  //const double BDT_CUT = 0.313; // Boosted0  250 GeV < ptBB < 450 GeV best BDT cut
-  //const double BDT_CUT = 0.155; // Boosted50 250 GeV < ptBB < 450 GeV best BDT cut
-  //const double BDT_CUT = 0.252; // Boosted60 250 GeV < ptBB < 450 GeV best BDT cut
-  //const double BDT_CUT = 0.275; // Boosted70 250 GeV < ptBB < 450 GeV best BDT cut
-  //const double BDT_CUT = 0.264; // Boosted80 250 GeV < ptBB < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.273; // Boosted0  250 GeV < ptBB < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.152; // Boosted50 250 GeV < ptBB < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.172; // Boosted60 250 GeV < ptBB < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.253; // Boosted70 250 GeV < ptBB < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.172; // Boosted80 250 GeV < ptBB < 450 GeV best BDT cut
 
-  //const double BDT_CUT = 0.313; // Boosted0  250 GeV < ptJJ < 450 GeV best BDT cut
-  //const double BDT_CUT = 0.155; // Boosted50 250 GeV < ptJJ < 450 GeV best BDT cut
-  //const double BDT_CUT = 0.252; // Boosted60 250 GeV < ptJJ < 450 GeV best BDT cut
-  //const double BDT_CUT = 0.275; // Boosted70 250 GeV < ptJJ < 450 GeV best BDT cut
-  //const double BDT_CUT = 0.264; // Boosted80 250 GeV < ptJJ < 450 GeV best BDT cut
-
-
-
+  const double BDT_CUT = 0.212; // Boosted0  250 GeV < ptJJ < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.051; // Boosted50 250 GeV < ptJJ < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.232; // Boosted60 250 GeV < ptJJ < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.091; // Boosted70 250 GeV < ptJJ < 450 GeV best BDT cut
+  //const double BDT_CUT = 0.091; // Boosted80 250 GeV < ptJJ < 450 GeV best BDT cut
 
   // mBB binning (in displayed units)
   const int NBINS = 40;
@@ -285,21 +302,25 @@ void BDT_hist(bool normalize = false){
     latex2.SetNDC();
     latex2.SetTextFont(42);      
     latex2.SetTextSize(0.03);
-    latex2.DrawLatex(0.2, 0.76, "Resolved77 VBF Trigger AB (D) Model");
+    //latex2.DrawLatex(0.2, 0.76, "Resolved77 VBF Trigger AB (D) Model");
     //latex2.DrawLatex(0.2, 0.76, "Resolved77 VBF Trigger GB (D) Model");
     //latex2.DrawLatex(0.2, 0.76, "Resolved77 1b Triggers AB (D) Model");
     //latex2.DrawLatex(0.2, 0.76, "Resolved77 1b Triggers GB (D) Model");
-    //latex2.DrawLatex(0.2, 0.76, "Boosted VBF Trigger AB (D) Model");
+    latex2.DrawLatex(0.2, 0.76, "Boosted0 VBF Trigger AB (D) Model");
+    //latex2.DrawLatex(0.2, 0.76, "Boosted50 VBF Trigger AB (D) Model");
+    //latex2.DrawLatex(0.2, 0.76, "Boosted60 VBF Trigger AB (D) Model");
+    //latex2.DrawLatex(0.2, 0.76, "Boosted70 VBF Trigger AB (D) Model");
+    //latex2.DrawLatex(0.2, 0.76, "Boosted80 VBF Trigger AB (D) Model");
 
     TLatex latex3;
     latex3.SetNDC();
     latex3.SetTextFont(42);      
     latex3.SetTextSize(0.03);
     // Cuts
-    latex3.DrawLatex(0.2, 0.72, "ptBB > 450 GeV");
+    //latex3.DrawLatex(0.2, 0.72, "ptBB > 450 GeV");
     //latex3.DrawLatex(0.2, 0.72, "ptJJ > 450 GeV");
     //latex3.DrawLatex(0.2, 0.72, "250 GeV < ptBB < 450 GeV");
-    //latex3.DrawLatex(0.2, 0.72, "250 GeV < ptJJ < 450 GeV");
+    latex3.DrawLatex(0.2, 0.72, "250 GeV < ptJJ < 450 GeV");
 
     // ratio = Sig/Bkg
     p2->cd();
@@ -344,38 +365,6 @@ void BDT_hist(bool normalize = false){
 
   drawPanel(hSigInc, hBkgInc, "Inclusive", "mBB_inclusive");
   drawPanel(hSigCut, hBkgCut, Form("BDT > %.2f", BDT_CUT), "mBB_BDTcut");
-
-  // optional combined 2-panel simple canvas (no ratio), if wanted:
-  TCanvas* c2 = new TCanvas("c2","",1200,500);
-  c2->Divide(2,1);
-
-  c2->cd(1);
-  hSigInc->SetMaximum(1.2*std::max(hSigInc->GetMaximum(), hBkgInc->GetMaximum()));
-  hSigInc->Draw("hist");
-  hBkgInc->Draw("hist same");
-  {
-    TLegend* leg = new TLegend(0.70, 0.78, 0.89, 0.89);
-    leg->SetBorderSize(0); leg->SetFillStyle(0); leg->SetTextSize(0.04);
-    leg->AddEntry(hSigInc,"Signal","l");
-    leg->AddEntry(hBkgInc,"Background","l");
-    leg->Draw();
-  }
-
-  c2->cd(2);
-  hSigCut->SetMaximum(1.2*std::max(hSigCut->GetMaximum(), hBkgCut->GetMaximum()));
-  hSigCut->Draw("hist");
-  hBkgCut->Draw("hist same");
-  {
-    TLegend* leg = new TLegend(0.70, 0.78, 0.89, 0.89);
-    leg->SetBorderSize(0); leg->SetFillStyle(0); leg->SetTextSize(0.04);
-    leg->AddEntry(hSigCut,"Signal","l");
-    leg->AddEntry(hBkgCut,"Background","l");
-    leg->Draw();
-  }
-
-  //c2->SaveAs(Form("%s/Boosted0_mBB.png", OUTDIR));
-  //c2->SaveAs(Form("%s/Boosted0_mBB.pdf", OUTDIR));
-  delete c2;
 
   delete hSigInc; delete hBkgInc; delete hSigCut; delete hBkgCut;
   f->Close();

@@ -10,11 +10,13 @@ import ROOT
 DEFAULT_OUTFNAME         = "events.root"
 
 ################### Resolved ###################
-#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/hight_pT_samples/MC23ad_vbfhbb_20260205_UB/MC23ad_vbfhbb_20260205_UB.root"
-#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/high_pT_samples/data2223/tree_data2223.root"
+DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/high_pT_samples/data2223/tree_data2223.root"
+DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/high_pT_samples/MC23ad_vbfhbb_20260205_UB/MC23ad_vbfhbb_20260205_UB.root"
+#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved77/MC23ad_vbfhbb/tree_vbfhbb2223.root"
+#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved77/data2223/tree_data2223.root"
 ################### Boosted0 ####################
-DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_vbfhbb2223.root"
-DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_data2223.root"
+#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_vbfhbb2223.root"
+#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_data2223.root"
 ################### Boosted50 ###################
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted50/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted50/tree_data2223.root"
@@ -32,12 +34,24 @@ DEFAULT_TREE             = "Nominal"
 DEFAULT_METHODS          = "BDT"
 
 # For boosted VBF samples removed mBB_angle from variable list
-VARIABLES                           = ["mJJ","pTJJ","pTBB","pT_balance","nJets20pt_rap","dPhiBBJJ","NTrk500PVJ1","NTrk500PVJ2","centralMaxPt","GN2v01bBinB1","GN2v01bBinB2"]
+VARIABLES                           = ["mBB_angle","mJJ","pTJJ","pTBB","pT_balance","nJets20pt_rap","dPhiBBJJ","NTrk500PVJ1","NTrk500PVJ2","centralMaxPt","GN2v01bBinB1","GN2v01bBinB2"]
 SPECTATORS                          = ["mBB","eventWeight"]
 
 ####################################################################################
 #################################### SELECTIONS ####################################
 ####################################################################################
+
+SIG_SELECTION_ptBB_G200             = "pTBB>200e3 && eventWeight!=1"
+BKG_SELECTION_ptBB_G200             = "pTBB>200e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
+SIG_SELECTION_ptJJ_G200             = "pTJJ>200e3 && eventWeight!=1"
+BKG_SELECTION_ptJJ_G200             = "pTJJ>200e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
+SIG_SELECTION_ptBB_G250             = "pTBB>250e3 && eventWeight!=1"
+BKG_SELECTION_ptBB_G250             = "pTBB>250e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
+SIG_SELECTION_ptJJ_G250             = "pTJJ>250e3 && eventWeight!=1"
+BKG_SELECTION_ptJJ_G250             = "pTJJ>250e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
 
 SIG_SELECTION_ptBB_G450             = "pTBB>450e3 && eventWeight!=1"
 BKG_SELECTION_ptBB_G450             = "pTBB>450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
@@ -45,17 +59,30 @@ BKG_SELECTION_ptBB_G450             = "pTBB>450e3 && eventWeight==1 && (mBB<100e
 SIG_SELECTION_ptJJ_G450             = "pTJJ>450e3 && eventWeight!=1"
 BKG_SELECTION_ptJJ_G450             = "pTJJ>450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
 
+SIG_SELECTION_ptBB_200_450          = "pTBB>200e3 && pTBB<450e3 && eventWeight!=1"
+BKG_SELECTION_ptBB_200_450          = "pTBB>200e3 && pTBB<450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
+SIG_SELECTION_ptJJ_200_450          = "pTJJ>200e3 && pTJJ<450e3 && eventWeight!=1"
+BKG_SELECTION_ptJJ_200_450          = "pTJJ>200e3 && pTJJ<450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+
 SIG_SELECTION_ptBB_250_450          = "pTBB>250e3 && pTBB<450e3 && eventWeight!=1"
 BKG_SELECTION_ptBB_250_450          = "pTBB>250e3 && pTBB<450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
 
 SIG_SELECTION_ptJJ_250_450          = "pTJJ>250e3 && pTJJ<450e3 && eventWeight!=1"
 BKG_SELECTION_ptJJ_250_450          = "pTJJ>250e3 && pTJJ<450e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
 
+
 DEFAULT_SELECTION = "ptBB_G450"
 
 SELECTION_MAP = {
+    "ptBB_G200":    (SIG_SELECTION_ptBB_G200,    BKG_SELECTION_ptBB_G200),
+    "ptJJ_G200":    (SIG_SELECTION_ptJJ_G200,    BKG_SELECTION_ptJJ_G200),
+    "ptBB_G250":    (SIG_SELECTION_ptBB_G250,    BKG_SELECTION_ptBB_G250),
+    "ptJJ_G250":    (SIG_SELECTION_ptJJ_G250,    BKG_SELECTION_ptJJ_G250),
     "ptBB_G450":    (SIG_SELECTION_ptBB_G450,    BKG_SELECTION_ptBB_G450),
     "ptJJ_G450":    (SIG_SELECTION_ptJJ_G450,    BKG_SELECTION_ptJJ_G450),
+    "ptBB_200_450": (SIG_SELECTION_ptBB_200_450, BKG_SELECTION_ptBB_200_450),
+    "ptJJ_200_450": (SIG_SELECTION_ptJJ_200_450, BKG_SELECTION_ptJJ_200_450),
     "ptBB_250_450": (SIG_SELECTION_ptBB_250_450, BKG_SELECTION_ptBB_250_450),
     "ptJJ_250_450": (SIG_SELECTION_ptJJ_250_450, BKG_SELECTION_ptJJ_250_450),
 }
@@ -197,12 +224,12 @@ def main():
         #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
         # Grad Boost 
-        BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=200:PruneMethod=CostComplexity:PruneStrength=50:MaxDepth=2"
-        factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
+        #BDToptions ="!H:!V:NTrees=1000:BoostType=Grad:Shrinkage=0.30:UseBaggedGrad:GradBaggingFraction=0.6:SeparationType=GiniIndex:nCuts=200:PruneMethod=CostComplexity:PruneStrength=50:MaxDepth=2"
+        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
         # AdaBoost Settings
-        #BDToptions = "!H:NTrees=200:DoBoostMonitor=True:MinNodeSize=1:MaxDepth=2:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
-        #factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
+        BDToptions = "!H:NTrees=400:DoBoostMonitor=True:MinNodeSize=1:MaxDepth=4:BoostType=AdaBoost:AdaBoostBeta=0.15:SeparationType=GiniIndex:nCuts=100:PruneMethod=NoPruning:VerbosityLevel=Error"
+        factory.BookMethod(dataloader, TMVA.Types.kBDT, "BDT",BDToptions)
         
     if "MLP" in mlist:
         MLPoptions = "H:!V:NeuronType=tanh:VarTransform=N:NCycles=600:HiddenLayers=N+5:TestRate=5:!UseRegulator";

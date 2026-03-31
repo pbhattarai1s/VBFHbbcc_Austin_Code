@@ -40,10 +40,46 @@ static void DrawATLASInternal(double x, double y, double textSize=0.05)
   lat2.DrawLatex(x + 0.12, y, "Internal");
 }
 
-void ClassiferD(                      //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_G450/Boosted0_AdaBoost_default_ptJJ_G450.root",
+void ClassiferD(                  // Resolved77 vbf and 1b trigger samples
+                                  //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root",
                                   //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved77/Resolved77_GradBoost_default_ptBB_G450.root",
                                   //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_G450.root",
                                   //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_GradBoost_default_ptBB_G450.root",
+
+                                  //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G450.root",
+                                  //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_G450.root",
+
+                                  //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_250_450.root",
+                                  const char* inFile      = "trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_250_450.root",
+
+                                  //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_250_450.root",
+                                  //const char* inFile      = "trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_250_450.root",
+
+                                  //Boosted0 samples
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_G450/Boosted0_AdaBoost_default_events.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_250_450/Boosted0_AdaBoost_default_ptBB_250_450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_G450/Boosted0_AdaBoost_default_ptJJ_G450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted0_AdaBoost_default_ptJJ_250_450.root",
+                                  //Boosted50 samples
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_G450/Boosted50_AdaBoost_default_events.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_250_450/Boosted50_AdaBoost_default_ptBB_250_450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_G450/Boosted50_AdaBoost_default_ptJJ_G450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted50_AdaBoost_default_ptJJ_250_450.root",
+                                  //Boosted60 samples
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_G450/Boosted60_AdaBoost_default_events.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_250_450/Boosted60_AdaBoost_default_ptBB_250_450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_G450/Boosted60_AdaBoost_default_ptJJ_G450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted60_AdaBoost_default_ptJJ_250_450.root",
+                                  //Boosted70 samples
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_G450/Boosted70_AdaBoost_default_events.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_250_450/Boosted70_AdaBoost_default_ptBB_250_450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_G450/Boosted70_AdaBoost_default_ptJJ_G450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted70_AdaBoost_default_ptJJ_250_450.root",
+                                  //Boosted80 samples
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_G450/Boosted80_AdaBoost_default_events.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptBB_250_450/Boosted80_AdaBoost_default_ptBB_250_450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_G450/Boosted80_AdaBoost_default_ptJJ_G450.root",
+                                  //const char* inFile      = "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted80_AdaBoost_default_ptJJ_250_450.root",
                                   const char* treePath    = "dataset/TestTree",
                                   const char* bdtBranch   = "BDT",
                                   const char* weightVar   = "weight",
@@ -53,10 +89,45 @@ void ClassiferD(                      //const char* inFile      = "trainings/tre
                                   bool cutIsGreater       = true,
                                   bool drawSignifPad      = false,
                                   double signifYMax       = 0.0,   // set 4.0 if you *really* want 0..4
+                                  // Resolved77 vbf and 1b trigger samples
                                   //const char* outBase     = "classier_Resolved77_ABD_ptBB_G450") // output file name
                                   //const char* outBase     = "classier_Resolved77_GBD_ptBB_G450") // output file name
-                                  const char* outBase     = "classier_Resolved771b_ABD_ptBB_G450") // output file name
+                                  //const char* outBase     = "classier_Resolved771b_ABD_ptBB_G450") // output file name
                                   //const char* outBase     = "classier_Resolved771b_GBD_ptBB_G450") // output file name
+
+                                  //const char* outBase     = "classier_Resolved77_ABD_ptJJ_G450") // output file name
+                                  //const char* outBase     = "classier_Resolved771b_ABD_ptJJ_G450") // output file name
+
+                                  //const char* outBase     = "classier_Resolved77_ABD_ptBB_250_450") // output file name
+                                  //const char* outBase     = "classier_Resolved771b_ABD_ptBB_250_450") // output file name
+
+                                  //const char* outBase     = "classier_Resolved77_ABD_ptJJ_250_450") // output file name
+                                  const char* outBase     = "classier_Resolved771b_ABD_ptJJ_250_450") // output file name
+                                  // Boosted0 samples
+                                  //const char* outBase     = "classier_Boosted0_ABD_ptBB_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted0_ABD_ptBB_250_450") // output file name
+                                  //const char* outBase     = "classier_Boosted0_ABD_ptJJ_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted0_ABD_ptJJ_250_450") // output file name
+                                  // Boosted50 samples
+                                  //const char* outBase     = "classier_Boosted50_ABD_ptBB_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted50_ABD_ptBB_250_450") // output file name
+                                  //const char* outBase     = "classier_Boosted50_ABD_ptJJ_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted50_ABD_ptJJ_250_450") // output file name
+                                  // Boosted60 samples
+                                  //const char* outBase     = "classier_Boosted60_ABD_ptBB_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted60_ABD_ptBB_250_450") // output file name
+                                  //const char* outBase     = "classier_Boosted60_ABD_ptJJ_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted60_ABD_ptJJ_250_450") // output file name
+                                  // Boosted70 samples
+                                  //const char* outBase     = "classier_Boosted70_ABD_ptBB_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted70_ABD_ptBB_250_450") // output file name
+                                  //const char* outBase     = "classier_Boosted70_ABD_ptJJ_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted70_ABD_ptJJ_250_450") // output file name
+                                  // Boosted80 samples
+                                  //const char* outBase     = "classier_Boosted80_ABD_ptBB_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted80_ABD_ptBB_250_450") // output file name
+                                  //const char* outBase     = "classier_Boosted80_ABD_ptJJ_G450") // output file name
+                                  //const char* outBase     = "classier_Boosted80_ABD_ptJJ_250_450") // output file name
 {
   gStyle->SetOptStat(0);
   gStyle->SetOptTitle(0);
@@ -215,10 +286,27 @@ void ClassiferD(                      //const char* inFile      = "trainings/tre
   latex3.SetNDC();
   latex3.SetTextFont(42);      
   latex3.SetTextSize(0.035);
+  //Resolved77 vbf and 1b triggers
   //latex3.DrawLatex(0.14, 0.77, "Resolved77 VBF Trigger AB (D) Model");
   //latex3.DrawLatex(0.14, 0.77, "Resolved77 VBF Trigger GB (D) Model");
   latex3.DrawLatex(0.14, 0.77, "Resolved77 1b Triggers AB (D) Model");
   //latex3.DrawLatex(0.14, 0.77, "Resolved77 1b Triggers GB (D) Model");
+  //Boosted samples
+  //latex3.DrawLatex(0.14, 0.77, "Boosted0 VBF Trigger AB (D) Model");
+  //latex3.DrawLatex(0.14, 0.77, "Boosted50 VBF Trigger AB (D) Model");
+  //latex3.DrawLatex(0.14, 0.77, "Boosted60 VBF Trigger AB (D) Model");
+  //latex3.DrawLatex(0.14, 0.77, "Boosted70 VBF Trigger AB (D) Model");
+  //latex3.DrawLatex(0.14, 0.77, "Boosted80 VBF Trigger AB (D) Model");
+
+  TLatex latex4;
+  latex4.SetNDC();
+  latex4.SetTextFont(42);      
+  latex4.SetTextSize(0.035);
+  // Cuts
+  //latex4.DrawLatex(0.14, 0.73, "ptBB > 450 GeV");
+  //latex4.DrawLatex(0.14, 0.73, "250 GeV < ptBB < 450 GeV");
+  //latex4.DrawLatex(0.14, 0.73, "ptJJ > 450 GeV");
+  latex4.DrawLatex(0.14, 0.73, "250 GeV < ptJJ < 450 GeV");
 
   // -----------------------------
   // Bottom pad: S/sqrt(B) vs cut (from yield hists)
@@ -298,9 +386,7 @@ void ClassiferD(                      //const char* inFile      = "trainings/tre
 
   // Save
   TString outPng = Form("%s.png", outBase);
-  TString outPdf = Form("%s.pdf", outBase);
   c->SaveAs(outPng);
-  c->SaveAs(outPdf);
 
-  std::cout << "[OK] Wrote: " << outPng << ", " << outPdf << std::endl;
+  std::cout << "[OK] Wrote: " << outPng << std::endl;
 }

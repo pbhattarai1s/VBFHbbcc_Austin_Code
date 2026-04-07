@@ -12,14 +12,21 @@ DEFAULT_OUTFNAME         = "events.root"
 ################### Resolved ###################
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/high_pT_samples/data2223/tree_data2223.root"
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/high_pT_samples/MC23ad_vbfhbb_20260205_UB/MC23ad_vbfhbb_20260205_UB.root"
+################### Resolved77 ###################
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved77/MC23ad_vbfhbb/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved77/data2223/tree_data2223.root"
+################### Resolved70 ###################
+DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved70/MC23ad_vbfhbb/tree_vbfhbb2223.root"
+DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved70/data2223/tree_data2223.root"
+################### Resolved65 ###################
+#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved65/MC23ad_vbfhbb/tree_vbfhbb2223.root"
+#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved65/data2223/tree_data2223.root"
 ################### Boosted0 ####################
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_data2223.root"
 ################### Boosted50 ###################
-DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted50/tree_vbfhbb2223.root"
-DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted50/tree_data2223.root"
+#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted50/tree_vbfhbb2223.root"
+#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted50/tree_data2223.root"
 ################### Boosted60 ###################
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted60/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted60/tree_data2223.root"
@@ -34,7 +41,7 @@ DEFAULT_TREE             = "Nominal"
 DEFAULT_METHODS          = "BDT"
 
 # For boosted VBF samples removed mBB_angle from variable list
-VARIABLES                           = ["mJJ","pTJJ","pTBB","pT_balance","nJets20pt_rap","dPhiBBJJ","NTrk500PVJ1","NTrk500PVJ2","centralMaxPt","GN2v01bBinB1","GN2v01bBinB2"]
+VARIABLES                           = ["mBB_angle","mJJ","pTJJ","pTBB","pT_balance","nJets20pt_rap","dPhiBBJJ","NTrk500PVJ1","NTrk500PVJ2","centralMaxPt","GN2v01bBinB1","GN2v01bBinB2"]
 SPECTATORS                          = ["mBB","eventWeight"]
 
 ####################################################################################
@@ -53,8 +60,8 @@ BKG_SELECTION_ptBB_G250             = "pTBB>250e3 && eventWeight==1 && (mBB<100e
 SIG_SELECTION_ptJJ_G250             = "pTJJ>250e3 && eventWeight!=1"
 BKG_SELECTION_ptJJ_G250             = "pTJJ>250e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
 
-SIG_SELECTION_ptBB_G300             = "pTJJ>300e3 && eventWeight!=1"
-BKG_SELECTION_ptBB_G300             = "pTJJ>300e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
+SIG_SELECTION_ptBB_G300             = "pTBB>300e3 && eventWeight!=1"
+BKG_SELECTION_ptBB_G300             = "pTBB>300e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"
 
 SIG_SELECTION_ptJJ_G300             = "pTJJ>300e3 && eventWeight!=1"
 BKG_SELECTION_ptJJ_G300             = "pTJJ>300e3 && eventWeight==1 && (mBB<100e3 || mBB>140e3)"

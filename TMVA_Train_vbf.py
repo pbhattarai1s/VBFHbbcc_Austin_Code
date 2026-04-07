@@ -16,11 +16,11 @@ DEFAULT_OUTFNAME         = "events.root"
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved77/MC23ad_vbfhbb/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved77/data2223/tree_data2223.root"
 ################### Resolved70 ###################
-DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved70/MC23ad_vbfhbb/tree_vbfhbb2223.root"
-DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved70/data2223/tree_data2223.root"
+DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved70/tree_vbfhbb2223.root"
+DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved70/tree_data2223.root"
 ################### Resolved65 ###################
-#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved65/MC23ad_vbfhbb/tree_vbfhbb2223.root"
-#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved65/data2223/tree_data2223.root"
+#DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved65/tree_vbfhbb2223.root"
+#DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/resolved65/tree_data2223.root"
 ################### Boosted0 ####################
 #DEFAULT_INFNAMESIG           = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_vbfhbb2223.root"
 #DEFAULT_INFNAMEBACK          = "/eos/user/a/amullins/VBFHbbcc_FullRun3/high_pT_studies/ntuples/boostedVBF/boosted0/tree_data2223.root"

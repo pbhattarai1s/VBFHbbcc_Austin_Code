@@ -401,7 +401,7 @@ void drawSingleModel(const ModelConfig& model, const TString& bdtBranch, const T
   delete c;
 }
 
-void multiROCdrawer(const char* yamlFile = ""){
+void multiROCdrawer(const char* yamlFile){
   SetAtlasStyle();
 
   if (!yamlFile || std::string(yamlFile).empty()) {

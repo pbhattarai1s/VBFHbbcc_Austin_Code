@@ -83,6 +83,7 @@ TString buildWeightCut(const TString& weightBranch, int classID, const TString& 
   if (extraCut.IsNull() || extraCut == "" || extraCut == "1"){
     return Form("%s*(classID==%d)", weightBranch.Data(), classID);
   }
+  
   return Form("%s((classID==%d) && (%s))", weightBranch.Data(), classID, extraCut.Data());
 }
 
@@ -161,6 +162,18 @@ CurveData buildCurve(TH1D* hSig, TH1D* hBkg, int color, int lineStyle, double mi
   out.graph->SetLineStyle(lineStyle);
 
   return out;
+}
+
+TH1F* sampleGraph(const TGraph* g, const TString& name, int nBins = 100){
+  TH1F* h = new TH1F(name, "", nBins, 0.0, 1.0);
+  h->SetDirectory(nullptr);
+
+  for (int i = 1; i <= nBins, ++i){
+    const double x = h->GetXaxis()->GetBinCenter(i);
+    h->SetBinContent(i, g->Eval(x));
+  }
+  
+  return h;
 }
 
 void multiROCdrawer() {

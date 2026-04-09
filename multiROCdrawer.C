@@ -79,190 +79,27 @@ ApplyConfig loadConfig(const char* yamlFile){
   return out;
 }
 
+TString buildWeightCut(const TString& weightBranch, int classID, const TString& extraCut){
+  if (extraCut.IsNull() || extraCut == "" || extraCut == "1"){
+    return Form("%s*(classID==%d)", weightBranch.Data(), classID);
+  }
+  return Form("%s((classID==%d) && (%s))", weightBranch.Data(), classID, extraCut.Data());
+}
+
+TH1D* makeHist(TTree* tree, const TString& histName, const TString& branch, int nBins, double xMin, double xMax, const TString& selection){
+  TObjet* old = gROOT->FindObject(histName);
+  if (old) delete old;
+
+  TH1D* h = new TH1D(histName, "", nBins, xMin, xMax);
+  h->Sumw2();
+  h->SetDirectory(nullptr);
+
+  tree->Draw(Form("%s>>%s", branch.Data(), histName.Data()), selection.Data(), "goff");
+  return h;
+}
+
 void multiROCdrawer() {
  SetAtlasStyle();
-
-
- // -----------------------------
- // List of Samples
- // -----------------------------
- std::vector<TString> samples = {
-   // RESOLVED TREES
-   // Old Resolved1b trees
-   //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_default_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model1_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model2_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model3_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model4_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model5_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model6_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/AdaBoost_Model7_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_default_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model1_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model2_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model3_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model4_events.root",
-   //"trainings/trees/resolvedVBF/Unblinded_MC/GradBoost_Model5_events.root",
-   // ptBB_G450
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root",
-   //"Resolved77_AdaBoost_Model1_ptBB_G450.root",
-   //"Resolved77_AdaBoost_Model2_ptBB_G450.root",
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_GradBoost_default_ptBB_G450.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_G450.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_GradBoost_default_ptBB_G450.root",
-   // ptJJ_G450
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G450.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_G450.root",
-   // ptBB_250_450
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_250_450.root",
-   //"Resolved77_AdaBoost_Model1_ptBB_G200.root",
-   "Resolved77_AdaBoost_Model2_ptBB_G200.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_250_450.root",
-   //"",
-   // ptJJ_250_450
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_250_450.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_250_450.root",
-   // ptBB_G200
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G200.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_G200.root",
-   // ptBB_G250
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G250.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptBB_G250.root",
-   // ptJJ_G200
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G200.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_G200.root",
-   // ptJJ_G250
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G250.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_G250.root",
-   // ptBB_200_450
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_200_450.root",
-   // ptJJ_200_450
-   //"trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_200_450.root",
-   //"trainings/trees/ResolvedVBF/Resolved1b/Resolved1b_AdaBoost_default_ptJJ_200_450.root",
-
-
-   ///////////////////////////// BOOSTED Trees ///////////////////////////////////
-   // ptBB_G450
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted0_AdaBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted50_AdaBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted60_AdaBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted70_AdaBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted80_AdaBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted0_GradBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted50_GradBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted60_GradBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted70_GradBoost_default_events.root",
-   //"trainings/trees/BoostedVBF/ptBB_G450/Boosted80_GradBoost_default_events.root",
-   // ptJJ_G450
-   //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted0_AdaBoost_default_ptJJ_G450.root",
-   //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted50_AdaBoost_default_ptJJ_G450.root",
-   //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted60_AdaBoost_default_ptJJ_G450.root",
-   //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted70_AdaBoost_default_ptJJ_G450.root",
-   //"trainings/trees/BoostedVBF/ptJJ_G450/Boosted80_AdaBoost_default_ptJJ_G450.root",
-   // ptBB_250_450
-   //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted0_AdaBoost_default_ptBB_250_450.root",
-   //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted50_AdaBoost_default_ptBB_250_450.root",
-   //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted60_AdaBoost_default_ptBB_250_450.root",
-   //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted70_AdaBoost_default_ptBB_250_450.root",
-   //"trainings/trees/BoostedVBF/ptBB_250_450/Boosted80_AdaBoost_default_ptBB_250_450.root",
-   // ptJJ_250_450
-   //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted0_AdaBoost_default_ptJJ_250_450.root",
-   //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted50_AdaBoost_default_ptJJ_250_450.root",
-   //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted60_AdaBoost_default_ptJJ_250_450.root",
-   //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted70_AdaBoost_default_ptJJ_250_450.root",
-   //"trainings/trees/BoostedVBF/ptJJ_250_450/Boosted80_AdaBoost_default_ptJJ_250_450.root",
-
-
- };
-
-
- std::vector<TString> labels = {
-   //"Default (AdaBoost)",
-   //"AdaBoost Model 1",
-   //"AdaBoost Model 2",
-   //"AdaBoost Model 3",
-   //"AdaBoost Model 4",
-   //"AdaBoost Model 5",
-   //"AdaBoost Model 6",
-   //"AdaBoost Model 7",
-   //"Default (GradBoost)",
-   //"GradBoost Model 1",
-   //"GradBoost Model 2",
-   //"GradBoost Model 3",
-   //"GradBoost Model 4",
-   //"GradBoost Model 5",
-
-
-   //"Resolved77 AB (D) ptBB > 450 GeV",
-   //"Resolved77 AB Model1 ptBB > 450 GeV",
-   //"Resolved77 AB Model2 ptBB > 450 GeV",
-   //"Resolved77 GB (D) ptBB > 450 GeV",
-   //"Resolved771b AB (D) ptBB > 450 GeV",
-   //"Resolved771b GB (D) ptBB > 450 GeV",
-
-
-   //"Resolved77 AB (D) ptJJ > 450 GeV",
-   //"Resolved771b AB (D) ptJJ > 450 GeV",
-
-
-   //"Resolved77 AB (D) 250 GeV < ptBB < 450 GeV",
-   //"Resolved771b AB (D) 250 GeV < ptBB < 450 GeV",
-
-
-   //"Resolved77 AB (D) 250 GeV < ptJJ < 450 GeV",
-   //"Resolved771b AB (D) 250 GeV < ptJJ < 450 GeV",
-
-   //"Resolved77 AB (D) ptBB > 200 GeV",
-   //"Resolved77 AB Model1 ptBB > 200 GeV",
-   "Resolved77 AB Model2 ptBB > 200 GeV",
-
-
-   //"Boosted50 AdaBoost (Default)",
-   //"Boosted60 AdaBoost (Default)",
-   //"Boosted70 AdaBoost (Default)",
-   //"Boosted80 AdaBoost (Default)",
-
-
-   //"Boosted0 AB (D) ptBB > 450 GeV",
-   //"Boosted0 AB (D) ptJJ > 450 GeV",
-   //"Boosted0 AB (D) 250 < ptBB < 450 GeV",
-   //"Boosted0 AB (D) 250 < ptJJ < 450 GeV",
-
-
-   //"Boosted50 AB (D) ptBB > 450 GeV",
-   //"Boosted50 AB (D) ptJJ > 450 GeV",
-   //"Boosted50 AB (D) 250 < ptBB < 450 GeV",
-   //"Boosted50 AB (D) 250 < ptJJ < 450 GeV",
-
-
-   //"Boosted60 AB (D) ptBB > 450 GeV",
-   //"Boosted60 AB (D) ptJJ > 450 GeV",
-   //"Boosted60 AB (D) 250 < ptBB < 450 GeV",
-   //"Boosted60 AB (D) 250 < ptJJ < 450 GeV",
-
-
-   //"Boosted70 AB (D) ptBB > 450 GeV",
-   //"Boosted70 AB (D) ptJJ > 450 GeV",
-   //"Boosted70 AB (D) 250 < ptBB < 450 GeV",
-   //"Boosted70 AB (D) 250 < ptJJ < 450 GeV",
-
-
-   //"Boosted80 AB (D) ptBB > 450 GeV",
-   //"Boosted80 AB (D) ptJJ > 450 GeV",
-   //"Boosted80 AB (D) 250 < ptBB < 450 GeV",
-   //"Boosted80 AB (D) 250 < ptJJ < 450 GeV",
-
-
- };
-
-
- std::vector<int> colors = {
-   //kBlue+1, kRed+1, kGreen+2, kMagenta+1,
-   //kMagenta+1,
-   kGreen+1,
-   //kOrange+7, kCyan+2, kViolet+1, kBlack
-   //kRed+1, kOrange+7, kGreen+2, kCyan+2, kBlue+1, kMagenta+1, kViolet+1, kBlack
- };
 
 
  const int nBinsROC = 100;
@@ -518,75 +355,6 @@ void multiROCdrawer() {
      }
    }
  }
-
-
- // -----------------------------
- // Save
- // -----------------------------
- //c->SaveAs("rocCurve_8.eps");
- //c->SaveAs("Boosted0_AdaBoost_Models.png");
- //c->SaveAs("Boosted0_GradBoost_Models.png");
- //c->SaveAs("Boosted80_AdaGrad_comp.png");
-
-
- //c->SaveAs("Resolved77_AdaBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Resolved77_GradBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Resolved771b_AdaBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Resolved771b_GradBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Resolved77_comb_ROC_ptBB_G450.png");
- //c->SaveAs("Resolved771b_comb_ROC_ptBB_G450.png");
- //c->SaveAs("Resolved_vbf1b_comb_ROC_ptBB_G450.png");
-
-
- //c->SaveAs("Resolved77_AdaBoost_ROC_ptBB_250_450.png");
- //c->SaveAs("Resolved77_AdaBoost_ROC_ptJJ_250_450.png");
- //c->SaveAs("Resolved77_AdaBoost_ROC_ptJJ_G450.png");
- //c->SaveAs("Resolved771b_AdaBoost_ROC_ptJJ_250_450.png");
- //c->SaveAs("Resolved771b_AdaBoost_ROC_ptJJ_G450.png");
- //c->SaveAs("Resolved77_ABD_ptBB_G450_ROC.png");
- //c->SaveAs("Resolved77_AB_Model1_ptBB_G450_ROC.png");
- //c->SaveAs("Resolved77_AB_Model2_ptBB_G450_ROC.png");
- //c->SaveAs("Resolved771b_comb_ROC_all_cuts.png");
- //c->SaveAs("Resolved_vbf1b_comb_ROC_all_cuts.png");
-
- //c->SaveAs("Resolved77_ABD_ptBB_200_ROC.png");
- //c->SaveAs("Resolved77_AB_Model1_ptBB_G200_ROC.png");
- c->SaveAs("Resolved77_AB_Model2_ptBB_G200_ROC.png");
-
- //c->SaveAs("Boosted0_AdaBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Boosted0_AdaBoost_ROC_ptJJ_G450.png");
- //c->SaveAs("Boosted0_AdaBoost_ROC_ptBB_250_450.png");
- //c->SaveAs("Boosted0_AdaBoost_ROC_ptJJ_250_450.png");
- //c->SaveAs("Boosted0_AdaBoost_ROC_cuts_compared.png");
-
-
- //c->SaveAs("Boosted50_AdaBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Boosted50_AdaBoost_ROC_ptJJ_G450.png");
- //c->SaveAs("Boosted50_AdaBoost_ROC_ptBB_250_450.png");
- //c->SaveAs("Boosted50_AdaBoost_ROC_ptJJ_250_450.png");
- //c->SaveAs("Boosted50_AdaBoost_ROC_cuts_compared.png");
-
-
- //c->SaveAs("Boosted60_AdaBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Boosted60_AdaBoost_ROC_ptJJ_G450.png");
- //c->SaveAs("Boosted60_AdaBoost_ROC_ptBB_250_450.png");
- //c->SaveAs("Boosted60_AdaBoost_ROC_ptJJ_250_450.png");
- //c->SaveAs("Boosted60_AdaBoost_ROC_cuts_compared.png");
-
-
- //c->SaveAs("Boosted70_AdaBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Boosted70_AdaBoost_ROC_ptJJ_G450.png");
- //c->SaveAs("Boosted70_AdaBoost_ROC_ptBB_250_450.png");
- //c->SaveAs("Boosted70_AdaBoost_ROC_ptJJ_250_450.png");
- //c->SaveAs("Boosted70_AdaBoost_ROC_cuts_compared.png");
-
-
- //c->SaveAs("Boosted80_AdaBoost_ROC_ptBB_G450.png");
- //c->SaveAs("Boosted80_AdaBoost_ROC_ptJJ_G450.png");
- //c->SaveAs("Boosted80_AdaBoost_ROC_ptBB_250_450.png");
- //c->SaveAs("Boosted80_AdaBoost_ROC_ptJJ_250_450.png");
- //c->SaveAs("Boosted80_AdaBoost_ROC_cuts_compared.png");
-
 
  // cleanup files
  for (int k = 0; k < nCases; ++k) {

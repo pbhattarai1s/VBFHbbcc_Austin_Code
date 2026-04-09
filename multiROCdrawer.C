@@ -43,7 +43,6 @@ struct AppConfig{
 double integrateCurve(const std::vector<double>& x, const std::vector<double>& y) {
  if (x.size() < 2 || y.size() < 2 || x.size() != y.size()) return 0.0;
 
-
  double area = 0.0;
  for (size_t i = 1; i < x.size(); ++i) {
    area += 0.5 * (y[i] + y[i-1]) * std::fabs(x[i] - x[i-1]);
@@ -51,6 +50,12 @@ double integrateCurve(const std::vector<double>& x, const std::vector<double>& y
  return area;
 }
 
+TString getRequiredString(const YAML::Node& node, const char* key){
+  if (!node[key]){
+    throw std::runtime_error(std::string("Missing required YAML key: ") +key);
+  }
+  return TString(node[key].as<std::string>());
+}
 
 void multiROCdrawer() {
  SetAtlasStyle();

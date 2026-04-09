@@ -18,6 +18,7 @@ R__LOAD_LIBRARY(libyaml-cpp)
 #include <TH1F.h>
 #include <TString.h>
 #include <TPaveText.h>
+#include <TLine.h>
 
 #include <yaml-cpp/yaml.h>
 
@@ -26,6 +27,7 @@ R__LOAD_LIBRARY(libyaml-cpp)
 #include <string>
 #include <stdexcept>
 #include <iostream>
+#include <algorithm>
 
 struct ModelConfig{
   TString path;
@@ -322,10 +324,43 @@ void drawSingleModel(const ModelConfig& model, const TString& bdtBranch, const T
   pad2->Draw();
   pad2->cd();
 
+  TH1F* hTest  = nullptr;
+  TH1F* hTrain = nullptr;
+  TH1F* hRatio = nullptr;
+
+  double ratioMax = ratioYMax;
+  double ratioMin = ratioYMin;
+
+  if (nTreeTypes >= 2 && curves[0].graph && curves[1].graph) {
+    hTest  = sampleGraph(curves[0].graph,  Form("hTest_%s",  model.histName.Data()));
+    hTrain = sampleGraph(curves[1].graph, Form("hTrain_%s", model.histName.Data()));
+    hRatio = (TH1F*)hTrain->Clone(Form("hRatio_%s", model.histName.Data()));
+    hRatio->SetDirectory(nullptr); 
+    hRatio->Divide(hTest);
+
+    double ymaxRatio = 1.0;
+    double yminRatio = 1.0;
+
+    for (int i = 1; i <= hRatio->GetNbinsX(); ++i){
+      double y = hRatio->GetBinContent(i);
+      if (y <= 0.0) continue;
+      if (y > ymaxRatio) ymaxRatio = y;
+      if (y < yminRatio) yminRatio = y;
+    }
+
+    double maxDev = std::max(ymaxRatio - 1.0, 1.0 - yminRatio);
+    ratioMax = 1.0 + 1.2 * maxDev;
+    ratioMin = 1.0 - 1.2 * maxDev;
+  }
+
+  else{
+    std::cerr << "WARNING: Train/Test ratio could not be drawn for " << model.legendLabel << std::endl;
+  }
+
   TH1F *frame = new TH1F(frameName.Data(), "", 100, 0.0, 1.0);
   frame->SetDirectory(nullptr);
-  frame->SetMaximum(ratioYMax);
-  frame->SetMinimum(ratioYMin);
+  frame->SetMaximum(ratioMax);
+  frame->SetMinimum(ratioMin);
   frame->GetYaxis()->SetLabelSize(0.10);
   frame->GetXaxis()->SetLabelSize(0.10);
   frame->GetXaxis()->SetTitleSize(0.10);
@@ -337,29 +372,23 @@ void drawSingleModel(const ModelConfig& model, const TString& bdtBranch, const T
   frame->GetYaxis()->SetTitle("Train/Test");
   frame->Draw("hist");
 
-  TH1F* hTest  = nullptr;
-  TH1F* hTrain = nullptr;
-  TH1F* hRatio = nullptr;
+  TLine *line1 = new TLine(0.0, 1.0, 1.0, 1.0);
+  line1->SetLineColor(kBlack);
+  line1->SetLineStyle(2);
+  line1->SetLineWidth(2);
+  line1->Draw("SAME");
 
-  if (nTreeTypes >= 2 && curves[0].graph && curves[1].graph) {
-    hTest  = sampleGraph(curves[0].graph,  Form("hTest_%s",  model.histName.Data()));
-    hTrain = sampleGraph(curves[1].graph, Form("hTrain_%s", model.histName.Data()));
-    hRatio = (TH1F*)hTrain->Clone(Form("hRatio_%s", model.histName.Data()));
-    hRatio->SetDirectory(nullptr); 
-    hRatio->Divide(hTest);
-    hRatio->SetLineColor(color);
-    hRatio->SetLineWidth(2);
-    hRatio->Draw("hist SAME");
-  }
-  else{
-    std::cerr << "WARNING: Train/Test ratio could not be drawn for " << model.legendLabel << std::endl;
-  }
+  hRatio->SetLineColor(color);
+  hRatio->SetLineWidth(2);
+  hRatio->Draw("hist SAME");
 
   c->SaveAs(model.outputPlot.Data());
 
   delete hTest;
   delete hTrain;
   delete hRatio;
+  delete line1;
+  delete frame;
 
   for (int t = 0; t < nTreeTypes; ++t){
     delete curves[t].graph;

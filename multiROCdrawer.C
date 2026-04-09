@@ -1,11 +1,10 @@
-#ifdef _CLING_
-R_LOAD_LIBRARY(libyaml-cpp)
+#ifdef __CLING__
+R__LOAD_LIBRARY(libyaml-cpp)
 #endif
 
 #include "/afs/cern.ch/user/a/amullins/PHYSICS/styles/AtlasUtils.C"
 #include "/afs/cern.ch/user/a/amullins/PHYSICS/styles/AtlasStyle.C"
 #include "/afs/cern.ch/user/a/amullins/PHYSICS/styles/AtlasLabels.C"
-
 
 #include <TCanvas.h>
 #include <TDirectory.h>
@@ -18,6 +17,7 @@ R_LOAD_LIBRARY(libyaml-cpp)
 #include <TH1D.h>
 #include <TH1F.h>
 #include <TString.h>
+#include <TPaveText.h>
 
 #include <yaml-cpp/yaml.h>
 
@@ -29,16 +29,23 @@ R_LOAD_LIBRARY(libyaml-cpp)
 
 struct ModelConfig{
   TString path;
-  TString selection;
   TString legendLabel;
   TString histName;
   TString outputPlot;
   int color = -1;
-}
+};
 
 struct ApplyConfig{
   std::vector<ModelConfig> models;
-}
+};
+
+struct CurveData {
+  TH1D* hSig = nullptr;
+  TH1D* hBkg = nullptr;
+  TGraph* graph = nullptr;
+  double rejectionArea = -1.0;
+  double rocAUC = -1.0;
+};
 
 double integrateCurve(const std::vector<double>& x, const std::vector<double>& y) {
  if (x.size() < 2 || y.size() < 2 || x.size() != y.size()) return 0.0;
@@ -69,7 +76,6 @@ ApplyConfig loadConfig(const char* yamlFile){
   for (const auto& m: cfg["models"]){
     ModelConfig model;
     model.path = getRequiredString(m, "path");
-    model.selection = m["selection"] ? TString(m["selection"].as<std>::string()) : "1";
     model.legendLabel = getRequiredString(m, "legend_label");
     model.histName = getRequiredString(m, "hist_name");
     model.outputPlot = getRequiredString(m, "output_plot");
@@ -79,24 +85,24 @@ ApplyConfig loadConfig(const char* yamlFile){
   return out;
 }
 
-TString buildWeightCut(const TString& weightBranch, int classID, const TString& extraCut){
-  if (extraCut.IsNull() || extraCut == "" || extraCut == "1"){
+TString buildWeightedCut(const TString& weightBranch, int classID){
     return Form("%s*(classID==%d)", weightBranch.Data(), classID);
-  }
-  
-  return Form("%s((classID==%d) && (%s))", weightBranch.Data(), classID, extraCut.Data());
 }
 
-TH1D* makeHist(TTree* tree, const TString& histName, const TString& branch, int nBins, double xMin, double xMax, const TString& selection){
-  TObjet* old = gROOT->FindObject(histName);
+TH1D* makeHist(TTree* tree, const TString& histName, const TString& branch, int nBins, double xMin, double xMax, const TString& cut){
+  TObject* old = gROOT->FindObject(histName);
   if (old) delete old;
 
-  TH1D* h = new TH1D(histName, "", nBins, xMin, xMax);
-  h->Sumw2();
-  h->SetDirectory(nullptr);
+  tree->Draw(Form("%s>>%s(%d, %f, %f)", branch.Data(), histName.Data(), nBins, xMin, xMax), cut.Data(), "goff");
 
-  tree->Draw(Form("%s>>%s", branch.Data(), histName.Data()), selection.Data(), "goff");
-  return h;
+  TH1D* h = (TH1D*)gDirectory->Get(histName.Data());
+  if (!h) {
+    std::cerr << "ERROR: histogram " << histName << std::endl;
+    return nullptr;
+  }
+  TH1D* hClone = (TH1D*)h->Clone(Form("%s_clone", histName.Data()));
+  hClone->SetDirectory(nullptr);
+  return hClone;
 }
 
 CurveData buildCurve(TH1D* hSig, TH1D* hBkg, int color, int lineStyle, double minSigEff, double minBkgEff){
@@ -106,10 +112,10 @@ CurveData buildCurve(TH1D* hSig, TH1D* hBkg, int color, int lineStyle, double mi
 
   if (!hSig || !hBkg) return out;
 
-  const int nX = hSig-> GetNBinsX();
+  const int nX = hSig-> GetNbinsX();
 
-  std::vector<double> sigCum(nx + 2, 0.0);
-  std::vector<double> bkgCum(nx + 2, 0.0);
+  std::vector<double> sigCum(nX + 2, 0.0);
+  std::vector<double> bkgCum(nX + 2, 0.0);
 
   double runningSig = 0.0;
   double runningBkg = 0.0;
@@ -120,6 +126,13 @@ CurveData buildCurve(TH1D* hSig, TH1D* hBkg, int color, int lineStyle, double mi
     sigCum[i] = runningSig;
     bkgCum[i] = runningBkg;
   }
+
+  const double sigTot = sigCum[0];
+  const double bkgTot = bkgCum[0];
+
+  //std::cout << "sigTot = " << sigTot << ", bkgTot = " << bkgTot << std::endl;
+
+  if (sigTot <= 0.0 || bkgTot <= 0.0) return out;
 
   std::vector<double> xRej, yRej;
   std::vector<double> xROC, yROC;
@@ -135,7 +148,7 @@ CurveData buildCurve(TH1D* hSig, TH1D* hBkg, int color, int lineStyle, double mi
   xROC.push_back(1.0);
   yROC.push_back(1.0);
 
-  for (int i = 1, i <= nX + 1; ++i){
+  for (int i = 1; i <= nX + 1; ++i){
     const double sigEff = sigCum[i] / sigTot;
     const double bkgEff = bkgCum[i] / bkgTot;
 
@@ -154,9 +167,9 @@ CurveData buildCurve(TH1D* hSig, TH1D* hBkg, int color, int lineStyle, double mi
   yROC.push_back(0.0);
 
   out.rejectionArea = integrateCurve(xRej, yRej);
-  out.rocAUC = integrate(xROC, yROC);
+  out.rocAUC = integrateCurve(xROC, yROC);
 
-  out.graph = new TGraph((int)xRej.size(), xRej.Data(, yRej.Data()));
+  out.graph = new TGraph((int)xRej.size(), xRej.data(), yRej.data());
   out.graph->SetLineColor(color);
   out.graph->SetLineWidth(2);
   out.graph->SetLineStyle(lineStyle);
@@ -168,7 +181,7 @@ TH1F* sampleGraph(const TGraph* g, const TString& name, int nBins = 100){
   TH1F* h = new TH1F(name, "", nBins, 0.0, 1.0);
   h->SetDirectory(nullptr);
 
-  for (int i = 1; i <= nBins, ++i){
+  for (int i = 1; i <= nBins; ++i){
     const double x = h->GetXaxis()->GetBinCenter(i);
     h->SetBinContent(i, g->Eval(x));
   }
@@ -176,269 +189,249 @@ TH1F* sampleGraph(const TGraph* g, const TString& name, int nBins = 100){
   return h;
 }
 
-void multiROCdrawer() {
- SetAtlasStyle();
-
-
- const int nBinsROC = 100;
- const double xMin = -1.0;
- const double xMax =  1.0;
-
-
- TString cutBkg = "weight*(classID==1)";
- TString cutSig = "weight*(classID==0)";
-
-
- const int nCases = samples.size();
- if (nCases != 8) {
-   std::cout << "Warning: configured " << nCases << " cases (expected 8)." << std::endl;
- }
-
-
- const int nTreeTypes = 2;
- std::vector<TString> treePaths = {"dataset/TestTree", "dataset/TrainTree"};
- std::vector<TString> treeTags = {"Test", "Train"};
-
-
- std::vector<TFile*>files(nCases, nullptr);
- std::vector<std::vector<TTree*>>trees(nCases, std::vector<TTree*>(nTreeTypes, nullptr));
- std::vector<std::vector<TH1D*>>hSig(nCases, std::vector<TH1D*>(nTreeTypes, nullptr));
- std::vector<std::vector<TH1D*>>hBkg(nCases, std::vector<TH1D*>(nTreeTypes, nullptr));
- std::vector<std::vector<TGraph*>>graphs(nCases, std::vector<TGraph*>(nTreeTypes, nullptr));
- std::vector<std::vector<double>>aucDisplayed(nCases, std::vector<double>(nTreeTypes, -1.0));
- std::vector<std::vector<double>>aucStandard(nCases, std::vector<double>(nTreeTypes, -1.0));
-
-
- // -----------------------------
- // Build ROC curves
- // -----------------------------
- for (int k = 0; k < nCases; ++k) {
-   files[k] = TFile::Open(samples[k], "READ");
-   if (!files[k] || files[k]->IsZombie()) {
-     std::cerr << "ERROR: cannot open file: " << samples[k] << std::endl;
-     continue;
-   }
-
-
-   for(int t=0; t<nTreeTypes; ++t){
-     trees[k][t] = (TTree*)files[k]->Get(treePaths[t]);
-
-
-     if (!trees[k][t]) {
-       std::cerr << "ERROR: cannot find " << treePaths[t] << " in " << samples[k] << std::endl;
-       continue;
-   }
-
-
-   TString hSigName = Form("MVA_CUT_sig_%d_%d", k, t);
-   TString hBkgName = Form("MVA_CUT_bkg_%d_%d", k, t);
-
-
-   trees[k][t]->Draw(Form("BDT>>%s(%d,%f,%f)", hSigName.Data(), nBinsROC, xMin, xMax), cutSig.Data(), "goff");
-   trees[k][t]->Draw(Form("BDT>>%s(%d,%f,%f)", hBkgName.Data(), nBinsROC, xMin, xMax), cutBkg.Data(), "goff");
-
-
-   hSig[k][t] = (TH1D*)gDirectory->Get(hSigName);
-   hBkg[k][t] = (TH1D*)gDirectory->Get(hBkgName);
-   if (!hSig[k][t] || !hBkg[k][t]) {
-     std::cerr << "ERROR: missing histograms for case " << k << ", tree " << treeTags[t] << std::endl;
-     continue;
-   }
-
-
-   const int nX = hSig[k][t]->GetNbinsX();
-   double sigTot = hSig[k][t]->Integral(0, nX+1);
-   double bkgTot = hBkg[k][t]->Integral(0, nX+1);
-
-
-   if (sigTot <= 0 || bkgTot <= 0) {
-     std::cerr << "WARNING: zero integral for case " << k << ", tree " << treeTags[t] << std::endl;
-     continue;
-   }
-
-
-   std::vector<double> vx, vy;
-   vx.reserve(nX + 2);
-   vy.reserve(nX + 2);
-
-
-   // Explicit endpoints for a cleaner numerical integral
-   vx.push_back(1.0);
-   vy.push_back(1.0);
-
-
-   const double minSigEff = 1e-6;   // tune if needed
-   const double minBkgEff = 1e-6;   // avoid huge rejection spikes
-   for (int i = 1; i <= nX; ++i) {
-     double sigEff = hSig[k][t]->Integral(i, nX+1) / sigTot;
-     double bkgEff = hBkg[k][t]->Integral(i, nX+1) / bkgTot;
-     double bkgRej = (bkgEff > 0.0) ? 1 / bkgEff : 1e6;
-     // Once sigEff gets this small, stop adding points entirely
-     if (sigEff < minSigEff) break;
-
-
-     // Skip pathological zero-background points
-     if (bkgEff < minBkgEff) continue;
-
-
-     vx.push_back(sigEff);   // current plot: x = signal efficiency
-     vy.push_back(bkgRej);   // current plot: y = background efficiency
-   }
-
-
-   // Area under the curve as currently drawn
-   aucDisplayed[k][t] = integrateCurve(vx, vy);
-
-
-   // For swapped-axis ROC curves, standard ROC AUC is ~ 1 - displayed area
-   aucStandard[k][t] = 1.0 - aucDisplayed[k][t];
-
-
-   std::cout << labels[k] << " [" << treeTags[t] << "]" << std::endl;
-   std::cout << "  Displayed AUC  (x = sig eff, y = bkg eff): " << aucDisplayed[k][t] << std::endl;
-   std::cout << "  Standard ROC AUC (TPR vs FPR):             " << aucStandard[k][t] << std::endl;
-
-
-   graphs[k][t] = new TGraph((int)vx.size(), vx.data(), vy.data());
-   graphs[k][t]->SetLineColor(colors[k % colors.size()]);
-   graphs[k][t]->SetLineWidth(2);
-
-
-   // Test = solid, Tree = dashed
-   if (t == 0) graphs[k][t]->SetLineStyle(1);
-   if (t == 1) graphs[k][t]->SetLineStyle(2);
-   }
- }
-
-
- // -----------------------------
- // Canvas + top pad (ROC)
- // -----------------------------
- TCanvas* c = new TCanvas("c","ROC comparison",50,50,700,750);
-
-
- TPad *pad1 = new TPad("pad1","pad1",0,0.29,1,1.00);
- pad1->SetBottomMargin(0.02);
- pad1->SetLogy();
- pad1->SetGridx();
- pad1->SetGridy();
- pad1->Draw();
- pad1->cd();
-
-
- TH1D *ax = new TH1D("ax","ax",100,0.,1.0);
- ax->SetMinimum(1);
- ax->SetMaximum(1e4);
- ax->GetYaxis()->SetTitle("Background rejection");
- ax->GetXaxis()->SetTitle("Signal efficiency");
- ax->GetXaxis()->SetNdivisions(505);
- ax->GetXaxis()->SetLabelSize(0);
- ax->Draw();
-
-
-
-
- // Model legend
- TLegend *leg = new TLegend(0.30, 0.6, 0.88, 0.85);
- leg->SetFillColor(0);
- leg->SetShadowColor(0);
- leg->SetBorderSize(0);
- leg->SetTextSize(0.032);
- leg->SetFillStyle(0);
- leg->SetTextFont(42);
-
-
- for (int k = 0; k < nCases; ++k) {
-   for (int t=0; t < nTreeTypes; ++t){
-     if (!graphs[k][t]) continue;
-     graphs[k][t]->Draw("L SAME");
-     leg->AddEntry(graphs[k][t], Form("%s [%s]", labels[k].Data(), treeTags[t].Data()), "l");
-   }
- }
- leg->Draw();
-
-
- ATLASLabel(0.20,0.89,"Internal");
- myText(0.20,0.84,1,"BB");
-
-
- // -----------------------------
- // Bottom pad (ratio to default)
- // ratio = case / default
- // -----------------------------
- c->cd();
- TPad *pad2 = new TPad("pad2","pad2",0,0.00,1,0.28);
- pad2->SetTopMargin(0.03);
- pad2->SetBottomMargin(0.30);
- pad2->SetGridx();
- pad2->SetGridy();
- pad2->Draw();
- pad2->cd();
-
-
- const int nRatioBins = 2000;
- TH1F *hBase = new TH1F("hBase","",nRatioBins,0,1);
-
-
- // baseline curve sampled onto histogram
- if (!graphs[0][0]) {
-   std::cerr << "ERROR: baseline graph (case 0, Test) is null; cannot make ratio pad." << std::endl;
- } else {
-   for (int i = 1; i <= hBase->GetNbinsX(); ++i) {
-     double x = hBase->GetXaxis()->GetBinCenter(i);
-     hBase->SetBinContent(i, graphs[0][0]->Eval(x));
-   }
-
-
-   TH1F *frame = (TH1F*)hBase->Clone("ratioFrame");
-   frame->Reset();
-   frame->SetMaximum(2);
-   frame->SetMinimum(0);
-   frame->GetYaxis()->SetLabelSize(0.10);
-   frame->GetXaxis()->SetLabelSize(0.10);
-   frame->GetXaxis()->SetTitleSize(0.10);
-   frame->GetYaxis()->SetTitleSize(0.10);
-   frame->GetYaxis()->SetTitleOffset(0.7);
-   frame->GetYaxis()->SetNdivisions(505);
-   frame->GetXaxis()->SetLabelOffset(0.005);
-   frame->GetXaxis()->SetTitle("Signal efficiency");
-   //frame->GetYaxis()->SetTitle("Grad/Ada");
-   //frame->GetYaxis()->SetTitle("cuts/1b pTBBG450");
-   frame->GetYaxis()->SetTitle("Train/Test");
-   frame->Draw("hist");
-
-
-   // Draw ratio for each case
-   for (int k=0; k < nCases; ++k){
-     for (int t = 0; t < nTreeTypes; ++t) {
-       if (!graphs[k][t]) continue;
-
-
-       TH1F *hCase = (TH1F*)hBase->Clone(Form("hCase_%d_%d",k, t));
-       hCase->Reset();
-
-
-       for (int i = 1; i <= hCase->GetNbinsX(); ++i) {
-         double x = hCase->GetXaxis()->GetBinCenter(i);
-         hCase->SetBinContent(i, graphs[k][t]->Eval(x));
-       }
-
-
-       hCase->Divide(hBase); // case/default
-       hCase->SetLineColor(colors[k % colors.size()]);
-       hCase->SetLineWidth(2);
-       if (t == 0) hCase->SetLineStyle(1);
-       if (t == 1) hCase->SetLineStyle(2);
-       hCase->Draw("hist SAME");
-     }
-   }
- }
-
- // cleanup files
- for (int k = 0; k < nCases; ++k) {
-   if (files[k]) {
-     files[k]->Close();
-     delete files[k];
-   }
- }
+void drawSingleModel(const ModelConfig& model, const TString& bdtBranch, const TString& weightBranch, int sigClassID, int bkgClassID, int nBinsROC, 
+                     double xMin, double xMax, double topYMin, double topYMax, double ratioYMin, double ratioYMax, const TString& ATLASlabel,
+                     const TString& regionLabel, const std::vector<TString>& treePaths, const std::vector<TString>& treeTags,
+                     double minSigEff, double minBkgEff, int defaultColor){
+                      
+  const int nTreeTypes = (int)treePaths.size();
+  const int color = (model.color < 0 ? defaultColor : model.color);
+
+  TFile* file = TFile::Open(model.path, "READ");
+  if (!file || file->IsZombie()) {
+    std::cerr << "ERROR: cannot open file: " << model.path << std::endl;
+    if (file){
+      file->Close();
+      delete file;
+    }
+    return;
+  }
+
+  std::vector<TTree*> trees(nTreeTypes, nullptr);
+  std::vector<CurveData> curves(nTreeTypes);
+
+  for (int t = 0; t < nTreeTypes; ++t){
+    trees[t] = dynamic_cast<TTree*>(file->Get(treePaths[t].Data()));
+    if (!trees[t]) {
+      std::cerr << "ERROR: cannot find " << treePaths[t] << " in " << model.path << std::endl;
+      continue;
+  }
+
+    const TString cutSig = buildWeightedCut(weightBranch, sigClassID);
+    const TString cutBkg = buildWeightedCut(weightBranch, bkgClassID);
+
+    //std::cout << "\n=== DEBUG: " << model.legendLabel << " [" << treeTags[t] << "] ===" << std::endl;
+    //std::cout << "File: " << model.path << std::endl;
+    //std::cout << "Tree path: " << treePaths[t] << std::endl;
+    //std::cout << "Entries total      = " << trees[t]->GetEntries() << std::endl;
+    //std::cout << "Entries classID==0 = " << trees[t]->GetEntries("classID==0") << std::endl;
+    //std::cout << "Entries classID==1 = " << trees[t]->GetEntries("classID==1") << std::endl;
+    //std::cout << "classID min/max    = " << trees[t]->GetMinimum("classID") << " / " << trees[t]->GetMaximum("classID") << std::endl;
+    //std::cout << "cutSig = " << cutSig << std::endl;
+    //std::cout << "cutBkg = " << cutBkg << std::endl;
+
+    const TString hSigName = Form("%s_sig_%s", model.histName.Data(), treeTags[t].Data());
+    const TString hBkgName = Form("%s_bkg_%s", model.histName.Data(), treeTags[t].Data());
+
+    TH1D* hSig = makeHist(trees[t], hSigName, bdtBranch, nBinsROC, xMin, xMax, cutSig);
+    TH1D* hBkg = makeHist(trees[t], hBkgName, bdtBranch, nBinsROC, xMin, xMax, cutBkg);
+    if (!hSig || !hBkg) {
+    std::cerr << "ERROR: missing histogram(s) for "
+              << model.legendLabel << " [" << treeTags[t] << "]" << std::endl;
+    delete hSig;
+    delete hBkg;
+    continue;
+    }
+
+    //std::cout << "hSig integral = " << hSig->Integral(0, hSig->GetNbinsX()+1) << std::endl;
+    //std::cout << "hBkg integral = " << hBkg->Integral(0, hBkg->GetNbinsX()+1) << std::endl;
+
+    curves[t] = buildCurve(hSig, hBkg, color, (t == 0 ? 1 : 2), minSigEff, minBkgEff);
+
+    if (!curves[t].graph) {
+    std::cerr << "WARNING: failed to build curve for "
+              << model.legendLabel << " [" << treeTags[t] << "]" << std::endl;
+      continue;
+    }
+  }
+
+  TString canvasName = Form("c_%s", model.histName.Data());
+  TString pad1Name   = Form("pad1_%s", model.histName.Data());
+  TString pad2Name   = Form("pad2_%s", model.histName.Data());
+  TString axName     = Form("ax_%s", model.histName.Data());
+  TString frameName  = Form("ratioFrame_%s", model.histName.Data());
+
+  TCanvas* c = new TCanvas(canvasName.Data(), "ROC comparison", 50, 50, 700, 750);
+  TPad *pad1 = new TPad(pad1Name.Data(), pad1Name.Data(), 0, 0.29, 1, 1.00);
+  pad1->SetBottomMargin(0.02);
+  pad1->SetLogy();
+  pad1->SetGridx();
+  pad1->SetGridy();
+  pad1->Draw();
+  pad1->cd();
+
+  TH1D *ax = new TH1D(axName.Data(), "ax", 100, 0., 1.0);
+  ax->SetDirectory(nullptr);
+  ax->SetMinimum(topYMin);
+  ax->SetMaximum(topYMax);
+  ax->GetYaxis()->SetTitle("Background rejection");
+  ax->GetXaxis()->SetTitle("Signal efficiency");
+  ax->GetXaxis()->SetNdivisions(505);
+  ax->GetXaxis()->SetLabelSize(0);
+  ax->Draw();
+
+  TLegend *leg = new TLegend(0.28, 0.6, 0.88, 0.85);
+  leg->SetFillColor(0);
+  leg->SetShadowColor(0);
+  leg->SetBorderSize(0);
+  leg->SetTextSize(0.032);
+  leg->SetFillStyle(0);
+  leg->SetTextFont(42);
+
+  TPaveText* stats = new TPaveText(0.41, 0.48, 0.88, 0.60, "NDC");
+  stats->SetFillColor(0);
+  stats->SetFillStyle(0);
+  stats->SetBorderSize(0);
+  stats->SetTextAlign(12);
+  stats->SetTextFont(42);
+  stats->SetTextSize(0.030);
+
+  stats->AddText(Form("[Test] TMVA ROC AUC  = %.3f", curves[0].rocAUC));
+  stats->AddText(Form("[Train] TMVA ROC AUC = %.3f", curves[1].rocAUC));
+  //stats->AddText(Form("Test S_{w} = %.1f", curves[0].hSig ? curves[0].hSig->Integral(0, curves[0].hSig->GetNbinsX()+1) : 0.0));
+  //stats->AddText(Form("Test B_{w} = %.1f", curves[0].hBkg ? curves[0].hBkg->Integral(0, curves[0].hBkg->GetNbinsX()+1) : 0.0));
+  stats->Draw();
+
+  for (int t = 0; t < nTreeTypes; ++t) {
+    if (!curves[t].graph) continue;
+    curves[t].graph->Draw("L SAME");
+    leg->AddEntry(curves[t].graph, Form("%s [%s]", model.legendLabel.Data(), treeTags[t].Data()), "l");
+  }
+  leg->Draw();
+
+  ATLASLabel(0.20,0.89,ATLASlabel.Data());
+  myText(0.20,0.84,1,regionLabel.Data());
+
+  c->cd();
+
+  TPad *pad2 = new TPad(pad2Name.Data(), pad2Name.Data(), 0, 0.00, 1, 0.28);
+  pad2->SetTopMargin(0.03);
+  pad2->SetBottomMargin(0.30);
+  pad2->SetGridx();
+  pad2->SetGridy();
+  pad2->Draw();
+  pad2->cd();
+
+  TH1F *frame = new TH1F(frameName.Data(), "", 100, 0.0, 1.0);
+  frame->SetDirectory(nullptr);
+  frame->SetMaximum(ratioYMax);
+  frame->SetMinimum(ratioYMin);
+  frame->GetYaxis()->SetLabelSize(0.10);
+  frame->GetXaxis()->SetLabelSize(0.10);
+  frame->GetXaxis()->SetTitleSize(0.10);
+  frame->GetYaxis()->SetTitleSize(0.10);
+  frame->GetYaxis()->SetTitleOffset(0.7);
+  frame->GetYaxis()->SetNdivisions(505);
+  frame->GetXaxis()->SetLabelOffset(0.005);
+  frame->GetXaxis()->SetTitle("Signal efficiency");
+  frame->GetYaxis()->SetTitle("Train/Test");
+  frame->Draw("hist");
+
+  TH1F* hTest  = nullptr;
+  TH1F* hTrain = nullptr;
+  TH1F* hRatio = nullptr;
+
+  if (nTreeTypes >= 2 && curves[0].graph && curves[1].graph) {
+    hTest  = sampleGraph(curves[0].graph,  Form("hTest_%s",  model.histName.Data()));
+    hTrain = sampleGraph(curves[1].graph, Form("hTrain_%s", model.histName.Data()));
+    hRatio = (TH1F*)hTrain->Clone(Form("hRatio_%s", model.histName.Data()));
+    hRatio->SetDirectory(nullptr); 
+    hRatio->Divide(hTest);
+    hRatio->SetLineColor(color);
+    hRatio->SetLineWidth(2);
+    hRatio->Draw("hist SAME");
+  }
+  else{
+    std::cerr << "WARNING: Train/Test ratio could not be drawn for " << model.legendLabel << std::endl;
+  }
+
+  c->SaveAs(model.outputPlot.Data());
+
+  delete hTest;
+  delete hTrain;
+  delete hRatio;
+
+  for (int t = 0; t < nTreeTypes; ++t){
+    delete curves[t].graph;
+    delete curves[t].hSig;
+    delete curves[t].hBkg;
+  }
+
+  file->Close();
+  delete file;
+  delete c;
+}
+
+void multiROCdrawer(const char* yamlFile = "roc_config.yaml"){
+  SetAtlasStyle();
+
+  const TString bdtBranch = "BDT";
+  const TString weightBranch = "eventWeight";
+
+  const int sigClassID = 0;
+  const int bkgClassID = 1;
+
+  const int nBinsROC = 100;
+  const double xMin = -1.0;
+  const double xMax =  1.0;
+
+  const double topYMin = 1.0;
+  const double topYMax = 1e4;
+  const double ratioYMin = 0.0;
+  const double ratioYMax = 2.0;
+
+  const TString ATLASlabel = "Internal";
+  const TString regionLabel = "BB";
+
+  const std::vector<TString> treePaths = {"dataset/TestTree", "dataset/TrainTree"};
+  const std::vector<TString> treeTags  = {"Test", "Train"};
+
+  const double minSigEff = 1e-6;
+  const double minBkgEff = 1e-6;
+
+  const std::vector<int> defaultColors = {
+    kBlue + 1, kRed + 1, kGreen + 2, kMagenta + 1,
+    kOrange + 7, kCyan + 2, kViolet + 1, kBlack
+    };
+
+  ApplyConfig cfg;
+  try {
+    cfg = loadConfig(yamlFile);
+  } 
+  catch (const std::exception& e) {
+    std::cerr << "ERROR loading YAML config: " << e.what() << std::endl;
+    return;
+  }
+
+  for (size_t k = 0; k < cfg.models.size(); ++k) {
+    drawSingleModel(cfg.models[k],
+                    bdtBranch,
+                    weightBranch,
+                    sigClassID,
+                    bkgClassID,
+                    nBinsROC,
+                    xMin,
+                    xMax,
+                    topYMin,
+                    topYMax,
+                    ratioYMin,
+                    ratioYMax,
+                    ATLASlabel,
+                    regionLabel,
+                    treePaths,
+                    treeTags,
+                    minSigEff,
+                    minBkgEff,
+                    defaultColors[k % defaultColors.size()]);
+  }
 }

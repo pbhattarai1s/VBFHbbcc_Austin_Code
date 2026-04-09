@@ -401,8 +401,13 @@ void drawSingleModel(const ModelConfig& model, const TString& bdtBranch, const T
   delete c;
 }
 
-void multiROCdrawer(const char* yamlFile = "roc_config.yaml"){
+void multiROCdrawer(const char* yamlFile = ""){
   SetAtlasStyle();
+
+  if (!yamlFile || std::string(yamlFile).empty()) {
+    std::cerr << "ERROR: please provide a YAML config file path.\n";
+    return;
+  }
 
   const TString bdtBranch = "BDT";
   const TString weightBranch = "eventWeight";

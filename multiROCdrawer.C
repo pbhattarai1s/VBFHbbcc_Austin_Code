@@ -36,7 +36,7 @@ struct ModelConfig{
   int color = -1;
 }
 
-struct AppConfig{
+struct ApplyConfig{
   std::vector<ModelConfig> models;
 }
 
@@ -55,6 +55,28 @@ TString getRequiredString(const YAML::Node& node, const char* key){
     throw std::runtime_error(std::string("Missing required YAML key: ") +key);
   }
   return TString(node[key].as<std::string>());
+}
+
+ApplyConfig loadConfig(const char* yamlFile){
+  YAML::Node cfg = YAML::LoadFile(yamlFile);
+
+  ApplyConfig out;
+
+  if (!cfg["models"] || !cfg["models"].IsSequence() || cfg["models"].size() == 0){
+    throw std::runtime_error("YAML must contain non-empty 'models' list.");
+  }
+
+  for (const auto& m: cfg["models"]){
+    ModelConfig model;
+    model.path = getRequiredString(m, "path");
+    model.selection = m["selection"] ? TString(m["selection"].as<std>::string()) : "1";
+    model.legendLabel = getRequiredString(m, "legend_label");
+    model.histName = getRequiredString(m, "hist_name");
+    model.outputPlot = getRequiredString(m, "output_plot");
+    model.color = m["color"] ? m["color"].as<int>() : -1;
+    out.models.push_back(model);
+  }
+  return out;
 }
 
 void multiROCdrawer() {

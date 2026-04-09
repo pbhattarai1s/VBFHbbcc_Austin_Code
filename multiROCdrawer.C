@@ -98,6 +98,71 @@ TH1D* makeHist(TTree* tree, const TString& histName, const TString& branch, int 
   return h;
 }
 
+CurveData buildCurve(TH1D* hSig, TH1D* hBkg, int color, int lineStyle, double minSigEff, double minBkgEff){
+  CurveData out;
+  out.hSig = hSig;
+  out.hBkg = hBkg;
+
+  if (!hSig || !hBkg) return out;
+
+  const int nX = hSig-> GetNBinsX();
+
+  std::vector<double> sigCum(nx + 2, 0.0);
+  std::vector<double> bkgCum(nx + 2, 0.0);
+
+  double runningSig = 0.0;
+  double runningBkg = 0.0;
+
+  for (int i = nX +1; i >= 0; --i){
+    runningSig += hSig->GetBinContent(i);
+    runningBkg += hBkg->GetBinContent(i);
+    sigCum[i] = runningSig;
+    bkgCum[i] = runningBkg;
+  }
+
+  std::vector<double> xRej, yRej;
+  std::vector<double> xROC, yROC;
+
+  xRej.reserve(nX + 3);
+  yRej.reserve(nX + 3);
+  xROC.reserve(nX + 3);
+  yROC.reserve(nX + 3);
+
+  xRej.push_back(1.0);
+  yRej.push_back(1.0);
+
+  xROC.push_back(1.0);
+  yROC.push_back(1.0);
+
+  for (int i = 1, i <= nX + 1; ++i){
+    const double sigEff = sigCum[i] / sigTot;
+    const double bkgEff = bkgCum[i] / bkgTot;
+
+    if (sigEff < minSigEff) break;
+
+    xROC.push_back(bkgEff);
+    yROC.push_back(sigEff);
+
+    if (bkgEff < minBkgEff) continue;
+
+    xRej.push_back(sigEff);
+    yRej.push_back(1.0 / bkgEff);
+  }
+
+  xROC.push_back(0.0);
+  yROC.push_back(0.0);
+
+  out.rejectionArea = integrateCurve(xRej, yRej);
+  out.rocAUC = integrate(xROC, yROC);
+
+  out.graph = new TGraph((int)xRej.size(), xRej.Data(, yRej.Data()));
+  out.graph->SetLineColor(color);
+  out.graph->SetLineWidth(2);
+  out.graph->SetLineStyle(lineStyle);
+
+  return out;
+}
+
 void multiROCdrawer() {
  SetAtlasStyle();
 

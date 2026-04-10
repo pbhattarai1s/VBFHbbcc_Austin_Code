@@ -19,6 +19,7 @@ R__LOAD_LIBRARY(libyaml-cpp)
 #include <TString.h>
 #include <TPaveText.h>
 #include <TLine.h>
+#include<TLatex.h>
 
 #include <yaml-cpp/yaml.h>
 
@@ -31,6 +32,7 @@ R__LOAD_LIBRARY(libyaml-cpp)
 
 struct ModelConfig{
   TString path;
+  TString titleLabel;
   TString legendLabel;
   TString histName;
   TString outputPlot;
@@ -78,6 +80,7 @@ ApplyConfig loadConfig(const char* yamlFile){
   for (const auto& m: cfg["models"]){
     ModelConfig model;
     model.path = getRequiredString(m, "path");
+    model.titleLabel = getRequiredString(m, "title_label");
     model.legendLabel = getRequiredString(m, "legend_label");
     model.histName = getRequiredString(m, "hist_name");
     model.outputPlot = getRequiredString(m, "output_plot");
@@ -282,37 +285,48 @@ void drawSingleModel(const ModelConfig& model, const TString& bdtBranch, const T
   ax->GetXaxis()->SetLabelSize(0);
   ax->Draw();
 
-  TLegend *leg = new TLegend(0.28, 0.6, 0.88, 0.85);
+  for (int t = 0; t < nTreeTypes; ++t) {
+    if (!curves[t].graph) continue;
+    curves[t].graph->Draw("L SAME");
+  }
+
+  pad1->SetTopMargin(0.12);
+  TLatex sampleTitle;
+  sampleTitle.SetNDC();
+  sampleTitle.SetTextFont(42);
+  sampleTitle.SetTextSize(0.045);
+  sampleTitle.SetTextAlign(22); // centered
+  sampleTitle.DrawLatex(0.55, 0.93, model.titleLabel.Data());
+
+  TLegend *leg = new TLegend(0.48, 0.55, 0.83, 0.78);
   leg->SetFillColor(0);
   leg->SetShadowColor(0);
   leg->SetBorderSize(0);
   leg->SetTextSize(0.032);
   leg->SetFillStyle(0);
   leg->SetTextFont(42);
+  leg->AddEntry(curves[0].graph, Form("[Test] TMVA ROC AUC  = %.3f", curves[0].rocAUC), "l");
+  leg->AddEntry(curves[1].graph, Form("[Train] TMVA ROC AUC = %.3f", curves[1].rocAUC), "l");
 
-  TPaveText* stats = new TPaveText(0.41, 0.48, 0.88, 0.60, "NDC");
-  stats->SetFillColor(0);
-  stats->SetFillStyle(0);
-  stats->SetBorderSize(0);
-  stats->SetTextAlign(12);
-  stats->SetTextFont(42);
-  stats->SetTextSize(0.030);
+  //TPaveText* stats = new TPaveText(0.41, 0.48, 0.88, 0.60, "NDC");
+  //stats->SetFillColor(0);
+  //stats->SetFillStyle(0);
+  //stats->SetBorderSize(0);
+  //stats->SetTextAlign(12);
+  //stats->SetTextFont(42);
+  //stats->SetTextSize(0.030);
 
-  stats->AddText(Form("[Test] TMVA ROC AUC  = %.3f", curves[0].rocAUC));
-  stats->AddText(Form("[Train] TMVA ROC AUC = %.3f", curves[1].rocAUC));
+  //stats->AddText(Form("[Test] TMVA ROC AUC  = %.3f", curves[0].rocAUC));
+  //stats->AddText(Form("[Train] TMVA ROC AUC = %.3f", curves[1].rocAUC));
   //stats->AddText(Form("Test S_{w} = %.1f", curves[0].hSig ? curves[0].hSig->Integral(0, curves[0].hSig->GetNbinsX()+1) : 0.0));
   //stats->AddText(Form("Test B_{w} = %.1f", curves[0].hBkg ? curves[0].hBkg->Integral(0, curves[0].hBkg->GetNbinsX()+1) : 0.0));
-  stats->Draw();
+  //stats->Draw();
 
-  for (int t = 0; t < nTreeTypes; ++t) {
-    if (!curves[t].graph) continue;
-    curves[t].graph->Draw("L SAME");
-    leg->AddEntry(curves[t].graph, Form("%s [%s]", model.legendLabel.Data(), treeTags[t].Data()), "l");
-  }
+  //leg->AddEntry(curves[t].graph, Form("%s [%s]", model.legendLabel.Data(), treeTags[t].Data()), "l");
   leg->Draw();
 
-  ATLASLabel(0.20,0.89,ATLASlabel.Data());
-  myText(0.20,0.84,1,regionLabel.Data());
+  ATLASLabel(0.20,0.80,ATLASlabel.Data());
+  myText(0.20,0.75,1,regionLabel.Data());
 
   c->cd();
 
@@ -350,7 +364,7 @@ void drawSingleModel(const ModelConfig& model, const TString& bdtBranch, const T
 
     double maxDev = std::max(ymaxRatio - 1.0, 1.0 - yminRatio);
     ratioMax = 1.0 + 1.2 * maxDev;
-    ratioMin = 1.0 - 1.2 * maxDev;
+    ratioMin = std::max(0.5, 1.0 - 1.2 * maxDev);
   }
 
   else{

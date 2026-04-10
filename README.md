@@ -8,24 +8,24 @@ setupATLAS
 lsetup "root 6.36.02-x86_64-el9-gcc14-opt"
 python TMVA_Train_vbf.py --selection <chosen_selection>
 ```
-The selections that you can choose from: `ptBB_G450`, `ptJJ_G450`, `ptBB_250_450`, `ptJJ_250_450`.
+The selections that you can choose from: `ptBB_G200`, `ptBB_G250`, `ptBB_G300`, `ptBB_G450`, `ptBB_200_450`, `ptBB_250_450` `ptJJ_G200`, `ptJJ_G250`, `ptJJ_G300`,`ptJJ_G450`, `ptJJ_200_450`, `ptJJ_250_450`.
 
 # Creating ROC Curves and Plotting Test Trees
-Update test tree paths and labeling in `multiROCdrawer.C`
+Create a yaml file following the structure of `configs/Rxx_roc.yaml`. 
 ```bash
-root -l -q multiROCdrawer.C
-````
+root -l -q 'multiROCdrawer.C("your_config.yaml")'
+```
 
 # Creating Classification Distributions fro Test Trees
-Update test tree paths and labeling in `ClassifierD.C`
+Create a yaml file following the structure of `configs/Rxx_classifier.yaml`.
 ```bash
-root -l -q ClassiferD.C
+root -l -q 'classifierHist.C("your_config.yaml")'
 ```
 
 # Calculating S/sqrt(B) and Plotting vs BDT Cut
-`sigcalc.C` generates an output summary of inclusive and BDT-cut weighted yields as well as calculates S/sqrt(B) for a given input BDT cut. The script will also give you a summary of BDT cut with the largest value of S/sqrt(B) and plot S/sqrt(B) as a function of BDT cut from 0-1.
+`sigCalc.C` generates an output summary of inclusive and BDT-cut weighted yields as well as calculates S/sqrt(B) for a given input BDT cut. The script will also give you a summary of BDT cut with the largest value of S/sqrt(B) and plot S/sqrt(B) as a function of BDT cut from 0-1. Create a yaml file following the structure of `configs/Rxx_sigcalc.yaml`.
 ```bash
-root -l -q sigcalc.C
+root -l -q 'sigCalc.C("your_config.yaml")'
 ```
 
 # Generating mBB Histogram

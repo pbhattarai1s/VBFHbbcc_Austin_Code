@@ -1,0 +1,261 @@
+models:
+  #################################
+  ####### Resolved65 Models #######
+  #################################
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptBB_G200.root"
+    title_label:  "Resolved65 ABD p_{T,BB} > 200 GeV"
+    legend_label: "Resolved65 ABD ptBB > 200 GeV"
+    hist_name:    "Resolved65_ABD_ptBB_G200"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptBB_G200/Resolved65_ABD_ptBB_G200_ROC.png"
+    color: 600
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptBB_G250.root"
+    title_label:  "Resolved65 ABD p_{T,BB} > 250 GeV"
+    legend_label: "Resolved65 ABD ptBB > 250 GeV"
+    hist_name:    "Resolved65_ABD_ptBB_G250"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptBB_G250/Resolved65_ABD_ptBB_G250_ROC.png"
+    color: 600
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptBB_G300.root"
+    title_label:  "Resolved65 ABD p_{T,BB} > 300 GeV"
+    legend_label: "Resolved65 ABD ptBB > 300 GeV"
+    hist_name:    "Resolved65_ABD_ptBB_G300"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptBB_G300/Resolved65_ABD_ptBB_G300_ROC.png"
+    color: 600
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptBB_G450.root"
+    title_label:  "Resolved65 ABD p_{T,BB} > 450 GeV"
+    legend_label: "Resolved65 ABD ptBB > 450 GeV"
+    hist_name:    "Resolved65_ABD_ptBB_G450"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptBB_G450/Resolved65_ABD_ptBB_G450_ROC.png"
+    color: 600
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptBB_200_450.root"
+    title_label:  "Resolved65 ABD 200 GeV < p_{T,BB} < 450 GeV"
+    legend_label: "Resolved65 ABD 200 GeV < ptBB < 450 GeV"
+    hist_name:    "Resolved65_ABD_ptBB_200_450"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptBB_200_450/Resolved65_ABD_ptBB_200_450_ROC.png"
+    color: 600
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptBB_250_450.root"
+    title_label:  "Resolved65 ABD 250 GeV < p_{T,BB} < 450 GeV"
+    legend_label: "Resolved65 ABD 250 GeV < ptBB < 450 GeV"
+    hist_name:    "Resolved65_ABD_ptBB_250_450"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptBB_250_450/Resolved65_ABD_ptBB_250_450_ROC.png"
+    color: 600
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptJJ_G200.root"
+    title_label:  "Resolved65 ABD p_{T,JJ} > 200 GeV"
+    legend_label: "Resolved65 ABD ptJJ > 200 GeV"
+    hist_name:    "Resolved65_ABD_ptJJ_G200"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptJJ_G200/Resolved65_ABD_ptJJ_G200_ROC.png"
+    color: 600
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptJJ_G250.root"
+    title_label:  "Resolved65 ABD p_{T,JJ} > 250 GeV"
+    legend_label: "Resolved65 ABD ptJJ > 250 GeV"
+    hist_name:    "Resolved65_ABD_ptJJ_G250"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptJJ_G250/Resolved65_ABD_ptJJ_G250_ROC.png"
+    color: 600
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptJJ_G300.root"
+    title_label:  "Resolved65 ABD p_{T,JJ} > 300 GeV"
+    legend_label: "Resolved65 ABD ptJJ > 300 GeV"
+    hist_name:    "Resolved65_ABD_ptJJ_G300"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptJJ_G300/Resolved65_ABD_ptJJ_G300_ROC.png"
+    color: 600
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptJJ_G450.root"
+    title_label:  "Resolved65 ABD p_{T,JJ} > 450 GeV"
+    legend_label: "Resolved65 ABD ptJJ > 450 GeV"
+    hist_name:    "Resolved65_ABD_ptJJ_G450"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptJJ_G450/Resolved65_ABD_ptJJ_G450_ROC.png"
+    color: 600
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptJJ_200_450.root"
+    title_label:  "Resolved65 ABD 200 GeV < p_{T,JJ} < 450 GeV"
+    legend_label: "Resolved65 ABD 200 GeV < ptJJ < 450 GeV"
+    hist_name:    "Resolved65_ABD_ptJJ_200_450"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptJJ_200_450/Resolved65_ABD_pJJ_200_450_ROC.png"
+    color: 600
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved65/Resolved65_AdaBoost_default_ptJJ_250_450.root"
+    title_label:  "Resolved65 ABD 250 GeV < p_{T,JJ} < 450 GeV"
+    legend_label: "Resolved65 ABD 250 GeV < ptJJ < 450 GeV"
+    hist_name:    "Resolved65_ABD_ptBB_250_450"
+    output_plot:  "Resolved_Plots/Resolved65/ROC_Plots/ptJJ_250_450/Resolved65_ABD_ptJJ_250_450_ROC.png"
+    color: 600
+
+  #################################
+  ####### Resolved70 Models #######
+  #################################
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptBB_G200.root"
+    title_label:  "Resolved70 ABD p_{T,BB} > 200 GeV"
+    legend_label: "Resolved70 ABD ptBB > 200 GeV"
+    hist_name:    "Resolved70_ABD_ptBB_G200"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptBB_G200/Resolved70_ABD_ptBB_G200_ROC.png"
+    color: 433
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptBB_G250.root"
+    title_label:  "Resolved70 ABD p_{T,BB} > 250 GeV"
+    legend_label: "Resolved70 ABD ptBB > 250 GeV"
+    hist_name:    "Resolved70_ABD_ptBB_G250"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptBB_G250/Resolved70_ABD_ptBB_G250_ROC.png"
+    color: 433
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptBB_G300.root"
+    title_label:  "Resolved70 ABD p_{T,BB} > 300 GeV"
+    legend_label: "Resolved70 ABD ptBB > 300 GeV"
+    hist_name:    "Resolved70_ABD_ptBB_G300"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptBB_G300/Resolved70_ABD_ptBB_G300_ROC.png"
+    color: 433
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptBB_G450.root"
+    title_label:  "Resolved70 ABD p_{T,BB} > 450 GeV"
+    legend_label: "Resolved70 ABD ptBB > 450 GeV"
+    hist_name:    "Resolved70_ABD_ptBB_G450"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptBB_G450/Resolved70_ABD_ptBB_G450_ROC.png"
+    color: 433
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptBB_200_450.root"
+    title_label:  "Resolved70 ABD 200 GeV < p_{T,BB} < 450 GeV"
+    legend_label: "Resolved70 ABD 200 GeV < ptBB < 450 GeV"
+    hist_name:    "Resolved70_ABD_ptBB_200_450"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptBB_200_450/Resolved70_ABD_ptBB_200_450_ROC.png"
+    color: 433
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptBB_250_450.root"
+    title_label:  "Resolved65 ABD 250 GeV < p_{T,BB} < 450 GeV"
+    legend_label: "Resolved70 ABD 250 GeV < ptBB < 450 GeV"
+    hist_name:    "Resolved70_ABD_ptBB_250_450"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptBB_250_450/Resolved70_ABD_ptBB_250_450_ROC.png"
+    color: 433
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptJJ_G200.root"
+    title_label:  "Resolved70 ABD p_{T,JJ} > 200 GeV"
+    legend_label: "Resolved70 ABD ptJJ > 200 GeV"
+    hist_name:    "Resolved70_ABD_ptJJ_G200"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptJJ_G200/Resolved70_ABD_ptJJ_G200_ROC.png"
+    color: 433
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptJJ_G250.root"
+    title_label:  "Resolved70 ABD p_{T,JJ} > 250 GeV"
+    legend_label: "Resolved70 ABD ptJJ > 250 GeV"
+    hist_name:    "Resolved70_ABD_ptJJ_G250"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptJJ_G250/Resolved70_ABD_ptJJ_G250_ROC.png"
+    color: 433
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptJJ_G300.root"
+    title_label:  "Resolved70 ABD p_{T,JJ} > 300 GeV"
+    legend_label: "Resolved70 ABD ptJJ > 300 GeV"
+    hist_name:    "Resolved70_ABD_ptJJ_G300"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptJJ_G300/Resolved70_ABD_ptJJ_G300_ROC.png"
+    color: 433
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptJJ_G450.root"
+    title_label:  "Resolved70 ABD p_{T,JJ} > 450 GeV"
+    legend_label: "Resolved70 ABD ptJJ > 450 GeV"
+    hist_name:    "Resolved70_ABD_ptJJ_G450"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptJJ_G450/Resolved70_ABD_ptJJ_G450_ROC.png"
+    color: 433
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptJJ_200_450.root"
+    title_label:  "Resolved70 ABD 200 GeV < p_{T,JJ} < 450 GeV"
+    legend_label: "Resolved70 ABD 200 GeV < ptJJ < 450 GeV"
+    hist_name:    "Resolved70_ABD_ptJJ_200_450"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptJJ_200_450/Resolved70_ABD_pJJ_200_450_ROC.png"
+    color: 433
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved70/Resolved70_AdaBoost_default_ptJJ_250_450.root"
+    title_label:  "Resolved70 ABD 250 GeV < p_{T,JJ} < 450 GeV"
+    legend_label: "Resolved70 ABD 250 GeV < ptJJ < 450 GeV"
+    hist_name:    "Resolved70_ABD_ptBB_250_450"
+    output_plot:  "Resolved_Plots/Resolved70/ROC_Plots/ptJJ_250_450/Resolved70_ABD_ptJJ_250_450_ROC.png"
+    color: 433
+
+  #################################
+  ####### Resolved77 Models #######
+  #################################
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G200.root"
+    title_label:  "Resolved77 ABD p_{T,BB} > 200 GeV"
+    legend_label: "Resolved77 ABD ptBB > 200 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_G200"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptBB_G200/Resolved77_ABD_ptBB_G200_ROC.png"
+    color: 801
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G250.root"
+    title_label:  "Resolved77 ABD p_{T,BB} > 250 GeV"
+    legend_label: "Resolved77 ABD ptBB > 250 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_G250"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptBB_G250/Resolved77_ABD_ptBB_G250_ROC.png"
+    color: 801
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G300.root"
+    title_label:  "Resolved77 ABD p_{T,BB} > 300 GeV"
+    legend_label: "Resolved77 ABD ptBB > 300 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_G300"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptBB_G300/Resolved77_ABD_ptBB_G300_ROC.png"
+    color: 801
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root"
+    title_label:  "Resolved77 ABD p_{T,BB} > 450 GeV"
+    legend_label: "Resolved77 ABD ptBB > 450 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_G450"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptBB_G450/Resolved77_ABD_ptBB_G450_ROC.png"
+    color: 801
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_200_450.root"
+    title_label:  "Resolved77 ABD 200 GeV < p_{T,BB} < 450 GeV"
+    legend_label: "Resolved77 ABD 200 GeV < ptBB < 450 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_200_450"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptBB_200_450/Resolved77_ABD_ptBB_200_450_ROC.png"
+    color: 801
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptBB_250_450.root"
+    title_label:  "Resolved77 ABD 250 GeV < p_{T,BB} < 450 GeV"
+    legend_label: "Resolved77 ABD 250 GeV < ptBB < 450 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_250_450"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptBB_250_450/Resolved77_ABD_ptBB_250_450_ROC.png"
+    color: 801
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G200.root"
+    title_label:  "Resolved77 ABD p_{T,JJ} > 200 GeV"
+    legend_label: "Resolved77 ABD ptJJ > 200 GeV"
+    hist_name:    "Resolved77_ABD_ptJJ_G200"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptJJ_G200/Resolved77_ABD_ptJJ_G200_ROC.png"
+    color: 801
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G250.root"
+    title_label:  "Resolved77 ABD p_{T,JJ} > 250 GeV"
+    legend_label: "Resolved77 ABD ptJJ > 250 GeV"
+    hist_name:    "Resolved77_ABD_ptJJ_G250"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptJJ_G250/Resolved77_ABD_ptJJ_G250_ROC.png"
+    color: 801
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G300.root"
+    title_label:  "Resolved77 ABD p_{T,JJ} > 300 GeV"
+    legend_label: "Resolved77 ABD ptJJ > 300 GeV"
+    hist_name:    "Resolved77_ABD_ptJJ_G300"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptJJ_G300/Resolved77_ABD_ptJJ_G300_ROC.png"
+    color: 801
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_G450.root"
+    title_label:  "Resolved77 ABD p_{T,JJ} > 450 GeV"
+    legend_label: "Resolved77 ABD ptJJ > 450 GeV"
+    hist_name:    "Resolved77_ABD_ptJJ_G450"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptJJ_G450/Resolved77_ABD_ptJJ_G450_ROC.png"
+    color: 801
+
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_200_450.root"
+    title_label:  "Resolved77 ABD 200 GeV < p_{T,JJ} < 450 GeV"
+    legend_label: "Resolved77 ABD 200 GeV < ptJJ < 450 GeV"
+    hist_name:    "Resolved77_ABD_ptJJ_200_450"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptJJ_200_450/Resolved77_ABD_pJJ_200_450_ROC.png"
+    color: 801
+  
+  - path:         "trainings/trees/ResolvedVBF/Resolved77/Resolved77_AdaBoost_default_ptJJ_250_450.root"
+    title_label:  "Resolved77 ABD 250 GeV < p_{T,JJ} < 450 GeV"
+    legend_label: "Resolved77 ABD 250 GeV < ptJJ < 450 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_250_450"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptJJ_250_450/Resolved77_ABD_ptJJ_250_450_ROC.png"
+    color: 801

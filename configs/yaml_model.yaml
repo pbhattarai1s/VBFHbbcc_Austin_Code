@@ -1,0 +1,17 @@
+models:
+  #################################
+  ####### Resolved77 Models #######
+  #################################
+  - path:         "Resolved77_AdaBoost_Model1_ptBB_G450.root"
+    title_label:  "Resolved77 ABD p_{T,BB} > 450 GeV"
+    legend_label: "Resolved77 ABD ptBB > 450 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_G450"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptBB_G450/Resolved77_Model1_ptBB_G450_ROC.png"
+    color: 881
+
+  - path:         "Resolved77_AdaBoost_Model2_ptBB_G450.root"
+    title_label:  "Resolved77 ABD p_{T,BB} > 450 GeV"
+    legend_label: "Resolved77 ABD ptBB > 450 GeV"
+    hist_name:    "Resolved77_ABD_ptBB_G450"
+    output_plot:  "Resolved_Plots/Resolved77/ROC_Plots/ptBB_G450/Resolved77_Model2_ptBB_G450_ROC.png"
+    color: 417

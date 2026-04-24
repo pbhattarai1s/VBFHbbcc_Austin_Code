@@ -4,4 +4,8 @@ Boosted_Plots*
 Resolved_Plots*
 Training_logs
 *.png
+Test_Plots
+yields
+YieldsPlots
+YieldsStepPlots_*
 

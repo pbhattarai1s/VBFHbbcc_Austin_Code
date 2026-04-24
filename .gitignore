@@ -8,4 +8,7 @@ Test_Plots
 yields
 YieldsPlots
 YieldsStepPlots_*
+*.d
+*.pcm
+*.so
 

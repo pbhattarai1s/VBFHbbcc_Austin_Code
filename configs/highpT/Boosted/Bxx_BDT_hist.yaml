@@ -1,0 +1,296 @@
+sampleOrder:
+  - Boosted50
+  - Boosted60
+  - Boosted70
+  - Boosted80
+  - Boosted0
+
+selections:
+
+  ptBB_G200:
+    label: "ptBB > 200 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G200/Boosted50_AdaBoost_default_ptBB_G200.root"
+        title: "Boosted50 ABD ptBB > 200 GeV"
+        bdtCut: 0.232
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G200/Boosted60_AdaBoost_default_ptBB_G200.root"
+        title: "Boosted60 ABD ptBB > 200 GeV"
+        bdtCut: 0.232
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G200/Boosted70_AdaBoost_default_ptBB_G200.root"
+        title: "Boosted70 ABD ptBB > 200 GeV"
+        bdtCut: 0.273
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G200/Boosted80_AdaBoost_default_ptBB_G200.root"
+        title: "Boosted80 ABD ptBB > 200 GeV"
+        bdtCut: 0.212
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G200/Boosted0_AdaBoost_default_ptBB_G200.root"
+        title: "Boosted0 ABD ptBB > 200 GeV"
+        bdtCut: 0.273
+
+  ptBB_G250:
+    label: "ptBB > 250 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G250/Boosted50_AdaBoost_default_ptBB_G250.root"
+        title: "Boosted50 ABD ptBB > 250 GeV"
+        bdtCut: 0.273
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G250/Boosted60_AdaBoost_default_ptBB_G250.root"
+        title: "Boosted60 ABD ptBB > 250 GeV"
+        bdtCut: 0.232
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G250/Boosted70_AdaBoost_default_ptBB_G250.root"
+        title: "Boosted70 ABD ptBB > 250 GeV"
+        bdtCut: 0.192
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G250/Boosted80_AdaBoost_default_ptBB_G250.root"
+        title: "Boosted80 ABD ptBB > 250 GeV"
+        bdtCut: 0.232
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G250/Boosted0_AdaBoost_default_ptBB_G250.root"
+        title: "Boosted0 ABD ptBB > 250 GeV"
+        bdtCut: 0.253
+
+  ptBB_G300:
+    label: "ptBB > 300 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G300/Boosted50_AdaBoost_default_ptBB_G300.root"
+        title: "Boosted50 ABD ptBB > 300 GeV"
+        bdtCut: 0.333
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G300/Boosted60_AdaBoost_default_ptBB_G300.root"
+        title: "Boosted60 ABD ptBB > 300 GeV"
+        bdtCut: 0.293
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G300/Boosted70_AdaBoost_default_ptBB_G300.root"
+        title: "Boosted70 ABD ptBB > 300 GeV"
+        bdtCut: 0.273
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G300/Boosted80_AdaBoost_default_ptBB_G300.root"
+        title: "Boosted80 ABD ptBB > 300 GeV"
+        bdtCut: 0.293
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G300/Boosted0_AdaBoost_default_ptBB_G300.root"
+        title: "Boosted0 ABD ptBB > 300 GeV"
+        bdtCut: 0.293
+
+  ptBB_G450:
+    label: "ptBB > 450 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G450/Boosted50_AdaBoost_default_ptBB_G450.root"
+        title: "Boosted50 ABD ptBB > 450 GeV"
+        bdtCut: 0.374
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G450/Boosted60_AdaBoost_default_ptBB_G450.root"
+        title: "Boosted60 ABD ptBB > 450 GeV"
+        bdtCut: 0.253
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G450/Boosted70_AdaBoost_default_ptBB_G450.root"
+        title: "Boosted70 ABD ptBB > 450 GeV"
+        bdtCut: 0.212
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G450/Boosted80_AdaBoost_default_ptBB_G450.root"
+        title: "Boosted80 ABD ptBB > 450 GeV"
+        bdtCut: 0.253
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptBB_G450/Boosted0_AdaBoost_default_ptBB_G450.root"
+        title: "Boosted0 ABD ptBB > 450 GeV"
+        bdtCut: 0.313
+
+  ptBB_200_450:
+    label: "200 GeV < ptBB < 450 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptBB_200_450/Boosted50_AdaBoost_default_ptBB_200_450.root"
+        title: "Boosted50 ABD 200 GeV < ptBB < 450 GeV"
+        bdtCut: 0.192
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptBB_200_450/Boosted60_AdaBoost_default_ptBB_200_450.root"
+        title: "Boosted60 ABD 200 GeV < ptBB < 450 GeV"
+        bdtCut: 0.232
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptBB_200_450/Boosted70_AdaBoost_default_ptBB_200_450.root"
+        title: "Boosted70 ABD 200 GeV < ptBB < 450 GeV"
+        bdtCut: 0.192
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptBB_200_450/Boosted80_AdaBoost_default_ptBB_200_450.root"
+        title: "Boosted80 ABD 200 GeV < ptBB < 450 GeV"
+        bdtCut: 0.192
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptBB_200_450/Boosted0_AdaBoost_default_ptBB_200_450.root"
+        title: "Boosted0 ABD 200 GeV < ptBB < 450 GeV"
+        bdtCut: 0.253
+
+  ptBB_250_450:
+    label: "250 GeV < ptBB < 450 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptBB_250_450/Boosted50_AdaBoost_default_ptBB_250_450.root"
+        title: "Boosted50 ABD 250 GeV < ptBB < 450 GeV"
+        bdtCut: 0.152
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptBB_250_450/Boosted60_AdaBoost_default_ptBB_250_450.root"
+        title: "Boosted60 ABD 250 GeV < ptBB < 450 GeV"
+        bdtCut: 0.172
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptBB_250_450/Boosted70_AdaBoost_default_ptBB_250_450.root"
+        title: "Boosted70 ABD 250 GeV < ptBB < 450 GeV"
+        bdtCut: 0.253
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptBB_250_450/Boosted80_AdaBoost_default_ptBB_250_450.root"
+        title: "Boosted80 ABD 250 GeV < ptBB < 450 GeV"
+        bdtCut: 0.172
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptBB_250_450/Boosted0_AdaBoost_default_ptBB_250_450.root"
+        title: "Boosted0 ABD 250 GeV < ptBB < 450 GeV"
+        bdtCut: 0.273
+
+  ptJJ_G200:
+    label: "ptJJ > 200 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G200/Boosted50_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 ABD ptJJ > 200 GeV"
+        bdtCut: 0.172
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G200/Boosted60_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted60 ABD ptJJ > 200 GeV"
+        bdtCut: 0.212
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G200/Boosted70_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted70 ABD ptJJ > 200 GeV"
+        bdtCut: 0.192
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G200/Boosted80_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted80 ABD ptJJ > 200 GeV"
+        bdtCut: 0.152
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G200/Boosted0_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted0 ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+
+  ptJJ_G250:
+    label: "ptJJ > 250 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G250/Boosted50_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted50 ABD ptJJ > 250 GeV"
+        bdtCut: 0.131
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G250/Boosted60_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted60 ABD ptJJ > 250 GeV"
+        bdtCut: 0.152
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G250/Boosted70_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted70 ABD ptJJ > 250 GeV"
+        bdtCut: 0.172
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G250/Boosted80_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted80 ABD ptJJ > 250 GeV"
+        bdtCut: 0.111
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G250/Boosted0_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted0 ABD ptJJ > 250 GeV"
+        bdtCut: 0.232
+
+  ptJJ_G300:
+    label: "ptJJ > 300 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G300/Boosted50_AdaBoost_default_ptJJ_G300.root"
+        title: "Boosted50 ABD ptJJ > 300 GeV"
+        bdtCut: 0.232
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G300/Boosted60_AdaBoost_default_ptJJ_G300.root"
+        title: "Boosted60 ABD ptJJ > 300 GeV"
+        bdtCut: 0.172
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G300/Boosted70_AdaBoost_default_ptJJ_G300.root"
+        title: "Boosted70 ABD ptJJ > 300 GeV"
+        bdtCut: 0.232
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G300/Boosted80_AdaBoost_default_ptJJ_G300.root"
+        title: "Boosted80 ABD ptJJ > 300 GeV"
+        bdtCut: 0.212
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G300/Boosted0_AdaBoost_default_ptJJ_G300.root"
+        title: "Boosted0 ABD ptJJ > 300 GeV"
+        bdtCut: 0.253
+
+  ptJJ_G450:
+    label: "ptJJ > 450 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G450/Boosted50_AdaBoost_default_ptJJ_G450.root"
+        title: "Boosted50 ABD ptJJ > 450 GeV"
+        bdtCut: 0.313
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G450/Boosted60_AdaBoost_default_ptJJ_G450.root"
+        title: "Boosted60 ABD ptJJ > 450 GeV"
+        bdtCut: 0.172
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G450/Boosted70_AdaBoost_default_ptJJ_G450.root"
+        title: "Boosted70 ABD ptJJ > 450 GeV"
+        bdtCut: 0.212
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G450/Boosted80_AdaBoost_default_ptJJ_G450.root"
+        title: "Boosted80 ABD ptJJ > 450 GeV"
+        bdtCut: 0.172
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_G450/Boosted0_AdaBoost_default_ptJJ_G450.root"
+        title: "Boosted0 ABD ptJJ > 450 GeV"
+        bdtCut: 0.515
+
+  ptJJ_200_450:
+    label: "200 GeV < ptJJ < 450 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_200_450/Boosted50_AdaBoost_default_ptJJ_200_450.root"
+        title: "Boosted50 ABD 200 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.172
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_200_450/Boosted60_AdaBoost_default_ptJJ_200_450.root"
+        title: "Boosted60 ABD 200 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.212
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_200_450/Boosted70_AdaBoost_default_ptJJ_200_450.root"
+        title: "Boosted70 ABD 200 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.212
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_200_450/Boosted80_AdaBoost_default_ptJJ_200_450.root"
+        title: "Boosted80 ABD 200 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.152
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_200_450/Boosted0_AdaBoost_default_ptJJ_200_450.root"
+        title: "Boosted0 ABD 200 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.232
+
+  ptJJ_250_450:
+    label: "250 GeV < ptJJ < 450 GeV"
+    samples:
+      Boosted50:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted50_AdaBoost_default_ptJJ_250_450.root"
+        title: "Boosted50 ABD 250 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.051
+      Boosted60:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted60_AdaBoost_default_ptJJ_250_450.root"
+        title: "Boosted60 ABD 250 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.232
+      Boosted70:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted70_AdaBoost_default_ptJJ_250_450.root"
+        title: "Boosted70 ABD 250 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.091
+      Boosted80:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted80_AdaBoost_default_ptJJ_250_450.root"
+        title: "Boosted80 ABD 250 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.091
+      Boosted0:
+        inFile: "trainings/trees/BoostedVBF/ptJJ_250_450/Boosted0_AdaBoost_default_ptJJ_250_450.root"
+        title: "Boosted0 ABD 250 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.212

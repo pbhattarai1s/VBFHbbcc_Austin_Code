@@ -1,0 +1,230 @@
+sampleOrder:
+  - Resolved65
+  - Resolved70
+  - Resolved77
+
+selections:
+
+  ptBB_G200:
+    label: "ptBB > 200 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptBB_G200.root"
+        title: "Resolved65 ABD ptBB > 200 GeV"
+        bdtCut: 0.293
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptBB_G200.root"
+        title: "Resolved70 ABD ptBB > 200 GeV"
+        bdtCut: 0.273
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptBB_G200.root"
+        title: "Resolved77 ABD ptBB > 200 GeV"
+        bdtCut: 0.313
+
+  ptBB_G250:
+    label: "ptBB > 250 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptBB_G250.root"
+        title: "Resolved65 ABD ptBB > 250 GeV"
+        bdtCut: 0.273
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptBB_G250.root"
+        title: "Resolved70 ABD ptBB > 250 GeV"
+        bdtCut: 0.354
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptBB_G250.root"
+        title: "Resolved77 ABD ptBB > 250 GeV"
+        bdtCut: 0.313
+
+  ptBB_G300:
+    label: "ptBB > 300 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptBB_G300.root"
+        title: "Resolved65 ABD ptBB > 300 GeV"
+        bdtCut: 0.313
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptBB_G300.root"
+        title: "Resolved70 ABD ptBB > 300 GeV"
+        bdtCut: 0.313
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptBB_G300.root"
+        title: "Resolved77 ABD ptBB > 300 GeV"
+        bdtCut: 0.293
+
+  ptBB_G450:
+    label: "ptBB > 450 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptBB_G450.root"
+        title: "Resolved65 ABD ptBB > 450 GeV"
+        bdtCut: 0.333
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptBB_G450.root"
+        title: "Resolved70 ABD ptBB > 450 GeV"
+        bdtCut: 0.293
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptBB_G450.root"
+        title: "Resolved77 ABD ptBB > 450 GeV"
+        bdtCut: 0.273
+
+  ptBB_200_450:
+    label: "200 GeV < ptBB < 450 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptBB_200_450.root"
+        title: "Resolved65 ABD 200 GeV < ptBB < 450 GeV"
+        bdtCut: 0.253
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptBB_200_450.root"
+        title: "Resolved70 ABD 200 GeV < ptBB < 450 GeV"
+        bdtCut: 0.293
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptBB_200_450.root"
+        title: "Resolved77 ABD 200 GeV < ptBB < 450 GeV"
+        bdtCut: 0.273
+
+  ptBB_250_450:
+    label: "250 GeV < ptBB < 450 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptBB_250_450.root"
+        title: "Resolved65 ABD 250 GeV < ptBB < 450 GeV"
+        bdtCut: 0.313
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptBB_250_450.root"
+        title: "Resolved70 ABD 250 GeV < ptBB < 450 GeV"
+        bdtCut: 0.293
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptBB_250_450.root"
+        title: "Resolved77 ABD 250 GeV < ptBB < 450 GeV"
+        bdtCut: 0.313
+
+  ptJJ_G200:
+    label: "ptJJ > 200 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptJJ_G200.root"
+        title: "Resolved65 ABD ptJJ > 200 GeV"
+        bdtCut: 0.313
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptJJ_G200.root"
+        title: "Resolved70 ABD ptJJ > 200 GeV"
+        bdtCut: 0.293
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptJJ_G200.root"
+        title: "Resolved77 ABD ptJJ > 200 GeV"
+        bdtCut: 0.293
+
+  ptJJ_G250:
+    label: "ptJJ > 250 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptJJ_G250.root"
+        title: "Resolved65 ABD ptJJ > 250 GeV"
+        bdtCut: 0.313
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptJJ_G250.root"
+        title: "Resolved70 ABD ptJJ > 250 GeV"
+        bdtCut: 0.253
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptJJ_G250.root"
+        title: "Resolved77 ABD ptJJ > 250 GeV"
+        bdtCut: 0.293
+
+  ptJJ_G300:
+    label: "ptJJ > 300 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptJJ_G300.root"
+        title: "Resolved65 ABD ptJJ > 300 GeV"
+        bdtCut: 0.293
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptJJ_G300.root"
+        title: "Resolved70 ABD ptJJ > 300 GeV"
+        bdtCut: 0.293
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptJJ_G300.root"
+        title: "Resolved77 ABD ptJJ > 300 GeV"
+        bdtCut: 0.273
+
+  ptJJ_G450:
+    label: "ptJJ > 450 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptJJ_G450.root"
+        title: "Resolved65 ABD ptJJ > 450 GeV"
+        bdtCut: 0.232
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptJJ_G450.root"
+        title: "Resolved70 ABD ptJJ > 450 GeV"
+        bdtCut: 0.212
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptJJ_G450.root"
+        title: "Resolved77 ABD ptJJ > 450 GeV"
+        bdtCut: 0.253
+
+  ptJJ_200_450:
+    label: "200 GeV < ptJJ < 450 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptJJ_200_450.root"
+        title: "Resolved65 ABD 200 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.273
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptJJ_200_450.root"
+        title: "Resolved70 ABD 200 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.253
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptJJ_200_450.root"
+        title: "Resolved77 ABD 200 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.253
+
+  ptJJ_250_450:
+    label: "250 GeV < ptJJ < 450 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptJJ_250_450.root"
+        title: "Resolved65 ABD 250 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.253
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptJJ_250_450.root"
+        title: "Resolved70 ABD 250 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.253
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptJJ_250_450.root"
+        title: "Resolved77 ABD 250 GeV < ptJJ < 450 GeV"
+        bdtCut: 0.253
+
+  ptJJ_L200:
+    label: "ptJJ < 200 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptJJ_L200.root"
+        title: "Resolved65 ABD ptJJ < 200 GeV"
+        bdtCut: 0.232
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptJJ_L200.root"
+        title: "Resolved70 ABD ptJJ < 200 GeV"
+        bdtCut: 0.253
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptJJ_L200.root"
+        title: "Resolved77 ABD ptJJ < 200 GeV"
+        bdtCut: 0.253
+
+  ptJJ_L250:
+    label: "ptJJ < 250 GeV"
+    samples:
+      Resolved65:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved65/Resolved65_AdaBoost_default_ptJJ_L250.root"
+        title: "Resolved65 ABD ptJJ < 250 GeV"
+        bdtCut: 0.253
+      Resolved70:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved70/Resolved70_AdaBoost_default_ptJJ_L250.root"
+        title: "Resolved70 ABD ptJJ < 250 GeV"
+        bdtCut: 0.273
+      Resolved77:
+        inFile: "trainings/trees/ResolvedVBF_222324/Resolved77/Resolved77_AdaBoost_default_ptJJ_L250.root"
+        title: "Resolved77 ABD ptJJ < 250 GeV"
+        bdtCut: 0.293

@@ -22,11 +22,12 @@ Create a yaml file following the structure of `configs/Rxx_classifier.yaml`.
 root -l -q 'classifierHist.C("your_config.yaml")'
 ```
 
-# Calculating S/sqrt(B) and Plotting vs BDT Cut
+# Calculating Z and Plotting vs BDT Cut 
 `sigCalc.C` generates an output summary of inclusive and BDT-cut weighted yields as well as calculates S/sqrt(B) for a given input BDT cut. The script will also give you a summary of BDT cut with the largest value of S/sqrt(B) and plot S/sqrt(B) as a function of BDT cut from 0-1. Create a yaml file following the structure of `configs/Rxx_sigcalc.yaml`.
 ```bash
 root -l -q 'sigCalc.C("your_config.yaml")'
 ```
+`sigCalc_poly.C` does the same thing as `sigCalc.C` but now fits fourth order polynomial in the Higgs mass window. This does a better background estimation. Significance, Z, is now calculated using the small statisitcs forumla.
 
 # Generating mBB Histograms
 Update trained model path and add best BDT cut from `sigcalc.C` into `BDT_hist.C`
@@ -53,4 +54,10 @@ root -l
 .L YieldStepPlots.C+
 makeYieldStepPlotsAll("path/to/yield/txts", "outdir_name")
 ```
-
+If you are looking at the Quark Gluon tagging variables, use the `makeQGYieldStepPlotsAll` function in `sigCalc_poly.C`:
+```bash
+root -l
+.L YieldStepPlots.C+
+makeQGYieldStepPlotsAll("path/to/yield/txts", "outdir_name", "region")
+```
+This currently only takes one region as an argument; therefore, multiple regions must be ran one by one.

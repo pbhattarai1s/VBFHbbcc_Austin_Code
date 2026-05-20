@@ -28,10 +28,29 @@ root -l -q 'classifierHist.C("your_config.yaml")'
 root -l -q 'sigCalc.C("your_config.yaml")'
 ```
 
-# Generating mBB Histogram
+# Generating mBB Histograms
 Update trained model path and add best BDT cut from `sigcalc.C` into `BDT_hist.C`
 ```bash
 root -l -q 'BDT_hist.C(true)'
 root -l -q 'BDT_hist.C(false)'
-````
+```
 The `false` flag computes the histograms with weight yields while the `true` flag computers the histograms with a normalization of 1 for signal and background entries.
+
+# Generating Yields Plots
+`sigCalc.C` and `sigCalc_poly.C` both generate yields text files for each sample and region.
+```bash
+root -l
+.L sigCalc_poly.C+
+sigCalcListsAll("path/to/config/yaml", false, "outdir_name", "cut1,cut2,...")
+```
+The last argument allows you to define the specific regions you would like generate yields for. The kRegions vector in `sigCalc_poly.C` defines a large list of regions, you can add or subtract from this. If you would like to run on all cuts listed in the vector, do:
+```bash
+sigCalcListsAll("path/to/config/yaml", false, "out_dir_name", "")
+```
+If you want to generate all sig vs BDT plots and yields files, then set the second argument to `true`. To make the step plots, run:
+```bash
+root -l
+.L YieldStepPlots.C+
+makeYieldStepPlotsAll("path/to/yield/txts", "outdir_name")
+```
+

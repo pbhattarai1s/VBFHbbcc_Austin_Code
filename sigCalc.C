@@ -459,12 +459,12 @@ static SigScanResult RunOneSigScan(const SigScanConfig& cfg, bool makePlot = tru
 
         gPad->cd();
 
-        TPaveText* statsBox = new TPaveText(0.14, 0.7, 0.42, 0.82, "NDC");
+        TPaveText* statsBox = new TPaveText(0.14, 0.72, 0.36, 0.82, "NDC");
         statsBox->SetFillColor(0);
         statsBox->SetFillStyle(1001);
         statsBox->SetBorderSize(1);
         statsBox->SetTextAlign(12);
-        statsBox->SetTextSize(0.03);
+        statsBox->SetTextSize(0.025);
 
         //statsBox->AddText(Form("Inclusive: S = %.3f, B = %.3f", S_inclusive, B_inclusive));
         //statsBox->AddText(Form("Inclusive S/#sqrt{B}: %.4f", Z_inclusive));
@@ -710,5 +710,121 @@ void sigCalcListsAll(const char* yamlFile = "configs/Rxx_sigcalc.yaml",
         } else {
             sigCalcLists(yamlFile, prefix.c_str(), makePlots);
         }
+    }
+}
+
+static bool StartsWith(const std::string& s, const std::string& prefix)
+{
+    return s.rfind(prefix, 0) == 0;
+}
+
+static std::string QGGroupName(const std::string& sampleName)
+{
+    if (StartsWith(sampleName, "Boosted50sel_bool")) return "Boosted50sel_bool";
+    if (StartsWith(sampleName, "Boosted50sel_"))     return "Boosted50sel";
+    if (StartsWith(sampleName, "Boosted50var"))      return "Boosted50var";
+    if (StartsWith(sampleName, "Boosted50_QGT"))     return "Boosted50_QGT";
+    return "Other";
+}
+
+void sigCalcQGTaggerLists(const char* yamlFile = "configs/QG/B50qg_sigcalc.yaml",
+                          const char* selection = "ptJJ_G200",
+                          bool makePlots = false,
+                          const char* outDir = "YieldsLists_QG")
+{
+    YAML::Node root;
+    try {
+        root = YAML::LoadFile(yamlFile);
+    } catch (const std::exception& e) {
+        std::cerr << "ERROR loading YAML file: " << e.what() << std::endl;
+        return;
+    }
+
+    if (!root["configs"]) {
+        std::cerr << "[ERROR] No 'configs' block found in " << yamlFile << "\n";
+        return;
+    }
+
+    std::string sel = selection ? std::string(selection) : "ptJJ_G200";
+    std::string suffix = "_" + sel;
+
+    std::map<std::string, std::vector<std::string>> groupBlocks;
+
+    int nRun = 0;
+
+    for (YAML::const_iterator it = root["configs"].begin(); it != root["configs"].end(); ++it) {
+        std::string key = it->first.as<std::string>();
+        if (key == "default") continue;
+        if (!EndsWith(key, suffix)) continue;
+
+        std::string sampleName = key.substr(0, key.size() - suffix.size());
+
+        std::cout << "\nRunning QG config: " << key << "\n";
+
+        double sigPre  = std::numeric_limits<double>::quiet_NaN();
+        double sigPost = std::numeric_limits<double>::quiet_NaN();
+        double bkgPre  = std::numeric_limits<double>::quiet_NaN();
+        double bkgPost = std::numeric_limits<double>::quiet_NaN();
+
+        try {
+            SigScanConfig cfg = LoadConfig(yamlFile, key.c_str());
+            SigScanResult res = RunOneSigScan(cfg, makePlots);
+
+            if (res.ok) {
+                sigPre  = res.S_pre;
+                sigPost = res.S_post;
+                bkgPre  = res.B_pre;
+                bkgPost = res.B_post;
+                ++nRun;
+            } else {
+                std::cerr << "[WARN] Failed config: " << key << "\n";
+            }
+
+        } catch (const std::exception& e) {
+            std::cerr << "[WARN] Exception for config " << key
+                      << ": " << e.what() << "\n";
+        }
+
+        std::ostringstream block;
+        block << "Sample: " << sampleName << "\n";
+        block << "signal_pre = {"  << sigPre  << "};\n";
+        block << "signal_post = {" << sigPost << "};\n";
+        block << "bkg_pre = {"     << bkgPre  << "};\n";
+        block << "bkg_post = {"    << bkgPost << "};\n\n";
+
+        groupBlocks[QGGroupName(sampleName)].push_back(block.str());
+    }
+
+    if (nRun == 0) {
+        std::cerr << "[WARN] No successful configs matched selection suffix: "
+                  << suffix << "\n";
+    }
+
+    std::string outDirName = outDir ? std::string(outDir) : "YieldsLists_QG";
+    gSystem->mkdir(outDirName.c_str(), kTRUE);
+
+    for (const auto& kv : groupBlocks) {
+        const std::string& group = kv.first;
+
+        std::string outputFile =
+            outDirName + "/" + group + "_" + sel + "_yield_lists.txt";
+
+        std::ofstream fout(outputFile.c_str());
+        if (!fout.is_open()) {
+            std::cerr << "[ERROR] Could not open output text file: "
+                      << outputFile << "\n";
+            continue;
+        }
+
+        fout << "Region order:\n";
+        fout << "0 -> " << sel << "\n\n";
+
+        for (const auto& block : kv.second) {
+            fout << block;
+        }
+
+        fout.close();
+
+        std::cout << "[OK] Wrote: " << outputFile << "\n";
     }
 }

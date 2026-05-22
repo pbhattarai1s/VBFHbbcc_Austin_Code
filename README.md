@@ -36,13 +36,39 @@ For a specific training and region:
 root -l -q 'sigCalc_poly.C("path/to/config/yaml", "name_of_training_in_yaml_config")'
 ```
 
-# Generating mBB Histograms
+# (OLD) Generating mBB Histograms
 Update trained model path and add best BDT cut from `sigcalc.C` into `BDT_hist.C`
 ```bash
 root -l -q 'BDT_hist.C(true)'
 root -l -q 'BDT_hist.C(false)'
 ```
 The `false` flag computes the histograms with weight yields while the `true` flag computers the histograms with a normalization of 1 for signal and background entries.
+
+# (NEW) Generating mBB Histograms
+To generate mXX (XX=BB,CC) histograms, use `BDT_hist_poly.C`. This used a polynomial function to estimate the background in the Higgs mass window. The order of the polynomial currently is hardcoded but can be changed.
+
+For bkg only histograms to see the polynomial fit and ignore the signal curve:
+```bash
+root -l
+.L BDT_hist_poly.C+
+BDT_hist_poly("path/to/config/yaml", "", "", true, false)
+```
+
+To include the signal curve and add a ratio plot of S/B:
+```bash
+root -l
+.L BDT_hist_poly.C+
+BDT_hist_poly("path/to/config/yaml", "", "", true, true)
+```
+
+The for functional arguments are:
+- yaml config path
+- sample name in yaml
+- region
+- normalization of entries = true
+- bkg only = true
+
+
 
 # Generating Yields Plots
 `sigCalc.C` and `sigCalc_poly.C` both generate yields text files for each sample and region.

@@ -1,0 +1,82 @@
+sampleOrder:
+  - Resolved50
+  - Boosted20
+  - Boosted25
+  - Boosted30
+  - Boosted35
+  - Boosted40
+
+selections:
+
+  ptJJ_L200:
+    label: "ptJJ < 200 GeV"
+    samples:
+      Resolved50:
+        inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_L200.root"
+        title: "Resolved50 ABD ptJJ < 200 GeV"
+        bdtCut: 0.394
+
+  ptJJ_L250:
+    label: "ptJJ < 200 GeV"
+    samples:
+      Resolved50:
+        inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_L250.root"
+        title: "Resolved50 ABD ptJJ < 250 GeV"
+        bdtCut: 0.354
+
+  ptJJ_G200:
+    label: "ptJJ > 200 GeV"
+    samples:
+      Resolved50:
+        inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_G200.root"
+        title: "Resolved50 ABD ptJJ > 200 GeV"
+        bdtCut: 0.333
+      Boosted20:
+        inFile: "trainings/trees/Hcc/Boosted20/Boostedcc20_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted20 ABD ptJJ > 200 GeV"
+        bdtCut: 0.192
+      Boosted25:
+        inFile: "trainings/trees/Hcc/Boosted25/Boostedcc25_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted25 ABD ptJJ > 200 GeV"
+        bdtCut: 0.374
+      Boosted30:
+        inFile: "trainings/trees/Hcc/Boosted30/Boostedcc30_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted30 ABD ptJJ > 200 GeV"
+        bdtCut: 0.293
+      Boosted35:
+        inFile: "trainings/trees/Hcc/Boosted35/Boostedcc35_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted35 ABD ptJJ > 200 GeV"
+        bdtCut: 0.354
+      Boosted40:
+        inFile: "trainings/trees/Hcc/Boosted40/Boostedcc40_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted40 ABD ptJJ > 200 GeV"
+        bdtCut: 0.253
+
+  ptJJ_G250:
+    label: "ptJJ > 250 GeV"
+    samples:
+      Resolved50:
+        inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_G250.root"
+        title: "Resolved50 ABD ptJJ > 250 GeV"
+        bdtCut: 0.333
+      Boosted20:
+        inFile: "trainings/trees/Hcc/Boosted20/Boostedcc20_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted20 ABD ptJJ > 250 GeV"
+        bdtCut: 0.313
+      Boosted25:
+        inFile: "trainings/trees/Hcc/Boosted25/Boostedcc25_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted25 ABD ptJJ > 250 GeV"
+        bdtCut: 0.333
+      Boosted30:
+        inFile: "trainings/trees/Hcc/Boosted30/Boostedcc30_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted30 ABD ptJJ > 250 GeV"
+        bdtCut: 0.212
+      Boosted35:
+        inFile: "trainings/trees/Hcc/Boosted35/Boostedcc35_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted35 ABD ptJJ > 250 GeV"
+        bdtCut: 0.232
+      Boosted40:
+        inFile: "trainings/trees/Hcc/Boosted40/Boostedcc40_AdaBoost_default_ptJJ_G250.root"
+        title: "Boosted40 ABD ptJJ > 250 GeV"
+        bdtCut: 0.293
+

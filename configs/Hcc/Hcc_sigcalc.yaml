@@ -1,0 +1,278 @@
+configs:
+  default:
+    inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_G200.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Resolved50 ABD p_{T,JJ} > 200 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G200/sig_vs_bdt_Resolved50_ABD_ptJJ_G200"
+
+  #################################
+  ####### Resolved Models #########
+  #################################
+
+  Resolved50_ABD_ptJJ_L200:
+    inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_L200.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Resolved50 ABD p_{T,JJ} < 200 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_L200/sig_vs_bdt_Resolved50_ABD_ptJJ_L200"
+
+  Resolved50_ABD_ptJJ_L250:
+    inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_L250.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Resolved50 ABD p_{T,JJ} < 250 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_L250/sig_vs_bdt_Resolved50_ABD_ptJJ_L250"
+
+  Resolved50_ABD_ptJJ_G200:
+    inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_G200.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Resolved50 ABD p_{T,JJ} > 200 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G200/sig_vs_bdt_Resolved50_ABD_ptJJ_G200"
+
+  Resolved50_ABD_ptJJ_G250:
+    inFile: "trainings/trees/Hcc/Resolved50/Resolvedcc50_AdaBoost_default_ptJJ_G250.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Resolved50 ABD p_{T,JJ} > 250 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G250/sig_vs_bdt_Resolved50_ABD_ptJJ_G250"
+
+  #################################
+  ######## BoostedModels ##########
+  #################################
+
+  Boosted20_ABD_ptJJ_G200:
+    inFile: "trainings/trees/Hcc/Boosted20/Boostedcc20_AdaBoost_default_ptJJ_G200.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted20 ABD p_{T,JJ} > 200 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg//ptJJ_G200/sig_vs_bdt_Boosted20_ABD_ptJJ_G200"
+
+  Boosted20_ABD_ptJJ_G250:
+    inFile: "trainings/trees/Hcc/Boosted20/Boostedcc20_AdaBoost_default_ptJJ_G250.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted20 ABD p_{T,JJ} > 250 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G250/sig_vs_bdt_Boosted20_ABD_ptJJ_G250"
+
+  Boosted25_ABD_ptJJ_G200:
+    inFile: "trainings/trees/Hcc/Boosted25/Boostedcc25_AdaBoost_default_ptJJ_G200.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted25 ABD p_{T,JJ} > 200 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G200/sig_vs_bdt_Boosted25_ABD_ptJJ_G200"
+
+  Boosted25_ABD_ptJJ_G250:
+    inFile: "trainings/trees/Hcc/Boosted25/Boostedcc25_AdaBoost_default_ptJJ_G250.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted25 ABD p_{T,JJ} > 250 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G250/sig_vs_bdt_Boosted25_ABD_ptJJ_G250"
+
+  Boosted30_ABD_ptJJ_G200:
+    inFile: "trainings/trees/Hcc/Boosted30/Boostedcc30_AdaBoost_default_ptJJ_G200.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted30 ABD p_{T,JJ} > 200 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G200/sig_vs_bdt_Boosted30_ABD_ptJJ_G200"
+
+  Boosted30_ABD_ptJJ_G250:
+    inFile: "trainings/trees/Hcc/Boosted30/Boostedcc30_AdaBoost_default_ptJJ_G250.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted30 ABD p_{T,JJ} > 250 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G250/sig_vs_bdt_Boosted30_ABD_ptJJ_G250"
+
+  Boosted35_ABD_ptJJ_G200:
+    inFile: "trainings/trees/Hcc/Boosted35/Boostedcc35_AdaBoost_default_ptJJ_G200.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted35 ABD p_{T,JJ} > 200 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G200/sig_vs_bdt_Boosted35_ABD_ptJJ_G200"
+
+  Boosted35_ABD_ptJJ_G250:
+    inFile: "trainings/trees/Hcc/Boosted35/Boostedcc35_AdaBoost_default_ptJJ_G250.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted35 ABD p_{T,JJ} > 250 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G250/sig_vs_bdt_Boosted35_ABD_ptJJ_G250"
+
+  Boosted40_ABD_ptJJ_G200:
+    inFile: "trainings/trees/Hcc/Boosted40/Boostedcc40_AdaBoost_default_ptJJ_G200.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted40 ABD p_{T,JJ} > 200 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G200/sig_vs_bdt_Boosted40_ABD_ptJJ_G200"
+
+  Boosted40_ABD_ptJJ_G250:
+    inFile: "trainings/trees/Hcc/Boosted40/Boostedcc40_AdaBoost_default_ptJJ_G250.root"
+    treePath: "dataset/TestTree"
+    mBBBranch: "mBB"
+    bdtBranch: "BDT"
+    weightVar: "eventWeight"
+    yieldCorr: 2.0
+    sigID: 0
+    bkgID: 1
+    lowBin: 100000.0
+    midBin: 140000.0
+    highBin: 200000.0
+    nSteps: 100
+    bdtMin: -1.0
+    bdtMax: 1.0
+    modelLabel: "Boosted40 ABD p_{T,JJ} > 250 GeV"
+    outBase: "Hcc_Plots/Sig_Plots_poly_bkg/ptJJ_G250/sig_vs_bdt_Boosted40_ABD_ptJJ_G250"

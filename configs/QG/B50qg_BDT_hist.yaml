@@ -1,0 +1,163 @@
+sampleOrder:
+  - Boosted50sel_bool_isq10
+  - Boosted50sel_bool_isq20
+  - Boosted50sel_bool_isq30
+  - Boosted50sel_bool_isq40
+  - Boosted50sel_bool_isq50
+  - Boosted50sel_bool_isq60
+  - Boosted50sel_bool_isq70
+  - Boosted50sel_bool_isq80
+  - Boosted50sel_bool_isq90
+  - Boosted50sel_isq10
+  - Boosted50sel_isq20
+  - Boosted50sel_isq30
+  - Boosted50sel_isq40
+  - Boosted50sel_isq50
+  - Boosted50sel_isq60
+  - Boosted50sel_isq70
+  - Boosted50sel_isq80
+  - Boosted50sel_isq90
+  - Boosted50var_isq10
+  - Boosted50var_isq20
+  - Boosted50var_isq30
+  - Boosted50var_isq40
+  - Boosted50var_isq50
+  - Boosted50var_isq60
+  - Boosted50var_isq70
+  - Boosted50var_isq80
+  - Boosted50var_isq90
+  - Boosted50_QGT
+
+selections:
+
+  ptJJ_G200:
+    label: "ptJJ > 200 GeV"
+    samples:
+
+      ##########################################
+      # Boosted50 isqJX as a nonbool selection
+      ##########################################
+      Boosted50sel_bool_isq10:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq10_bool_ptJJ_G200.root"
+        title: "Boosted50 isq10JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_bool_isq20:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq20_bool_ptJJ_G200.root"
+        title: "Boosted50 isq20JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_bool_isq30:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq30_bool_ptJJ_G200.root"
+        title: "Boosted50 isq30JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_bool_isq40:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq40_bool_ptJJ_G200.root"
+        title: "Boosted50 isq40JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_bool_isq50:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq50_bool_ptJJ_G200.root"
+        title: "Boosted50 isq50JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_bool_isq60:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq60_bool_ptJJ_G200.root"
+        title: "Boosted50 isq60JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_bool_isq70:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq70_bool_ptJJ_G200.root"
+        title: "Boosted50 isq70JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_bool_isq80:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq80_bool_ptJJ_G200.root"
+        title: "Boosted50 isq80JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_bool_isq90:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/boolean/Boosted50sel_AdaBoost_default_isq90_bool_ptJJ_G200.root"
+        title: "Boosted50 isq90JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+
+      ##########################################
+      # Boosted50 isqJX as a nonbool selection
+      ##########################################
+      Boosted50sel_isq10:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq10_ptJJ_G200.root"
+        title: "Boosted50 isq10JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_isq20:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq20_ptJJ_G200.root"
+        title: "Boosted50 isq20JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_isq30:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq30_ptJJ_G200.root"
+        title: "Boosted50 isq30JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_isq40:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq40_ptJJ_G200.root"
+        title: "Boosted50 isq40JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_isq50:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq50_ptJJ_G200.root"
+        title: "Boosted50 isq50JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_isq60:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq60_ptJJ_G200.root"
+        title: "Boosted50 isq60JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_isq70:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq70_ptJJ_G200.root"
+        title: "Boosted50 isq70JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_isq80:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq80_ptJJ_G200.root"
+        title: "Boosted50 isq80JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50sel_isq90:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_sel/nonboolean/Boosted50sel_AdaBoost_default_isq90_ptJJ_G200.root"
+        title: "Boosted50 isq90JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+
+      ##########################################
+      # Boosted50 isqJX as a variable
+      ##########################################
+      Boosted50var_isq10:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq10_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq10JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50var_isq20:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq20_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq20JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50var_isq30:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq30_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq30JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50var_isq40:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq40_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq40JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50var_isq50:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq50_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq50JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50var_isq60:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq60_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq60JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50var_isq70:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq70_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq70JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50var_isq80:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq80_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq80JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+      Boosted50var_isq90:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/isqWP_as_var/Boosted50var_isq90_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 isq90JX ABD ptJJ > 200 GeV"
+        bdtCut: 0.232
+
+      ##########################################
+      # Boosted50 QG Transformer Score
+      ##########################################
+      Boosted50_QGT:
+        inFile: "trainings/trees/qg_tagger_trees/pTJJ_G200/QGTransformer_score_trees/Boosted50qg_AdaBoost_default_ptJJ_G200.root"
+        title: "Boosted50 QGT ABD ptJJ > 200 GeV"
+        bdtCut: 0.232

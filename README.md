@@ -69,7 +69,6 @@ The for functional arguments are:
 - bkg only = true
 
 
-
 # Generating Yields Plots
 `sigCalc.C` and `sigCalc_poly.C` both generate yields text files for each sample and region.
 ```bash

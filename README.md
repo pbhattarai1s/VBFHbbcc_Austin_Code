@@ -29,7 +29,7 @@ root -l -q 'sigCalc.C("your_config.yaml")'
 ```
 `sigCalc_poly.C` does the same thing as `sigCalc.C` but now fits fourth order polynomial in the Higgs mass window. This does a better background estimation. Significance, Z, is now calculated using the small statisitcs forumla. For all trainings in a config:
 ```bash
-root -l -q 'sigCalc_poly.C("path/to/config/yaml", "". "n")'
+root -l -q 'sigCalc_poly.C("path/to/config/yaml", "", "n")'
 ```
 For a specific training and region:
 ```bash

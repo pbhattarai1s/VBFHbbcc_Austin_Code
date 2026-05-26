@@ -159,8 +159,9 @@ static std::vector<std::string> getSelectionKeys(const YAML::Node& root)
 }
 
 
-static TF1* fitBackgroundPol4(TH1F* hBkg,
+static TF1* fitBackgroundPol(TH1F* hBkg,
                               const std::string& name,
+                              const std::string& polyOrder,
                               double fitLow,
                               double fitHigh,
                               double srLow,
@@ -168,7 +169,8 @@ static TF1* fitBackgroundPol4(TH1F* hBkg,
 {
   if (!hBkg) return nullptr;
 
-  TF1* pol4 = new TF1(name.c_str(), "pol4", fitLow, fitHigh);
+  TF1* pol = new TF1(name.c_str(), polyOrder.c_str(), fitLow, fitHigh);
+  pol->SetTitle(polyOrder.c_str());
 
   int binLo = hBkg->FindBin(srLow  + 1e-6);
   int binHi = hBkg->FindBin(srHigh - 1e-6);
@@ -187,24 +189,24 @@ static TF1* fitBackgroundPol4(TH1F* hBkg,
     hBkg->SetBinError(ib, 1.0e30);
   }
 
-  hBkg->Fit(pol4, "RSQ0", "", fitLow, fitHigh);
+  hBkg->Fit(pol, "RSQ0", "", fitLow, fitHigh);
 
   // Restore the real histogram bin errors after fitting
   for (int ib = binLo; ib <= binHi; ++ib) {
     hBkg->SetBinError(ib, savedErr[ib - binLo]);
   }
 
-  pol4->SetLineColor(kBlue + 2);
-  pol4->SetLineStyle(2);
-  pol4->SetLineWidth(4);
+  pol->SetLineColor(kBlue + 2);
+  pol->SetLineStyle(2);
+  pol->SetLineWidth(4);
 
-  return pol4;
+  return pol;
 }
 
 static void drawOnePanel(
   TH1F* hSig,
   TH1F* hBkg,
-  TF1*  pol4Fit,
+  TF1*  polFit,
   const std::string& mainTitle,
   const std::string& subTitle,
   const std::string& outPath,
@@ -258,7 +260,7 @@ static void drawOnePanel(
   
   if (bkgOnly){
 
-    ymax = 1.30 * std::max(hBkg->GetMaximum(), pol4Fit ? pol4Fit->GetMaximum(xMin, xMax) : 0.0);
+    ymax = 1.30 * std::max(hBkg->GetMaximum(), polFit ? polFit->GetMaximum(xMin, xMax) : 0.0);
 
     hBkg->SetMaximum(ymax > 0.0 ? ymax : 1.0);
     hBkg->SetMinimum(0.0);
@@ -269,7 +271,7 @@ static void drawOnePanel(
     hBkg->GetXaxis()->SetLabelSize(0.040);
     hBkg->GetXaxis()->SetTitleOffset(1.2);
     hBkg->GetYaxis()->SetTitle(normalize ? "Normalized Entries" : "Weighted Entries");
-    hBkg->GetYaxis()->SetTitleOffset(1.65);
+    hBkg->GetYaxis()->SetTitleOffset(1.7);
     hBkg->GetYaxis()->SetTitleSize(0.045);
     hBkg->GetYaxis()->SetLabelSize(0.040);
     hBkg->Draw("hist");
@@ -297,8 +299,8 @@ static void drawOnePanel(
 
   hBkg->Draw("hist same");
 
-  if (pol4Fit) {
-    pol4Fit->Draw("same");
+  if (polFit) {
+    polFit->Draw("same");
   }
 
   TLegend* leg = new TLegend(0.60, 0.72, 0.89, 0.86);
@@ -307,7 +309,7 @@ static void drawOnePanel(
   leg->SetTextSize(0.040);
   if (!bkgOnly) leg->AddEntry(hSig, "Signal", "l");
   leg->AddEntry(hBkg, "Background", "l");
-  if (pol4Fit) leg->AddEntry(pol4Fit, "pol4 bkg fit", "l");
+  if (polFit) leg->AddEntry(polFit,Form("%s bkg fit", polFit->GetTitle()),"l");
   leg->Draw();
 
   TLatex latex;
@@ -326,6 +328,41 @@ static void drawOnePanel(
   latex.SetTextFont(42);
   latex.SetTextSize(0.035);
   latex.DrawLatex(0.20, 0.77, subTitle.c_str());
+
+  // chi2/NDF calculation for bkg only
+  if (bkgOnly && polFit){
+
+    double chi2 = 0.0;
+    int nBinsUsed = 0;
+
+    int nPar = polFit->GetNpar();
+
+    for (int ibin = 1; ibin <= hBkg->GetNbinsX(); ++ibin){
+
+      double x = hBkg->GetBinCenter(ibin);
+
+      if (x >= 100.0 && x <= 140.0) continue;
+
+      double y    = hBkg->GetBinContent(ibin);
+      double err  = hBkg->GetBinError(ibin);
+      double yfit = polFit->Eval(x);
+
+      if (err <= 0.0) continue;
+
+      chi2 += std::pow((y-yfit)/ err, 2);
+      nBinsUsed++;
+    }
+
+    int ndf = nBinsUsed - nPar;
+
+    latex.SetTextFont(42);
+    latex.SetTextSize(0.035);
+    latex.SetTextAlign(13);
+
+    if (ndf >0){
+      latex.DrawLatex(0.62, 0.70, Form("#chi^{2}/ndf = %.2f", chi2/ndf));
+    }
+  }
 
   // Turn off ratio pannel if bkgOnly
   if (bkgOnly) {
@@ -387,7 +424,8 @@ static void runOneSample(
   const std::string& sampleKey,
   const SampleConfig& cfg,
   bool normalize,
-  const char* outDir,
+  const char* outdir,
+  const std::string& polyOrder,
   bool bkgOnly = false
 )
 {
@@ -400,8 +438,8 @@ static void runOneSample(
   const int BKG_ID = 1;
 
   const int NBINS = 42;
-  const double XMIN = 50.0;
-  const double XMAX = 240.0;
+  const double XMIN = 70.0;
+  const double XMAX = 205.0;
   const double SR_LOW = 100.0;
   const double SR_HIGH = 140.0;
   const double MBB_SCALE = 1000.0;
@@ -480,18 +518,20 @@ static void runOneSample(
   double bkgIncIntegral = hBkgInc->Integral(0, hBkgInc->GetNbinsX()+1);
   double bkgCutIntegral = hBkgCut->Integral(0, hBkgCut->GetNbinsX()+1);
 
-  TF1* fitInc = fitBackgroundPol4(
+  TF1* fitInc = fitBackgroundPol(
     hBkgInc,
-    "pol4_inc_" + sanitizeName(selectionKey) + "_" + sanitizeName(sampleKey),
+    "pol_inc_" + sanitizeName(selectionKey) + "_" + sanitizeName(sampleKey),
+    polyOrder,
     XMIN,
     XMAX,
     SR_LOW,
     SR_HIGH
   );
 
-  TF1* fitCut = fitBackgroundPol4(
+  TF1* fitCut = fitBackgroundPol(
     hBkgCut,
-    "pol4_cut_" + sanitizeName(selectionKey) + "_" + sanitizeName(sampleKey),
+    "pol_cut_" + sanitizeName(selectionKey) + "_" + sanitizeName(sampleKey),
+    polyOrder,
     XMIN,
     XMAX,
     SR_LOW,
@@ -512,23 +552,17 @@ if (normalize) {
   // scale polynomial coefficients
   if (bkgIncIntegral > 0.0) {
 
-    for (int ip = 0; ip <= 4; ++ip) {
+    for (int ip = 0; ip < fitInc->GetNpar(); ++ip) {
 
-      fitInc->SetParameter(
-        ip,
-        fitInc->GetParameter(ip)/bkgIncIntegral
-      );
+      fitInc->SetParameter(ip,fitInc->GetParameter(ip)/bkgIncIntegral);
     }
   }
 
   if (bkgCutIntegral > 0.0) {
 
-    for (int ip = 0; ip <= 4; ++ip) {
+    for (int ip = 0; ip < fitCut->GetNpar(); ++ip) {
 
-      fitCut->SetParameter(
-        ip,
-        fitCut->GetParameter(ip)/bkgCutIntegral
-      );
+      fitCut->SetParameter(ip, fitCut->GetParameter(ip)/bkgCutIntegral);
     }
   }
 }
@@ -545,7 +579,7 @@ if (normalize) {
   }
 
   const std::string baseOut =
-    std::string(outDir) + "/" +
+    std::string(outdir) + "/" +
     sanitizeName(sampleKey) + "_" +
     sanitizeName(selectionKey);
 
@@ -599,14 +633,15 @@ if (normalize) {
 void BDT_hist_poly(const char* yamlFile,
                    const char* selection = "",
                    const char* sample = "",
+                   const char* polyOrder = "pol4",
                    bool normalize = true,
-                   bool bkgOnly = false)
+                   bool bkgOnly = false,
+                   const char* outdir = "")
 {
   gROOT->SetBatch(kTRUE);
   gStyle->SetOptStat(0);
 
-  const char* OUTDIR = "mCC_sigbkg_hist/bkg_only/pol4_50_Histograms";
-  gSystem->mkdir(OUTDIR, kTRUE);
+  gSystem->mkdir(outdir, kTRUE);
 
   YAML::Node root;
   try {
@@ -663,7 +698,7 @@ void BDT_hist_poly(const char* yamlFile,
 
         if (sampleKey != sampName) continue;
 
-        runOneSample(selKey, selCfg.label, sampleKey, scfg, normalize, OUTDIR, bkgOnly);
+        runOneSample(selKey, selCfg.label, sampleKey, scfg, normalize, outdir, polyOrder, bkgOnly);
         foundSample = true;
         break;
       }
@@ -675,5 +710,5 @@ void BDT_hist_poly(const char* yamlFile,
     }
   }
 
-  std::cout << "[INFO] Done. Output dir: " << OUTDIR << "\n";
+  std::cout << "[INFO] Done. Output dir: " << outdir << "\n";
 }

@@ -1,12 +1,3 @@
-// sigCalc.C
-//
-// Usage:
-//   root -l -q 'sigCalc.C("configs/Rxx_sigcalc.yaml")'
-//   root -l -q 'sigCalc.C("configs/Rxx_sigcalc.yaml","Resolved77_ABD_pTJJ_200_450")'
-//
-//   root -l
-//   .L sigCalc.C+
-//   sigCalcListsAll("configs/your_config", false, "out_dir_name", "cut1,cut2,...")
 
 #ifdef __CLING__
 R__LOAD_LIBRARY(libyaml-cpp)
@@ -256,8 +247,27 @@ static void FillHistos(TTree* t,
     hBkg->Scale(cfg.yieldCorr);
 }
 
-// Fit pol<order> to both sidebands simultaneously by blinding the SR.
-// Caller owns the returned TF1*.
+static int CountUsableSidebandBins(TH1D* h, const SigScanConfig& cfg)
+{
+    int n = 0;
+
+    for (int ib = 1; ib <= h->GetNbinsX(); ++ib) {
+        double x = h->GetBinCenter(ib);
+
+        if (x >= cfg.srLow && x <= cfg.srHigh)
+            continue;
+
+        double y   = h->GetBinContent(ib);
+        double err = h->GetBinError(ib);
+
+        if (y > 0.0 && err > 0.0 && std::isfinite(y) && std::isfinite(err))
+            n++;
+    }
+
+    return n;
+}
+
+// Fit pol<order> to both sidebands simultaneously by blinding the SR
 static TF1* FitSidebands(TH1D* hBkg, const SigScanConfig& cfg,
                           const std::string& name = "polyBkg")
 {
@@ -272,7 +282,7 @@ static TF1* FitSidebands(TH1D* hBkg, const SigScanConfig& cfg,
     std::vector<double> savedErr(binHi - binLo + 1);
     for (int ib = binLo; ib <= binHi; ++ib) {
         savedErr[ib - binLo] = hBkg->GetBinError(ib);
-        hBkg->SetBinError(ib, 1e30);
+        hBkg->SetBinError(ib, 1e06);
     }
 
     hBkg->Fit(poly, "RSQ0", "", cfg.fitLow, cfg.fitHigh);
@@ -353,7 +363,6 @@ static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
     // Pre-BDT
     // ----------------------------------------------------------
     FillHistos(t, hSig, hBkg, cfg);
-
     TF1* polyPre = FitSidebands(hBkg, cfg, "polyPre");
 
     double S_pre, B_pre;
@@ -393,6 +402,21 @@ static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
         std::string bdtCut = cfg.bdtBranch + ">" + std::to_string(cut);
 
         FillHistos(t, hSig, hBkg, cfg, bdtCut);
+
+        int nUsableSB = CountUsableSidebandBins(hBkg, cfg);
+
+        if (nUsableSB < 2* (cfg.polyOrder + 1)) {
+            std::cerr << "[WARN] Skipping cut "
+                      << cut
+                      << ": only "
+                      << nUsableSB
+                      << " usable sideband bins for pol"
+                      << cfg.polyOrder
+                      << "\n";
+
+            gZ->SetPoint(i, cut, 0.0);
+            continue;
+        }
 
         TF1* poly = FitSidebands(hBkg, cfg,
                                   Form("poly_step%d", i));
@@ -456,7 +480,14 @@ static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
         title->AddText(cfg.modelLabel.c_str());
         title->Draw();
 
-        TPaveText* stats = new TPaveText(0.2, 0.72, 0.41, 0.82, "NDC");
+        TLatex polLeg;
+        polLeg.SetNDC();
+        polLeg.SetTextFont(42);
+        polLeg.SetTextSize(0.03);
+        polLeg.SetTextAlign(12);
+        polLeg.DrawLatex(0.2, 0.82, Form("Bkg Estimation: pol%d", cfg.polyOrder));
+
+        TPaveText* stats = new TPaveText(0.2, 0.68, 0.41, 0.78, "NDC");
         stats->SetFillColor(0); stats->SetFillStyle(1001);
         stats->SetBorderSize(1); stats->SetTextAlign(12);
         stats->SetTextSize(0.025);
@@ -518,6 +549,7 @@ void sigCalcLists(const char* yamlFile     = "configs/Rxx_sigcalc.yaml",
 
         try {
             SigScanConfig  cfg = LoadConfig(yamlFile, cfgName.c_str());
+
             SigScanResult  res = RunSigScan(cfg, makePlots);
 
             if (!res.ok) throw std::runtime_error("scan returned not-ok");
@@ -615,7 +647,8 @@ void sigCalcListsAll(const char* yamlFile  = "configs/Rxx_sigcalc.yaml",
 // =============================================================
 
 void sigCalc_poly(const char* yamlFile    = "configs/Rxx_sigcalc.yaml",
-             const char* configName  = "")
+                  const char* configName  = "",
+                  int polyOrder = -1)
 {
     YAML::Node root;
     try { root = YAML::LoadFile(yamlFile); }
@@ -630,6 +663,9 @@ void sigCalc_poly(const char* yamlFile    = "configs/Rxx_sigcalc.yaml",
     {
         try {
             SigScanConfig cfg = LoadConfig(yamlFile, cfgName.c_str());
+            if (polyOrder >= 0) cfg.polyOrder = polyOrder;
+            std::cout << "[INFO] Using pol" << cfg.polyOrder << "\n";
+            cfg.outBase += Form("_pol%d", cfg.polyOrder);
             RunSigScan(cfg, true);
         } catch (const std::exception& e) {
             std::cerr << "[ERROR] " << e.what() << "\n";
@@ -643,6 +679,9 @@ void sigCalc_poly(const char* yamlFile    = "configs/Rxx_sigcalc.yaml",
         try {
             SigScanConfig cfg;
             ApplyNodeToConfig(root, cfg);
+            if (polyOrder >= 0) cfg.polyOrder = polyOrder;
+            std::cout << "[INFO] Using pol" << cfg.polyOrder << "\n";
+            cfg.outBase += Form("_pol%d", cfg.polyOrder);
             RunSigScan(cfg, true);
         } catch (const std::exception& e) {
             std::cerr << "[ERROR] " << e.what() << "\n";
@@ -659,7 +698,9 @@ void sigCalc_poly(const char* yamlFile    = "configs/Rxx_sigcalc.yaml",
 
         try {
             SigScanConfig cfg = LoadConfig(yamlFile, key.c_str());
-            std::cout << "\n[Running] " << key << "\n";
+            if (polyOrder >= 0) cfg.polyOrder = polyOrder;
+            std::cout << "\n[Running] " << key << " (pol" << cfg.polyOrder << ")\n";
+            cfg.outBase += Form("_pol%d", cfg.polyOrder);
             RunSigScan(cfg, true);
         } catch (const std::exception& e) {
             std::cerr << "[ERROR] config '" << key << "': " << e.what() << "\n";

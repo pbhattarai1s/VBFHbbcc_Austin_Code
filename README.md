@@ -29,12 +29,15 @@ root -l -q 'sigCalc.C("your_config.yaml")'
 ```
 `sigCalc_poly.C` does the same thing as `sigCalc.C` but now fits fourth order polynomial in the Higgs mass window. This does a better background estimation. Significance, Z, is now calculated using the small statisitcs forumla. For all trainings in a config:
 ```bash
-root -l -q 'sigCalc_poly.C("path/to/config/yaml")'
+root -l -q 'sigCalc_poly.C("path/to/config/yaml", "". "n")'
 ```
 For a specific training and region:
 ```bash
-root -l -q 'sigCalc_poly.C("path/to/config/yaml", "name_of_training_in_yaml_config")'
+root -l -q 'sigCalc_poly.C("path/to/config/yaml", "name_of_training_in_yaml_config", "n")'
 ```
+
+For the bkg estimation, the third argument is the order of the poylnomial:
+- n=1,2,3...
 
 # (OLD) Generating mBB Histograms
 Update trained model path and add best BDT cut from `sigcalc.C` into `BDT_hist.C`

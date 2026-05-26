@@ -51,22 +51,24 @@ For bkg only histograms to see the polynomial fit and ignore the signal curve:
 ```bash
 root -l
 .L BDT_hist_poly.C+
-BDT_hist_poly("path/to/config/yaml", "", "", true, true)
+BDT_hist_poly("path/to/config/yaml", "", "", "polN", true, true, "outdir")
 ```
 
 To include the signal curve and add a ratio plot of S/B:
 ```bash
 root -l
 .L BDT_hist_poly.C+
-BDT_hist_poly("path/to/config/yaml", "", "", true, false)
+BDT_hist_poly("path/to/config/yaml", "", "", "polN", true, false, "outdir")
 ```
 
 The for functional arguments are:
 - yaml config path
 - sample name in yaml
 - region
+- polyOrder = choose polynomial eg. N=1,2,3,...
 - normalization of entries = true
 - bkg only = false
+- outdir name
 
 
 # Generating Yields Plots

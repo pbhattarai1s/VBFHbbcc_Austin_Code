@@ -537,7 +537,8 @@ void sigCalcLists(const char* yamlFile     = "configs/Rxx_sigcalc.yaml",
                   const char* samplePrefix = "Resolved77_ABD",
                   bool        makePlots    = false,
                   const char* outTxt       = "",
-                  const char* regions      = "")
+                  const char* regions      = "",
+                  int polyOrder = -1)
 {
     std::vector<double> sigPre, sigPost, bkgPre, bkgPost;
     std::vector<std::string> regionsToRun = ParseRegions(regions);
@@ -549,6 +550,7 @@ void sigCalcLists(const char* yamlFile     = "configs/Rxx_sigcalc.yaml",
 
         try {
             SigScanConfig  cfg = LoadConfig(yamlFile, cfgName.c_str());
+            if (polyOrder >= 0) cfg.polyOrder = polyOrder;
 
             SigScanResult  res = RunSigScan(cfg, makePlots);
 
@@ -567,9 +569,11 @@ void sigCalcLists(const char* yamlFile     = "configs/Rxx_sigcalc.yaml",
         }
     }
 
+    int outPolyOrder = (polyOrder >= 0) ? polyOrder : 4;
+
     std::string outputFile = (outTxt && std::string(outTxt).size() > 0)
         ? std::string(outTxt)
-        : "yields/" + std::string(samplePrefix) + "_yield_lists.txt";
+        : "yields/" + std::string(samplePrefix) + Form("_yield_lists_pol%d.txt", outPolyOrder);
 
     EnsureDir(outputFile);
     std::ofstream fout(outputFile);
@@ -582,6 +586,7 @@ void sigCalcLists(const char* yamlFile     = "configs/Rxx_sigcalc.yaml",
     fout << "Region order:\n";
     for (size_t i = 0; i < regionsToRun.size(); ++i)
         fout << "  " << i << " -> " << regionsToRun[i] << "\n";
+    fout << "Polynomial order: " << outPolyOrder << "\n";
     fout << "\n";
 
     WriteVector(fout, "signal_pre",  sigPre);
@@ -596,7 +601,8 @@ void sigCalcLists(const char* yamlFile     = "configs/Rxx_sigcalc.yaml",
 void sigCalcListsAll(const char* yamlFile  = "configs/Rxx_sigcalc.yaml",
                      bool        makePlots = false,
                      const char* outDir    = "",
-                     const char* regions = "")
+                     const char* regions = "",
+                     int polyOrder = -1)
 {
     YAML::Node root;
     try { root = YAML::LoadFile(yamlFile); }
@@ -633,12 +639,12 @@ void sigCalcListsAll(const char* yamlFile  = "configs/Rxx_sigcalc.yaml",
 
     for (const auto& prefix : prefixes)
     {
-        std::string outFile = dir.empty() ? "" : dir + prefix + "_yield_lists.txt";
+        std::string outFile = dir.empty() ? "" : dir + prefix + Form("_yield_lists_pol%d.txt", polyOrder >= 0 ? polyOrder : 4);
 
         std::cout << "\n===== " << prefix << " =====\n";
         sigCalcLists(yamlFile, prefix.c_str(), makePlots,
                      outFile.empty() ? "" : outFile.c_str(),
-                     regions);
+                     regions, polyOrder);
     }
 }
 

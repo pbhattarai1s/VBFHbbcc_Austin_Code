@@ -66,8 +66,8 @@ BDT_hist_poly("path/to/config/yaml", "", "", "polN", true, false, "outdir")
 
 The for functional arguments are:
 - yaml config path
-- sample name in yaml
-- region
+- selection name
+- sample name
 - polyOrder = choose polynomial eg. N=1,2,3,...
 - normalization of entries = true
 - bkg only = false
@@ -79,12 +79,15 @@ The for functional arguments are:
 ```bash
 root -l
 .L sigCalc_poly.C+
-sigCalcListsAll("path/to/config/yaml", false, "outdir_name", "cut1,cut2,...")
+sigCalcListsAll("path/to/config/yaml", false, "outdir_name", "cut1,cut2,...", "n")
 ```
 The last argument allows you to define the specific regions you would like generate yields for. The kRegions vector in `sigCalc_poly.C` defines a large list of regions, you can add or subtract from this. If you would like to run on all cuts listed in the vector, do:
 ```bash
-sigCalcListsAll("path/to/config/yaml", false, "out_dir_name", "")
+sigCalcListsAll("path/to/config/yaml", false, "out_dir_name", "", "n")
 ```
+The last argument allows you to choose the order of the polynomial used in estimating the background. The code will default to 4 if left blank.
+- n = 1,2,3,...
+
 If you want to generate all sig vs BDT plots and yields files, then set the second argument to `true`. To make the step plots, run:
 ```bash
 root -l

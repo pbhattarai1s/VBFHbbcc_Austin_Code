@@ -47,7 +47,7 @@ struct SigScanConfig {
     int    bkgID     = 1;
 
     // Fit range (both sidebands + SR)
-    double fitLow  =  60000.0;
+    double fitLow  =  70000.0;
     double fitHigh = 200000.0;
 
     // Signal region
@@ -63,7 +63,7 @@ struct SigScanConfig {
     int polyOrder = 4;
 
     // Number of histogram bins over [fitLow, fitHigh]
-    int nBins = 70;
+    int nBins = 26;
 
     std::string modelLabel = "Model";
     std::string outBase    = "sig_vs_bdt";
@@ -426,7 +426,7 @@ static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
 
         gZ->SetPoint(i, cut, Z_i);
 
-        if (Z_i > bestZ) {
+        if (S_i >= 1.0 && Z_i > bestZ) {
             bestZ   = Z_i;
             bestCut = cut;
             bestS   = S_i;

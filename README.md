@@ -29,11 +29,11 @@ root -l -q 'sigCalc.C("your_config.yaml")'
 ```
 `sigCalc_poly.C` does the same thing as `sigCalc.C` but now fits fourth order polynomial in the Higgs mass window. This does a better background estimation. Significance, Z, is now calculated using the small statisitcs forumla. For all trainings in a config:
 ```bash
-root -l -q 'sigCalc_poly.C("path/to/config/yaml", "", "n")'
+root -l -q 'sigCalc_poly.C("path/to/config/yaml", "", n)'
 ```
 For a specific training and region:
 ```bash
-root -l -q 'sigCalc_poly.C("path/to/config/yaml", "name_of_training_in_yaml_config", "n")'
+root -l -q 'sigCalc_poly.C("path/to/config/yaml", "name_of_training_in_yaml_config", n)'
 ```
 
 For the bkg estimation, the third argument is the order of the poylnomial:
@@ -79,11 +79,11 @@ The for functional arguments are:
 ```bash
 root -l
 .L sigCalc_poly.C+
-sigCalcListsAll("path/to/config/yaml", false, "outdir_name", "cut1,cut2,...", "n")
+sigCalcListsAll("path/to/config/yaml", false, "outdir_name", "cut1,cut2,...", n)
 ```
 The last argument allows you to define the specific regions you would like generate yields for. The kRegions vector in `sigCalc_poly.C` defines a large list of regions, you can add or subtract from this. If you would like to run on all cuts listed in the vector, do:
 ```bash
-sigCalcListsAll("path/to/config/yaml", false, "out_dir_name", "", "n")
+sigCalcListsAll("path/to/config/yaml", false, "out_dir_name", "", n)
 ```
 The last argument allows you to choose the order of the polynomial used in estimating the background. The code will default to 4 if left blank.
 - n = 1,2,3,...

@@ -9,6 +9,7 @@ R__LOAD_LIBRARY(libyaml-cpp)
 #include <cmath>
 #include <stdexcept>
 #include <cctype>
+#include <TMath.h>
 
 #include "yaml-cpp/yaml.h"
 
@@ -360,7 +361,10 @@ static void drawOnePanel(
     latex.SetTextAlign(13);
 
     if (ndf >0){
-      latex.DrawLatex(0.62, 0.70, Form("#chi^{2}/ndf = %.2f", chi2/ndf));
+      double pval = TMath::Prob(chi2, ndf);
+      latex.DrawLatex(0.62, 0.71, Form("#chi^{2}/ndf = %.2f", chi2/ndf));
+
+      latex.DrawLatex(0.62, 0.66, Form("p-val = %.3f", pval));
     }
   }
 
@@ -437,9 +441,9 @@ static void runOneSample(
   const int SIG_ID = 0;
   const int BKG_ID = 1;
 
-  const int NBINS = 42;
+  const int NBINS = 26;
   const double XMIN = 70.0;
-  const double XMAX = 205.0;
+  const double XMAX = 200.0;
   const double SR_LOW = 100.0;
   const double SR_HIGH = 140.0;
   const double MBB_SCALE = 1000.0;

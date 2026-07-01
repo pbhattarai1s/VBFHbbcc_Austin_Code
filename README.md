@@ -16,7 +16,7 @@ Create a yaml file following the structure of `configs/Rxx_roc.yaml`.
 root -l -q 'multiROCdrawer.C("your_config.yaml")'
 ```
 
-# Creating Classification Distributions fro Test Trees
+# Creating Classification Distributions from Test Trees
 Create a yaml file following the structure of `configs/Rxx_classifier.yaml`.
 ```bash
 root -l -q 'classifierHist.C("your_config.yaml")'

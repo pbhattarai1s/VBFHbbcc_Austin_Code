@@ -31,9 +31,9 @@ R__LOAD_LIBRARY(libyaml-cpp)
 #include <sstream>
 #include <algorithm>
 
-// =============================================================
+// ----------------------------------------------------------
 // Config
-// =============================================================
+// ----------------------------------------------------------
 
 struct SigScanConfig {
     std::string inFile    = "";
@@ -48,7 +48,7 @@ struct SigScanConfig {
 
     // Fit range (both sidebands + SR)
     double fitLow  =  70000.0;
-    double fitHigh = 200000.0;
+    double fitHigh = 240000.0;
 
     // Signal region
     double srLow  = 100000.0;
@@ -80,9 +80,9 @@ struct SigScanResult {
     bool   ok      = false;
 };
 
-// =============================================================
+// ----------------------------------------------------------
 // YAML helpers
-// =============================================================
+// ----------------------------------------------------------
 
 template <typename T>
 static void AssignIfPresent(const YAML::Node& node, const char* key, T& target)
@@ -154,9 +154,9 @@ static SigScanConfig LoadConfig(const char* yamlFile, const char* configName)
     return BuildMergedConfig(defaultNode, configs[cfgName]);
 }
 
-// =============================================================
-// Misc helpers
-// =============================================================
+// ----------------------------------------------------------
+// Other Helpers
+// ----------------------------------------------------------
 
 static TString SanitizeName(const std::string& s)
 {
@@ -214,9 +214,9 @@ static std::string StripRegionSuffix(const std::string& key)
     return "";
 }
 
-// =============================================================
+// ----------------------------------------------------------
 // Core: fill histograms, fit sidebands, compute Z bin-by-bin
-// =============================================================
+// ----------------------------------------------------------
 
 static void FillHistos(TTree* t,
                        TH1D* hSig, TH1D* hBkg,
@@ -320,9 +320,9 @@ static double CalcZBinByBin(TH1D* hSig, TH1D* hBkg, TF1* poly,
     return Z_total;
 }
 
-// =============================================================
+// ----------------------------------------------------------
 // Main scan
-// =============================================================
+// ----------------------------------------------------------
 
 static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
 {
@@ -405,7 +405,7 @@ static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
 
         int nUsableSB = CountUsableSidebandBins(hBkg, cfg);
 
-        if (nUsableSB < 2* (cfg.polyOrder + 1)) {
+        if (nUsableSB < 10){// (cfg.polyOrder + 1)) {
             std::cerr << "[WARN] Skipping cut "
                       << cut
                       << ": only "
@@ -426,7 +426,7 @@ static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
 
         gZ->SetPoint(i, cut, Z_i);
 
-        if (S_i >= 1.0 && Z_i > bestZ) {
+        if (S_i >= 0 && Z_i > bestZ) {
             bestZ   = Z_i;
             bestCut = cut;
             bestS   = S_i;
@@ -464,6 +464,8 @@ static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
         gZ->SetLineColor(kBlue);
         gZ->SetLineWidth(2);
         gZ->SetMaximum(bestZ > 0.0 ? bestZ * 1.2 : 1.0);
+        //gZ->SetMaximum(0.1);
+        //gZ->SetMinimum(0);
         gZ->Draw("AL");
         gPad->Update();
         gZ->GetXaxis()->SetLimits(cfg.bdtMin, cfg.bdtMax);
@@ -507,9 +509,9 @@ static SigScanResult RunSigScan(const SigScanConfig& cfg, bool makePlot = true)
     return result;
 }
 
-// =============================================================
+// ----------------------------------------------------------
 // Yield list writers
-// =============================================================
+// ----------------------------------------------------------
 
 static const std::vector<std::string> kRegions = {
     "ptJJ_L200", "ptJJ_L250",
@@ -598,7 +600,7 @@ void sigCalcLists(const char* yamlFile     = "configs/Rxx_sigcalc.yaml",
     std::cout << "\n[OK] Wrote: " << outputFile << "\n";
 }
 
-void sigCalcListsAll(const char* yamlFile  = "configs/Rxx_sigcalc.yaml",
+void sigCalcListsAll(const char* yamlFile  = "",
                      bool        makePlots = false,
                      const char* outDir    = "",
                      const char* regions = "",
@@ -648,9 +650,9 @@ void sigCalcListsAll(const char* yamlFile  = "configs/Rxx_sigcalc.yaml",
     }
 }
 
-// =============================================================
+// ----------------------------------------------------------
 // Top-level entry point (run all or one config, make plots)
-// =============================================================
+// ----------------------------------------------------------
 
 void sigCalc_poly(const char* yamlFile    = "configs/Rxx_sigcalc.yaml",
                   const char* configName  = "",

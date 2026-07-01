@@ -261,13 +261,13 @@ static void drawOnePanel(
   
   if (bkgOnly){
 
-    ymax = 1.30 * std::max(hBkg->GetMaximum(), polFit ? polFit->GetMaximum(xMin, xMax) : 0.0);
+    ymax = 1.75 * std::max(hBkg->GetMaximum(), polFit ? polFit->GetMaximum(xMin, xMax) : 0.0);
 
     hBkg->SetMaximum(ymax > 0.0 ? ymax : 1.0);
     hBkg->SetMinimum(0.0);
 
     hBkg->SetTitle("");
-    hBkg->GetXaxis()->SetTitle("m_{CC} [GeV]");
+    hBkg->GetXaxis()->SetTitle("m_{BB} [GeV]");
     hBkg->GetXaxis()->SetTitleSize(0.045);
     hBkg->GetXaxis()->SetLabelSize(0.040);
     hBkg->GetXaxis()->SetTitleOffset(1.2);
@@ -279,7 +279,7 @@ static void drawOnePanel(
   }
 
   else{
-    ymax = 1.20 * std::max(hSig->GetMaximum(), hSig->GetMaximum());
+    ymax = 1.20 * std::max(hSig->GetMaximum(), hBkg->GetMaximum());
 
     hSig->SetMaximum(ymax > 0.0 ? ymax : 1.0);
     hSig->SetMinimum(0.0);
@@ -441,7 +441,7 @@ static void runOneSample(
   const int SIG_ID = 0;
   const int BKG_ID = 1;
 
-  const int NBINS = 26;
+  const int NBINS = 26;//34;//26;
   const double XMIN = 70.0;
   const double XMAX = 200.0;
   const double SR_LOW = 100.0;
@@ -590,7 +590,10 @@ if (normalize) {
   drawOnePanel(
     hSigInc,
     hBkgInc,
-    fitInc,
+    // nullptr if you don't want to include the pol fit curve
+    nullptr,
+    // fitInc if you want to include the pol fit curve
+    //fitInc,
     cfg.title,
     "Inclusive",
     baseOut + "_inclusive_" + (normalize ? "norm" : "raw") + ".png",
@@ -609,7 +612,10 @@ if (normalize) {
   drawOnePanel(
     hSigCut,
     hBkgCut,
-    fitCut,
+    // nullptr if you don't want to include the pol fit curve
+    nullptr,
+    // fitInc if you want to include the pol fit curve
+    //fitCut,
     cfg.title,
     postCutLabel,
     baseOut + "_postBDT_" + (normalize ? "norm" : "raw") + ".png",
